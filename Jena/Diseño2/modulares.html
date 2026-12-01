@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ECEDE8">
+<title>Modulares y placares · Carpintería Massone</title>
+<meta name="description" content="Placares a medida del vano y módulos estándar. Van desarmados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="modulares">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="rail" id="rail"></div>
+<div class="content">
+  <div id="topbar"></div>
+  <main id="main" class="wrap">
+
+    <section class="lamina" aria-labelledby="h1">
+      <div class="page-head">
+        <div>
+          <h1 id="h1">Modulares y placares</h1>
+          <p class="lede">Dos formas de resolver el guardado. Las dos van desarmadas y se arman con destornillador, sin colocación.</p>
+        </div>
+        <dl class="cajetin" aria-label="Rótulo de la lámina">
+          <div><dt>Lámina</dt><dd>04</dd></div>
+          <div class="c-title"><dt>Título</dt><dd>Modulares y placares</dd></div>
+          <div><dt>Entrega</dt><dd>Desarmado</dd></div>
+          <div><dt>Fecha</dt><dd>11/2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-dif">
+      <div class="sec-head"><div><h2 id="h-dif">La diferencia, en dos dibujos</h2></div></div>
+      <div class="cols-2">
+        <article class="piece">
+          <h3>Placar</h3>
+          <div data-draw="placar" style="height:300px"></div>
+          <div data-draw="flat" style="height:150px"></div>
+          <dl><dt>Medida</dt><dd>A la medida de un vano: ancho × alto × profundidad.</dd><dt>Entrega</dt><dd>Desarmado, en piezas planas.</dd><dt>Cómo se pide</dt><dd>Con las medidas del vano.</dd></dl>
+          <a class="btn btn--line" href="#placar" style="align-self:start">Consultar un placar</a>
+        </article>
+        <article class="piece">
+          <h3>Modular</h3>
+          <div data-draw="modules" style="height:300px"></div>
+          <p class="small">Se combinan módulos de medidas estándar. Si comprás muchos, puede salir mejor precio, porque no lleva colocación.</p>
+          <dl><dt>Medida</dt><dd>Estándar: 60, 90 o 120 cm de ancho.</dd><dt>Entrega</dt><dd>Desarmado, módulo por módulo.</dd><dt>Cómo se pide</dt><dd>Desde la ficha de cada módulo.</dd></dl>
+          <a class="btn btn--line" href="#modulos" style="align-self:start">Ver módulos</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lamina" id="placar" aria-labelledby="h-plac">
+      <div class="sec-head"><div><h2 id="h-plac">Placar a medida</h2><p class="kicker">Cargá las medidas del vano en centímetros y el plano se ajusta.</p></div></div>
+      <div class="cols-2" style="align-items:start">
+        <form id="vano-form" class="form" novalidate>
+          <div class="two" style="grid-template-columns:1fr 1fr 1fr">
+            <div class="field"><label for="v-w">Ancho</label><input id="v-w" name="w" type="number" autocomplete="off" inputmode="numeric" min="30" max="400" placeholder="160" aria-describedby="vano-err"></div>
+            <div class="field"><label for="v-h">Alto</label><input id="v-h" name="h" type="number" autocomplete="off" inputmode="numeric" min="30" max="400" placeholder="240" aria-describedby="vano-err"></div>
+            <div class="field"><label for="v-d">Profundidad</label><input id="v-d" name="d" type="number" autocomplete="off" inputmode="numeric" min="30" max="120" placeholder="60" aria-describedby="vano-err"></div>
+          </div>
+          <p class="err" id="vano-err" role="alert" hidden></p>
+          <p class="small muted">Medí el vano de pared a pared, en el punto más angosto. Medidas mínimas y máximas <span class="tbd">[a confirmar]</span>.</p>
+          <div><button class="btn" type="submit">Consultar por WhatsApp</button></div>
+        </form>
+        <div class="lam-plan" style="min-height:340px"><div id="vano-plan" data-draw="placar" style="flex:1" data-label="Plano del placar con las medidas cargadas"></div></div>
+      </div>
+    </section>
+
+    <section class="lamina" id="modulos" aria-labelledby="h-mods">
+      <div class="sec-head"><div><h2 id="h-mods">Módulos estándar</h2>
+      <p class="kicker">¿Comprás por volumen? Consultanos el precio mayorista. <span class="tbd">[cómo se distingue al mayorista: a definir]</span></p></div></div>
+      <ul class="catalog">
+        <li class="card">
+          <div class="card-plan" data-draw="product" data-product="modbajo" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-body"><h3><a href="producto.html?p=modbajo">Módulo bajo</a></h3><p class="sizes">60 · 90 · 120 cm</p><p class="small muted">85 cm de alto. Puertas o cajones.</p></div>
+        </li>
+        <li class="card">
+          <div class="card-plan" data-draw="product" data-product="columna" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-body"><h3><a href="producto.html?p=columna">Módulo columna</a></h3><p class="sizes">60 · 90 cm</p><p class="small muted">200 cm de alto. Puertas.</p></div>
+        </li>
+        <li class="card">
+          <div class="card-plan" data-draw="product" data-product="aereo" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-body"><h3><a href="producto.html?p=aereo">Módulo aéreo</a></h3><p class="sizes">60 · 90 · 120 cm</p><p class="small muted">70 cm de alto. Para colgar.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <div id="foot"></div>
+  </main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

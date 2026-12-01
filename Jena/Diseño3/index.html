@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carpintería Massone · Muebles a medida y en serie</title>
+<meta name="description" content="Carpintería mecánica con taller propio. Muebles a medida y en serie para constructoras, empresas y hogares, en unos 15 días.">
+<meta name="robots" content="noindex, nofollow"><!-- RF-15: enlace privado hasta que Massone decida publicar -->
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components/header.css">
+<link rel="stylesheet" href="assets/css/components/panel.css">
+<link rel="stylesheet" href="assets/css/components/card.css">
+<link rel="stylesheet" href="assets/css/components/variant-selector.css">
+<link rel="stylesheet" href="assets/css/components/quote-form.css">
+<link rel="stylesheet" href="assets/css/components/footer.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components/icons.js"></script>
+<script src="assets/js/components/header.js"></script>
+<script src="assets/js/components/panel.js"></script>
+<script src="assets/js/components/footer.js"></script>
+<link rel="expect" href="#secciones" blocking="render">
+</head>
+<body data-page="index">
+<div id="m-hdr"></div><script>MS.renderHeader(document.getElementById('m-hdr'))</script>
+<main id="contenido">
+<section class="intro" aria-labelledby="t-intro">
+  <div class="wrap">
+    <h1 id="t-intro">Muebles a medida y en serie, fabricados en unos 15&nbsp;días.</h1>
+    <p>Carpintería mecánica con taller propio. Dibujamos cada mueble y lo cortamos en CNC para constructoras, empresas y hogares.</p>
+  </div>
+</section>
+<nav id="secciones" aria-label="Las cuatro secciones" data-variant="full"></nav>
+<script>MS.renderPanels(document.getElementById('secciones'))</script>
+
+<section class="section section--stone" aria-labelledby="t-proc">
+  <div class="wrap proc__grid">
+    <div class="proc__big">
+      <h2 class="d-2" id="t-proc">Del relevamiento a la entrega.</h2>
+      <p class="proc__num" aria-label="Unos 15 días">15<span>días</span></p>
+      <p class="lead">Es lo que tardamos, más o menos, desde que medimos hasta que entregamos. Producimos en máquina a partir de placa, por eso podemos hacerlo rápido y en volumen.</p>
+      <div class="proc__cmp" aria-label="Comparación de plazos">
+        <div class="bar"><div class="bar__l"><strong>Massone</strong><span>unos 15 días</span></div><div class="bar__track"><span class="bar__fill" style="--w: 17%"></span></div></div>
+        <div class="bar bar--muted"><div class="bar__l"><span>Mueblería tradicional</span><span>2 a 3 meses</span></div><div class="bar__track"><span class="bar__fill" style="--w: 100%"></span></div></div>
+      </div>
+    </div>
+    <ol class="steps" role="list"><li><h3>Relevamiento</h3><p>Medimos el espacio o partimos de tus planos.</p></li><li><h3>Dibujo</h3><p>Dibujamos cada mueble con sus medidas y sus piezas.</p></li><li><h3>Corte CNC</h3><p>La máquina corta las piezas de la placa de 183 × 260 cm.</p></li><li><h3>Armado</h3><p>Armamos en el taller, o embalamos desarmado si es modular o placar.</p></li><li><h3>Entrega</h3><p>Entregamos, o colocamos en obra.</p></li></ol>
+  </div>
+</section>
+
+<section class="section taller" aria-labelledby="t-taller">
+  <div class="ph taller__photo" data-tono="cnc" role="img" aria-label="[Foto: CNC cortando una placa, plano general del taller]"><span class="ph__label" aria-hidden="true">[Foto: CNC cortando una placa, plano general del taller]</span></div>
+  <div class="wrap taller__grid">
+    <div>
+      <h2 class="d-1" id="t-taller">El taller.</h2>
+    </div>
+    <div>
+      <p class="lead measure">Fabricamos por pedido y en volumen. La CNC corta cada pieza con la medida del dibujo, por eso podemos repetir el mismo mueble en todas las unidades de un edificio.</p>
+      <dl class="specs" style="margin-top: 32px">
+        <div><dt>Corte</dt><dd>CNC <span class="tbd">[modelo de la máquina a confirmar]</span></dd></div>
+        <div><dt>Material</dt><dd>Placa de 183 × 260 cm <span class="tbd">[tipo de placa a confirmar]</span></dd></div>
+        <div><dt>Medidas estándar</dt><dd>60, 90, 120 y 180 cm, que salen de la placa</dd></div>
+        <div><dt>Producción</dt><dd>Por pedido. No trabajamos con stock.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap taller__more">
+    <div class="ph " data-tono="grafito" role="img" aria-label="[Foto: cabezal de la CNC en primer plano]"><span class="ph__label" aria-hidden="true">[Foto: cabezal de la CNC en primer plano]</span></div>
+    <div class="ph " data-tono="placa" role="img" aria-label="[Foto: piezas recién cortadas sobre la placa]"><span class="ph__label" aria-hidden="true">[Foto: piezas recién cortadas sobre la placa]</span></div>
+  </div>
+</section>
+</main>
+<div id="m-ftr"></div><script>MS.renderFooter(document.getElementById('m-ftr'))</script>
+</body>
+</html>

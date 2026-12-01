@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-AR" data-terminacion="curva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulares y placares · Carpintería Massone</title>
+<meta name="description" content="Placares a la medida de tu vano y muebles modulares de 60, 90, 120 y 180 cm. Llegan desarmados, para armar con destornillador.">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="robots" content="noindex, nofollow"><!-- RF-15: sin publicar hasta que el cliente decida -->
+<script>try{var t=localStorage.getItem("massone-terminacion");if(t==="recta"||t==="curva")document.documentElement.dataset.terminacion=t}catch(e){}</script>
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/piezas.css">
+<link rel="stylesheet" href="assets/css/estructura.css">
+</head>
+<body data-seccion="modulares">
+<div data-encabezado></div>
+<main id="contenido" tabindex="-1">
+<div class="pared interior">
+  <section class="interior__casco" aria-labelledby="t-mod">
+    <a class="interior__hoja" href="index.html" aria-hidden="true" tabindex="-1"></a>
+    <div class="interior__texto">
+      <h1 class="interior__titulo" id="t-mod">Modulares y placares</h1>
+      <p class="bajada">Para particulares y mayoristas. Llegan desarmados y se arman con destornillador: no hace falta colocación.</p>
+      <p class="acciones">
+        <a class="boton boton--azul" href="#catalogo">Ver el catálogo</a>
+        <a class="enlace" href="#diferencia">Placar o modular: la diferencia</a>
+      </p>
+    </div>
+    <div class="foto foto--lugar tono-placar interior__foto" role="img" aria-label="Foto pendiente: placar armado en un dormitorio">
+      <span class="foto__etiqueta">[Foto: placar armado en un dormitorio, puertas cerradas]</span>
+    </div>
+    <dl class="interior__estante">
+      <div class="interior__dato"><dt>Placar</dt><dd>A la medida de tu vano</dd></div>
+      <div class="interior__dato"><dt>Modular</dt><dd>Módulos de 60, 90, 120 y 180 cm</dd></div>
+      <div class="interior__dato"><dt>Entrega</dt><dd>Desarmado, para armar en casa</dd></div>
+    </dl>
+  </section>
+</div>
+
+<section class="tramo pared" id="diferencia" aria-labelledby="t-dif">
+  <div class="encabezado-tramo encabezado-tramo--lado">
+    <h2 id="t-dif" class="titulo-seccion">Dos formas de llenar una pared.</h2>
+    <p class="bajada">El placar se hace para un hueco. El modular se arma sumando piezas de medida fija.</p>
+  </div>
+  <div class="dos">
+    <div class="banco-vano" data-vano-demo>
+      <h3>Placar</h3>
+      <p>Se fabrica a la medida de un vano: ancho × alto × profundidad. Lo llena de pared a pared y llega desarmado.</p>
+      <div class="banco-escena" aria-live="polite"></div>
+      <div class="rango">
+        <label for="vano-ancho-demo">Ancho del vano <output for="vano-ancho-demo">210 cm</output></label>
+        <input id="vano-ancho-demo" type="range" min="90" max="360" step="5" value="210">
+      </div>
+      <ul class="lista-puntos">
+        <li>Lo medimos nosotros o nos pasás las medidas.</li>
+        <li>Puertas, cajones internos y barral, según el vano.</li>
+      </ul>
+      <p><a class="boton boton--canto" href="producto.html?p=placar">Armar mi placar</a></p>
+    </div>
+    <div data-sumador>
+      <h3>Modular</h3>
+      <p>Se arma con módulos de medida estándar, que salen de la placa de 183 × 260 cm. Se combinan entre sí y se pueden sumar después.</p>
+      <div class="banco-escena"><div class="corrida" aria-live="polite"></div></div>
+      <p class="sumador__total" data-total aria-live="polite"></p>
+      <div class="sumador" role="group" aria-label="Sumar módulos">
+        <button type="button" class="boton boton--canto" data-sumar="60">Sumar 60</button>
+        <button type="button" class="boton boton--canto" data-sumar="90">Sumar 90</button>
+        <button type="button" class="boton boton--canto" data-sumar="120">Sumar 120</button>
+        <button type="button" class="boton boton--canto" data-sumar="180">Sumar 180</button>
+        <button type="button" class="boton boton--canto" data-quitar-mod>Quitar el último</button>
+      </div>
+      <ul class="lista-puntos">
+        <li>Medidas fijas: se fabrica más rápido y en volumen.</li>
+        <li>Por cantidad puede tener mejor precio, porque no lleva colocación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tramo tramo--pegado pared" aria-labelledby="t-cual">
+  <div class="proceso">
+    <div class="proceso__texto">
+      <h2 id="t-cual" class="titulo-seccion">¿Cuál te conviene?</h2>
+      <p class="bajada">Abrí cada cajón.</p>
+    </div>
+    <div class="proceso__cajonera casco">
+      <div class="cajonera">
+<div class="cajon" data-cajon>
+          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
+            <span class="gola gola--h" aria-hidden="true"></span>
+            <span class="cajon__nombre">Tenés un hueco entre paredes</span>
+            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+          </button></h3>
+          <div class="cajon__caja"><div><div class="cajon__interior"><p>Placar. Lo hacemos a la medida exacta del vano y no quedan huecos a los costados.</p></div></div></div>
+        </div>
+<div class="cajon" data-cajon>
+          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
+            <span class="gola gola--h" aria-hidden="true"></span>
+            <span class="cajon__nombre">Querés armar una pared de guardado, o sumar después</span>
+            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+          </button></h3>
+          <div class="cajon__caja"><div><div class="cajon__interior"><p>Modular. Combinás módulos de 60, 90, 120 y 180 cm y agregás más cuando haga falta.</p></div></div></div>
+        </div>
+<div class="cajon" data-cajon>
+          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
+            <span class="gola gola--h" aria-hidden="true"></span>
+            <span class="cajon__nombre">Comprás por cantidad (mayoristas)</span>
+            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+          </button></h3>
+          <div class="cajon__caja"><div><div class="cajon__interior"><p>Los modulares por volumen pueden tener mejor precio. Escribinos por WhatsApp con las cantidades. <span class="dato">[cómo se distingue al mayorista en el sitio, a definir]</span></p></div></div></div>
+        </div>
+<div class="cajon" data-cajon>
+          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
+            <span class="gola gola--h" aria-hidden="true"></span>
+            <span class="cajon__nombre">¿Cómo llega y cómo se arma?</span>
+            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+          </button></h3>
+          <div class="cajon__caja"><div><div class="cajon__interior"><p>Desarmado y embalado, con los herrajes. Se arma con destornillador. <span class="dato">[instructivo de armado, a confirmar]</span></p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo tramo--pegado pared catalogo" id="catalogo" aria-labelledby="t-cat" style="--esc:1.25">
+  <div class="encabezado-tramo encabezado-tramo--lado">
+    <h2 id="t-cat" class="titulo-seccion">Catálogo.</h2>
+    <p class="bajada">Todos dibujados a la misma escala. Entrá a cada uno para elegir medida, frente, manija, terminación y color.</p>
+  </div>
+  <div class="casco" data-catalogo="modulares">
+    <template><h3 class="modulo__nombre">¿Necesitás otra pieza?</h3><p class="nota">Consultanos por WhatsApp con las medidas.</p><a class="enlace" href="contacto.html">Contacto</a></template>
+  </div>
+</section>
+</main>
+<div data-zocalo></div>
+<script src="assets/js/datos.js" defer></script>
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/js/components/interruptor.js" defer></script>
+<script src="assets/js/components/cajon.js" defer></script>
+<script src="assets/js/components/puerta.js" defer></script>
+<script src="assets/js/components/mueble.js" defer></script>
+<script src="assets/js/components/ficha.js" defer></script>
+<script src="assets/js/components/formulario.js" defer></script>
+<script src="assets/js/components/encabezado.js" defer></script>
+<script src="assets/js/components/zocalo.js" defer></script>
+<script src="assets/js/paginas.js" defer></script>
+<script src="assets/js/arranque.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Carpintería Massone · Propuesta 4 · "El sitio es un mueble"
+   Tokens. Cada valor se explica con una parte real del mueble o del taller.
+   ========================================================================== */
+
+:root {
+  /* --- Color: sale del logo (muestreado del archivo Logo.png) ------------- */
+  --azul: #1E3152;          /* azul del logo: texto, golas, acentos */
+  --azul-hondo: #142340;    /* fondo de la gola (la ranura en sombra) */
+  --azul-hover: #2B4272;
+  --azul-suave: #47536D;    /* texto secundario: 7.6:1 sobre melamina blanca */
+  --dorado: #AE8C37;        /* dorado del logo: solo líneas, nunca texto chico */
+  --dorado-texto: #6B581C;  /* dorado oscurecido para texto: 6.6:1 sobre blanco, 4.9:1 sobre el marcador */
+
+  /* --- Melamina: los frentes. [colores reales a confirmar] ----------------- */
+  --mel-blanca: #FAFAF8;    /* frente blanco */
+  --mel-gris: #C8CBCB;      /* gris humo */
+  --mel-grafito: #4E5257;   /* grafito */
+  --mel-roble: #C6A273;     /* tono madera (roble claro) */
+  --mel-interior: #F1F1EE;  /* interior del casco: un punto más oscuro que el frente */
+
+  /* --- La pared y la luz entre frentes ------------------------------------ */
+  --pared: #E6E8E6;         /* la pared donde se apoya el mueble (gris frío, no crema) */
+  --luz: #A9AEB0;           /* la luz de 3 mm entre puertas: se ve el interior en sombra */
+  --canto: #D3D6D2;         /* canto ABS de 2 mm de una placa blanca */
+  --canto-fuerte: #B8BCB9;  /* canto en contraluz (borde inferior) */
+  --borde-control: #868D99; /* borde de campos y opciones: 3.4:1, visible como límite (WCAG 1.4.11) */
+  --zocalo: #CFD3D1;        /* zócalo retirado: más oscuro porque queda en sombra */
+
+  /* --- Estado ------------------------------------------------------------- */
+  --error: #A3362A;
+  --error-fondo: #FBEDEA;
+  --ok: #2E5E46;
+  --ok-fondo: #EAF2ED;
+  --wa: #1F7A4D;            /* verde WhatsApp oscurecido para AA con texto blanco */
+
+  /* --- Tipografía ----------------------------------------------------------
+     Unbounded: geometría ancha y puntas redondeadas, guiño a la gráfica de los 80.
+     Rubik: grotesca con las esquinas apenas romas; se lee perfecto en chico. */
+  --f-display: "Unbounded", "Rubik", system-ui, sans-serif;
+  --f-texto: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* escala 1.25 a partir de 16 px */
+  --t-xs: 0.8125rem;   /* 13 */
+  --t-s: 0.9375rem;    /* 15 */
+  --t-m: 1rem;         /* 16 */
+  --t-l: 1.125rem;     /* 18 */
+  --t-xl: 1.375rem;    /* 22 */
+  --t-2xl: 1.75rem;    /* 28 */
+  --t-3xl: 2.25rem;    /* 36 */
+  --t-4xl: 3rem;       /* 48 */
+  --t-5xl: 4rem;       /* 64 */
+
+  /* --- Grilla: módulos de 60 / 90 / 120 / 180 cm = 2 : 3 : 4 : 6 -----------
+     La fila completa son 15 unidades (= 450 cm de mueble). */
+  --columnas: 15;
+  --luz-px: 4px;                         /* separación entre frentes */
+  --borde-pagina: clamp(16px, 3.4vw, 48px);
+  --ancho-max: 1440px;
+
+  /* --- Cantos ---------------------------------------------------------- */
+  --canto-px: 2px;
+
+  /* --- Terminación: radios de la curva (fresa a 45°) -----------------------
+     Escalan con el tamaño de la pieza, como en el taller: a pieza más grande,
+     fresa de radio mayor. En "recta" todos valen 0. */
+  --r-casco: 32px;     /* casco del mueble, módulos de página */
+  --r-frente: 22px;    /* puertas y frentes de cajón */
+  --r-foto: 14px;      /* foto dentro de un frente */
+  --r-control: 12px;   /* botones, campos */
+  --r-chico: 6px;      /* etiquetas, miniaturas */
+
+  /* --- Movimiento: física del mueble -------------------------------------- */
+  --bisagra-dur: 380ms;
+  --bisagra-curva: cubic-bezier(0.32, 0.72, 0, 1);     /* arranca firme, frena en el tope */
+  --corredera-abre: 360ms;
+  --corredera-cierra: 280ms;
+  --corredera-curva: cubic-bezier(0.16, 1, 0.3, 1);    /* cierre suave: freno largo al final */
+  --corredera-curva-cierre: cubic-bezier(0.4, 0, 0.2, 1);
+  --terminacion-dur: 320ms;
+  --terminacion-curva: cubic-bezier(0.65, 0, 0.35, 1); /* la pieza cambia en el lugar */
+  --presion-dur: 140ms;
+  --presion-curva: cubic-bezier(0.23, 1, 0.32, 1);
+  --suave: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Terminación recta: las puntas a 90°. */
+html[data-terminacion="recta"] {
+  --r-casco: 0px;
+  --r-frente: 0px;
+  --r-foto: 0px;
+  --r-control: 0px;
+  --r-chico: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bisagra-dur: 0ms;
+    --corredera-abre: 0ms;
+    --corredera-cierra: 0ms;
+    --terminacion-dur: 0ms;
+    --presion-dur: 0ms;
+  }
+}

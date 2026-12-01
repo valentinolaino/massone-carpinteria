@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EBE1">
+<title>Empresarial · Carpintería Massone</title>
+<meta name="description" content="Recepciones, puestos de trabajo, coffee point y phone booth a medida, con instalación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="empresarial">
+<a class="skip" href="#main">Ir al contenido</a>
+<div id="head"></div>
+<main id="main" class="wrap">
+
+  <div class="page-top">
+    <div><h1>Empresarial</h1><p class="lede">Oficinas, recepciones y proyectos a medida, con instalación. Lo dibujamos con tu equipo y lo instalamos.</p></div>
+    <div class="aside-note"></div>
+  </div>
+  <section aria-label="Foto" style="margin-top:28px"><div class="photo-block" style="aspect-ratio:16/7;border-radius:var(--shape-xl)" role="img" aria-label="Lugar para la foto de una recepción corporativa"><div class="ph"><span>[Foto: recepción corporativa terminada]</span></div></div></section>
+  <section aria-labelledby="h-eq">
+    <div class="sec-head"><div><h2 id="h-eq">Qué equipamos</h2></div></div>
+    <div class="cols-4">
+      <article class="tile"><div class="photo-block" role="img" aria-label="Lugar para la foto de una recepción"><div class="ph"><span>[Foto: recepción]</span></div></div><h3>Recepciones</h3><p class="small">Mostradores a medida, con la punta curva de Massone.</p></article>
+      <article class="tile"><div class="photo-block" role="img" aria-label="Lugar para la foto de puestos de trabajo"><div class="ph"><span>[Foto: puestos de trabajo]</span></div></div><h3>Puestos de trabajo</h3><p class="small">Escritorios y guardado repetidos para todo el equipo.</p></article>
+      <article class="tile"><div class="photo-block" role="img" aria-label="Lugar para la foto de un coffee point"><div class="ph"><span>[Foto: coffee point]</span></div></div><h3>Coffee point</h3><p class="small">Bajo mesada y aéreos para el área de café.</p></article>
+      <article class="tile"><div class="photo-block" role="img" aria-label="Lugar para la foto de un phone booth"><div class="ph"><span>[Foto: phone booth]</span></div></div><h3>Phone booth</h3><p class="small">Cabina para llamadas. <span class="tbd">[confirmar si lo fabrican]</span></p></article>
+    </div>
+  </section>
+
+  <section class="quote-box" id="cotizar" aria-labelledby="qe-t">
+    <div class="state-switch" role="group" aria-label="Prototipo: ver estados del formulario"><span>Prototipo · ver estado:</span>
+      <button type="button" data-state="vacio">Vacío</button><button type="button" data-state="error">Con error</button><button type="button" data-state="enviado">Enviado</button></div>
+    <form class="quote quote-form" novalidate aria-labelledby="qe-t">
+      <div class="quote-intro">
+        <h2 id="qe-t">Pedir cotización</h2>
+        <p class="measure">Contanos qué espacio querés equipar. Si tenés un plano o un render, adjuntalo.</p>
+        <p class="small muted" style="margin-top:14px">El pedido llega por mail a Massone, con los archivos y las muestras que marques. <a data-wa-text="Hola, quiero pedir una cotización para una oficina." target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a></p>
+      </div>
+      <div class="form">
+        <div class="summary" tabindex="-1" role="alert" hidden><h3></h3><ul></ul></div>
+        <div class="two"><div class="field"><label for="qe-nombre">Nombre</label><input id="qe-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="qe-nombre-err"><p class="err" id="qe-nombre-err" hidden></p></div><div class="field"><label for="qe-apellido">Apellido</label><input id="qe-apellido" name="apellido" type="text" autocomplete="family-name" required aria-describedby="qe-apellido-err"><p class="err" id="qe-apellido-err" hidden></p></div></div>
+        <div class="field"><label for="qe-empresa">Empresa o de dónde viene la consulta</label><input id="qe-empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="qe-empresa-err qe-empresa-help"><p class="help" id="qe-empresa-help">Por ejemplo: la constructora, el estudio o la obra.</p><p class="err" id="qe-empresa-err" hidden></p></div>
+        <div class="field"><label for="qe-contacto">Mail o teléfono</label><input id="qe-contacto" name="contacto" type="text" autocomplete="email" spellcheck="false" required aria-describedby="qe-contacto-err qe-contacto-help"><p class="help" id="qe-contacto-help">Te respondemos por acá.</p><p class="err" id="qe-contacto-err" hidden></p></div>
+        <div class="field">
+          <div class="field-row"><label for="qe-descripcion">Qué necesitás</label><span class="counter dcount" aria-live="polite"></span></div>
+          <textarea id="qe-descripcion" name="descripcion" maxlength="800" required aria-describedby="qe-descripcion-err qe-descripcion-help"></textarea>
+          <p class="help" id="qe-descripcion-help">Qué muebles, cuántas unidades o ambientes, y para cuándo. Hasta 800 caracteres.</p>
+          <p class="err" id="qe-descripcion-err" hidden></p>
+        </div>
+        <div class="drop">
+          <h3>Planos o renders</h3>
+          <p>PDF, DWG, DXF, SKP, JPG o PNG. Hasta 5 archivos de 10&nbsp;MB. Opcional.</p>
+          <input id="qe-files" class="sr-only file-input" type="file" multiple accept=".pdf,.dwg,.dxf,.skp,.jpg,.jpeg,.png">
+          <label class="btn btn--line" for="qe-files">Adjuntar planos</label>
+          <p class="small muted">O arrastralos a este recuadro.</p>
+          <p class="err file-err" role="alert" hidden></p>
+          <ul class="files" aria-label="Archivos adjuntos"></ul>
+        </div>
+        <fieldset class="msel"><legend>Sumá las muestras que te interesan <span class="muted">(opcional)</span></legend>
+          <p class="help">Las que guardaste en “Mis muestras” ya vienen marcadas. <span class="tbd">[colores reales a confirmar]</span></p>
+          <div class="picks"></div></fieldset>
+        <div><button class="btn" type="submit">Pedir cotización</button></div>
+      </div>
+    </form>
+    <div class="sent" hidden>
+      <h3 tabindex="-1">Pedido enviado</h3>
+      <p>Recibimos tu pedido, los archivos y las muestras. Te respondemos al contacto que dejaste. <span class="tbd">[plazo de respuesta a confirmar]</span></p>
+      <dl></dl>
+      <div><button class="btn btn--line again" type="button">Enviar otro pedido</button></div>
+    </div>
+  </section>
+</main>
+<div id="foot"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ECEDE8">
+<title>Hoja de diseño · Prototipo v2 · Carpintería Massone</title>
+<meta name="description" content="Paleta, tipografía, componentes, movimiento y decisiones del prototipo v2, para pasar a Figma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="hoja">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="rail" id="rail"></div>
+<div class="content">
+  <div id="topbar"></div>
+  <main id="main" class="wrap hoja">
+
+    <section class="lamina" aria-labelledby="h1">
+      <div class="page-head">
+        <div>
+          <h1 id="h1">Hoja de diseño</h1>
+          <p class="lede">Prototipo v2, “Del plano al mueble”. Todo lo necesario para pasarlo a Figma, más los nombres para Edificios y las preguntas para Ale.</p>
+        </div>
+        <dl class="cajetin" aria-label="Rótulo de la lámina">
+          <div><dt>Lámina</dt><dd>00</dd></div>
+          <div class="c-title"><dt>Título</dt><dd>Sistema</dd></div>
+          <div><dt>Versión</dt><dd>v2</dd></div>
+          <div><dt>Fecha</dt><dd>11/2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-pal">
+      <h2 id="h-pal">Paleta</h2>
+      <p class="measure small muted">Azul y dorado salen exactos del archivo del logo (los dos colores con más píxeles). El Pantone sigue pendiente. Contraste medido contra la lámina <code>#FBFBF8</code>.</p>
+      <div class="sw-row" style="margin-top:16px">
+        <div class="sw"><i style="background:#1E3152"></i><div><b>Azul Massone</b><span class="num">#1E3152</span><span>Trazo de planos, texto, botones · 12,5:1</span></div></div>
+        <div class="sw"><i style="background:#AE8C37"></i><div><b>Dorado Massone</b><span class="num">#AE8C37</span><span>Solo líneas de cota y línea de corte · 3,1:1 (no para texto)</span></div></div>
+        <div class="sw"><i style="background:#7A6224"></i><div><b>Dorado texto</b><span class="num">#7A6224</span><span>Cifras chicas y “a confirmar” · 5,6:1</span></div></div>
+        <div class="sw"><i style="background:#ECEDE8"></i><div><b>Tablero</b><span class="num">#ECEDE8</span><span>Fondo general</span></div></div>
+        <div class="sw"><i style="background:#FBFBF8"></i><div><b>Lámina</b><span class="num">#FBFBF8</span><span>Superficie de contenido</span></div></div>
+        <div class="sw"><i style="background:#4A5160"></i><div><b>Grafito</b><span class="num">#4A5160</span><span>Texto secundario · 7,7:1</span></div></div>
+        <div class="sw"><i style="background:#C9CCC3"></i><div><b>Línea</b><span class="num">#C9CCC3</span><span>Bordes de lámina y piezas</span></div></div>
+        <div class="sw"><i style="background:#A3362A"></i><div><b>Error</b><span class="num">#A3362A</span><span>6,5:1</span></div></div>
+        <div class="sw"><i style="background:#2E5E46"></i><div><b>Enviado</b><span class="num">#2E5E46</span><span>7,2:1</span></div></div>
+      </div>
+      <p class="small" style="margin-top:14px">Sin fondo azul tipo blueprint: el azul es tinta sobre papel, nunca fondo de página.</p>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-tip">
+      <h2 id="h-tip">Tipografía · familia IBM Plex</h2>
+      <p class="measure small muted">Una sola familia con tres voces. Remite al dibujo técnico sin ser fría: Plex tiene terminaciones humanistas. No repite Archivo, la fuente de la propuesta 1.</p>
+      <div class="tbl-wrap"><table class="tbl" style="margin-top:12px">
+        <thead><tr><th scope="col">Rol</th><th scope="col">Fuente</th><th scope="col">Tamaño / interlínea</th><th scope="col">Uso</th></tr></thead>
+        <tbody>
+          <tr><td>Rotulación</td><td style="font-family:var(--f-rot);font-weight:600;font-size:1.25rem">IBM Plex Sans Condensed 600</td><td><code>40–84 / 0,98</code> · <code>28–40 / 1,08</code> · <code>22</code></td><td>Títulos de lámina y de sección. En minúscula, como un rótulo escrito.</td></tr>
+          <tr><td>Lectura</td><td>IBM Plex Sans 400 · 500 · 600</td><td><code>17 / 1,55</code> base · <code>22 / 1,4</code> bajada · <code>15</code> · <code>13</code></td><td>Texto, campos, botones (600).</td></tr>
+          <tr><td>Medida</td><td style="font-family:var(--f-mono)">IBM Plex Mono 400 · 500</td><td><code>13</code> fijo en pantalla</td><td>Solo cotas, cajetín y medidas. Las cifras se calculan a 13 px reales en cualquier ancho.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-ret">
+      <h2 id="h-ret">Retícula y forma</h2>
+      <ul class="list-plain measure">
+        <li><b>Módulo placa 260 : 183.</b> Fotos, escenarios de plano y tarjetas del catálogo usan esa proporción (horizontal). La columna del índice mide <code>248 px</code>; el contenido, hasta <code>1120 px</code>.</li>
+        <li><b>Desktop 1440:</b> índice de láminas fijo a la izquierda. <b>Celular 390:</b> barra superior con botón “Láminas” que abre el índice como hoja desde abajo.</li>
+        <li><b>Punta curva (R).</b> Las piezas (fotos, planos, tarjetas, pedido) llevan <code>R 18 px</code>. Las láminas son papel: <code>3 px</code>. Botones y campos: <code>10 px</code>. En los planos, la terminación curva redondea cuerpo y frentes, y se marca con una R.</li>
+        <li><b>Márgenes:</b> <code>clamp(20px, 3,4vw, 56px)</code>. Separación entre piezas: <code>clamp(16px, 2vw, 28px)</code>.</li>
+      </ul>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-comp">
+      <h2 id="h-comp">Componentes</h2>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th scope="col">Componente</th><th scope="col">Qué hace</th><th scope="col">Estados</th></tr></thead>
+        <tbody>
+          <tr><td>Índice de láminas</td><td>Navegación principal. Número de lámina + nombre. Massone Obra lleva “Para constructoras”.</td><td>Normal, hover, actual (lámina blanca con borde), foco</td></tr>
+          <tr><td>Lámina</td><td>Contenedor de cada bloque, con marcas de corte en dos esquinas.</td><td>Normal; prioritaria (borde azul) para Massone Obra</td></tr>
+          <tr><td>Cajetín</td><td>Rótulo del plano: lámina, título, medidas o público, fecha. Solo en el hero, en el encabezado de cada sección y en la ficha.</td><td>4 celdas en fila; 2 × 2 en celular</td></tr>
+          <tr><td>Plano / foto</td><td>Escenario 260:183 con el plano SVG y la foto encima. Selector “Plano · Foto”.</td><td>Plano, foto, construyendo, cortando</td></tr>
+          <tr><td>Cota</td><td>Línea de medida dorada con trazos de extensión y marcas a 45°. Cifra en Plex Mono 13.</td><td>Se interpola al cambiar la medida</td></tr>
+          <tr><td>Opción (chip)</td><td>Radio con etiqueta visible; manija y terminación llevan su mini dibujo.</td><td>Normal, elegido (borde 1,5 azul + fondo), foco, deshabilitado (borde de trazos + rayado de corte)</td></tr>
+          <tr><td>Muestra de color</td><td>Chip con muestra. “Solo recta” debajo de los colores sin curva.</td><td>Deshabilitada cuando la terminación es curva, con el motivo escrito</td></tr>
+          <tr><td>Tu pedido</td><td>Resumen fijo a la derecha con nombre opcional, WhatsApp y mail. En celular, barra fija abajo.</td><td>Se actualiza con cada opción</td></tr>
+          <tr><td>Zona de planos</td><td>Recuadro de papel milimetrado para arrastrar o elegir archivos. Lista con “Quitar”.</td><td>Vacía, arrastrando (borde dorado), con archivos, error de archivo</td></tr>
+          <tr><td>Formulario de cotización</td><td>Nombre, apellido, empresa u origen, contacto, (obra y unidades en Massone Obra), descripción con contador de 800.</td><td>Vacío, con error (resumen con enlaces + error en cada campo), enviando, enviado</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-mov">
+      <h2 id="h-mov">Movimiento</h2>
+      <p class="measure small muted">Un solo momento largo: el plano se construye y la máquina “corta” hasta la foto. Todo lo demás es respuesta inmediata a lo que hace la persona.</p>
+      <div class="tbl-wrap"><table class="tbl" style="margin-top:12px">
+        <thead><tr><th scope="col">Animación</th><th scope="col">Cuándo</th><th scope="col">Propiedad</th><th scope="col">Duración</th><th scope="col">Curva</th></tr></thead>
+        <tbody>
+          <tr><td>Construcción del plano</td><td>Al cargar la portada</td><td><code>stroke-dashoffset</code> de cada línea</td><td>900 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+          <tr><td>Aparición de cotas y rótulos</td><td>Con el plano, desde 760 ms</td><td><code>opacity</code></td><td>240 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Relleno de color de frentes</td><td>Con el plano, desde 700 ms</td><td><code>opacity</code></td><td>300 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Corte a foto</td><td>A los 1500 ms</td><td><code>clip-path: inset()</code> de izquierda a derecha</td><td>700 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+          <tr><td>Línea de corte dorada</td><td>Junto con el corte</td><td><code>transform: translateX</code></td><td>700 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+          <tr><td>Cambio Plano / Foto</td><td>Al tocar el selector</td><td><code>clip-path</code></td><td>360 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+          <tr><td>Cota que se actualiza</td><td>Al elegir otra medida</td><td>Ancho del mueble y cifra (redibujo)</td><td>240 ms</td><td><code>cubic-bezier(0.33, 1, 0.68, 1)</code></td></tr>
+          <tr><td>Botón presionado</td><td><code>:active</code></td><td><code>transform: scale(0.97)</code></td><td>140 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Índice en celular, abre</td><td>Botón “Láminas”</td><td><code>transform: translateY</code></td><td>320 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+          <tr><td>Índice en celular, cierra</td><td>Cerrar, Esc o fondo</td><td><code>transform: translateY</code></td><td>200 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Hover y selección</td><td>Opciones, enlaces, tarjetas</td><td><code>background-color</code>, <code>border-color</code></td><td>150 ms</td><td><code>ease</code></td></tr>
+        </tbody></table></div>
+      <p class="small" style="margin-top:12px">Con <code>prefers-reduced-motion</code>: sin construcción ni corte. La portada muestra la foto y el plano está a un toque; la cota cambia al instante; el índice aparece sin deslizar.</p>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-dec">
+      <h2 id="h-dec">Decisiones</h2>
+      <ul class="list-plain measure">
+        <li><b>Se navega como un juego de láminas,</b> no como un catálogo: el índice numerado es el orden real de las secciones, y Massone Obra va segunda, después de la portada, por ser la prioridad comercial.</li>
+        <li><b>Las cotas son funcionales:</b> todo plano está a escala real dentro de su escenario, así un rack de 60 se ve chico al lado del de 180.</li>
+        <li><b>El proceso es la única secuencia numerada,</b> y los 15 días se comparan con los 2 a 3 meses de una mueblería en la misma escala.</li>
+        <li><b>Los colores sin curva</b> se deshabilitan con el motivo escrito, en las dos direcciones: si elegís curva se apagan Roble y Nogal; si elegís Roble, se apaga Curva.</li>
+        <li><b>El cajón interno</b> se dibuja con línea de trazos, como se dibuja lo oculto en un plano.</li>
+        <li><b>Nada se cobra:</b> la ficha arma el mensaje de WhatsApp o el mail con mueble, opciones, detalles y nombre.</li>
+        <li><b>Fotos:</b> todas son lugares reservados con rayado de corte y una etiqueta de qué foto va. La del proceso es la CNC cortando.</li>
+        <li><b>Descartado:</b> despiece de placa en el hero (lo usa la propuesta 1), etiquetas en mayúsculas, fondo azul.</li>
+      </ul>
+    </section>
+
+    <section class="lamina" id="nombres" aria-labelledby="h-nom">
+      <h2 id="h-nom">Tres nombres para Edificios</h2>
+      <ol class="names">
+        <li><b>Massone Obra</b> <span class="small">Es el que usa este prototipo. Forma par con Massone Home: una línea para la casa y otra para la obra. Dice “colocación en obra” sin explicarlo.</span></li>
+        <li><b>Equipamiento de obra</b> <span class="small">Es la palabra que usa una constructora cuando presupuesta: describe el servicio y no el tamaño del edificio.</span></li>
+        <li><b>Obra residencial</b> <span class="small">Aclara que son departamentos y no oficinas, y separa la sección de Empresarial.</span></li>
+      </ol>
+      <p class="xsmall muted" style="margin-top:12px">Descartados por el cliente: “Edifice” y “Buildings”.</p>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-cmp">
+      <h2 id="h-cmp">Comparación con la propuesta 1</h2>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th scope="col"></th><th scope="col">Propuesta 1 · “Cota”</th><th scope="col">Propuesta 2 · “Del plano al mueble”</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Navegación</th><td>Barra superior clásica</td><td>Índice de láminas lateral; en celular, hoja desde abajo</td></tr>
+          <tr><th scope="row">Portada</th><td>Despiece de placa y fotos grandes con puntas curvas asimétricas</td><td>Un mueble que se dibuja y se corta a foto; cada sección es una lámina con foto y su plano</td></tr>
+          <tr><th scope="row">Tipografía</th><td>Archivo, ancha</td><td>IBM Plex Condensed, Sans y Mono</td></tr>
+          <tr><th scope="row">Ficha</th><td>Estilo marketplace: imagen a la izquierda, opciones a la derecha</td><td>Plano a escala con vista frontal y lateral, especificación tipo tabla y pedido fijo al costado</td></tr>
+          <tr><th scope="row">Funciona mejor para</th><td>Particulares que comparan muebles como en un e-commerce; lectura rápida</td><td>Constructoras, estudios y empresas que leen planos y valoran la precisión; deja claro el diferencial de fabricar desde el dibujo</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-preg">
+      <h2 id="h-preg">Preguntas para Ale</h2>
+      <ol class="measure" style="display:grid; gap:10px; padding-left:20px">
+        <li><b>Nombres:</b> ¿cuál de los tres nombres para Edificios elegís? ¿Seguimos con “Empresarial”, “Modulares y placares” y “Massone Home”?</li>
+        <li><b>Precios:</b> ¿se muestran en la ficha o van “a consultar”? Si se muestran: ¿pesos, dólares o ambos? ¿Con o sin IVA?</li>
+        <li><b>Empresarial:</b> ahora que Edificios es aparte, ¿qué queda acá? ¿Recepciones, puestos de trabajo, coffee point y phone booth? ¿Fabrican phone booths? ¿Lleva el mismo formulario?</li>
+        <li><b>Massone Obra:</b> ¿qué datos de las obras podemos publicar: nombre del edificio, dirección, cantidad de unidades? ¿El formulario es el mismo que Empresarial?</li>
+        <li><b>Mayoristas:</b> ¿cómo distinguimos en el sitio al mayorista del particular en Modulares?</li>
+        <li><b>Variantes:</b> ¿qué opciones lleva cada mueble, qué colores hay y cuáles no admiten terminación curva?</li>
+        <li><b>Medidas:</b> altos y profundidades reales de cada mueble, y medidas mínimas y máximas de un placar.</li>
+        <li><b>Plazo:</b> ¿los 15 días valen para todo, o cambian entre Home, placares y obra?</li>
+        <li><b>Fotos:</b> ¿nos pasás fotos de la CNC y de departamentos terminados para reemplazar los lugares reservados?</li>
+      </ol>
+    </section>
+
+    <div id="foot"></div>
+  </main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

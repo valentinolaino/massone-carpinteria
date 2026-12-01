@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoja de diseño · Propuesta 3 «Gran formato» · Carpintería Massone</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components/header.css">
+<link rel="stylesheet" href="assets/css/components/panel.css">
+<link rel="stylesheet" href="assets/css/components/card.css">
+<link rel="stylesheet" href="assets/css/components/variant-selector.css">
+<link rel="stylesheet" href="assets/css/components/quote-form.css">
+<link rel="stylesheet" href="assets/css/components/footer.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components/icons.js"></script>
+<script src="assets/js/components/header.js"></script>
+<script src="assets/js/components/panel.js"></script>
+<script src="assets/js/components/card.js"></script>
+<script src="assets/js/components/footer.js"></script>
+<style>
+  .sh { padding-block: 48px 120px; }
+  .sh h1 { font-size: var(--fs-1); }
+  .sh > section { padding-top: 72px; margin-top: 72px; border-top: 1px solid var(--rule-strong); }
+  .sh h2 { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2); line-height: 1; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .sh h3 { font-weight: 600; font-size: 1.0625rem; margin: 32px 0 12px; }
+  .sh p + p { margin-top: 12px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; }
+  .toc a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-s); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+  th { background: var(--stone); font-weight: 600; white-space: nowrap; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td code, p code { font-size: 0.85em; background: var(--stone); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 600; white-space: nowrap; }
+  .sw-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .sw-card { border: 1px solid var(--rule); border-radius: var(--r-s); overflow: hidden; }
+  .sw-card span { display: block; height: 72px; }
+  .sw-card div { padding: 10px 12px; font-size: 0.875rem; }
+  .sw-card strong { display: block; }
+  .type-row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .type-row small { color: var(--ink-soft); }
+  .demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; padding: 24px; background: var(--stone); border-radius: var(--r-s); }
+  .demo--col { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .space { display: flex; align-items: center; gap: 14px; padding: 6px 0; font-size: 0.875rem; }
+  .space i { display: block; height: 14px; background: var(--ink); border-radius: 2px; }
+  pre { margin: 0; padding: 20px; background: var(--stone); border-radius: var(--r-s); overflow-x: auto; font-size: 12.5px; line-height: 1.35; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } .type-row { grid-template-columns: 1fr; gap: 4px; } }
+  .names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .names article { padding: 24px; background: var(--stone); border-radius: var(--tip-s) 4px 4px 4px; display: grid; gap: 10px; align-content: start; }
+  .names strong { font-family: var(--f-display); font-weight: 400; font-size: 2.5rem; line-height: 1; }
+  @media (max-width: 860px) { .names { grid-template-columns: 1fr; } }
+  .mail { max-width: 640px; border: 1px solid var(--rule); border-radius: var(--r-s); overflow: hidden; font-size: 0.9375rem; }
+  .mail__h { background: var(--ink); color: #FFF; padding: 18px 22px; display: flex; gap: 12px; align-items: center; }
+  .mail__b { padding: 22px; display: grid; gap: 14px; }
+  .mail__b dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; }
+  .mail__b dt { color: var(--ink-soft); }
+  ol.q { padding-left: 1.2em; display: grid; gap: 10px; max-width: 80ch; }
+</style>
+</head>
+<body data-page="hoja">
+<div id="m-hdr"></div><script>MS.renderHeader(document.getElementById('m-hdr'))</script>
+<main id="contenido" class="wrap sh">
+  <h1 class="d-1">Hoja de diseño</h1>
+  <p class="lead" style="margin-top:20px">Propuesta 3, «Gran formato», para pasar a Figma y después a Astro + React + TypeScript. Incluye los tokens, los componentes con sus estados, el movimiento, los nombres para Edificios, la cobertura de requerimientos y las preguntas para Ale.</p>
+  <nav class="toc" aria-label="En esta hoja">
+    <a class="link" href="#concepto">Concepto</a><a class="link" href="#paleta">Paleta</a><a class="link" href="#tipo">Tipografía</a><a class="link" href="#espacio">Espaciado y forma</a><a class="link" href="#componentes">Componentes y estados</a><a class="link" href="#movimiento">Movimiento</a><a class="link" href="#nombres">Nombres para Edificios</a><a class="link" href="#mail">Mail de cotización</a><a class="link" href="#cobertura">Cobertura</a><a class="link" href="#comparacion">Las tres propuestas</a><a class="link" href="#preguntas">Preguntas para Ale</a><a class="link" href="#pantallas">Pantallas</a>
+  </nav>
+
+  <section id="concepto" aria-labelledby="t-concepto">
+    <h2 id="t-concepto">Concepto</h2>
+    <p class="measure">Toda la audacia está en una sola pieza: la portada con las cuatro secciones como cuatro paneles de foto a pantalla completa. Al pasar el mouse, el panel elegido se abre y muestra su texto y su botón. Al hacer clic, ese panel se convierte en el encabezado de la sección con una transición continua (View Transitions entre documentos). El resto del sitio es sobrio: fondo blanco, un gris piedra frío para separar bloques, el azul del logo en la tipografía y el dorado solo en líneas finas.</p>
+    <h3>Qué le faltaba a «El muestrario» y cómo lo resuelve esta versión</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Faltaba o no funcionaba</th><th>En «Gran formato»</th></tr></thead>
+      <tbody>
+        <tr><td>La portada no era «cuatro pantallas grandes con una imagen cada una»: era una grilla de muestras con tamaños distintos.</td><td>Cuatro paneles a pantalla completa, uno por sección. En el celular, uno por pantalla.</td></tr>
+        <tr><td>Sin página 404, sin menú del celular diseñado como pantalla y sin estados de carga ni de envío.</td><td>404 con salida a las cuatro secciones, menú en hoja inferior para el pulgar, y estados vacío, cargando, error, deshabilitado, enviando y enviado.</td></tr>
+        <tr><td>Adjuntos sin vista previa, sin estado «enviando» ni falla de envío.</td><td>Vista previa de cada archivo, errores por archivo, «Enviando pedido…», «Pedido enviado» y falla de envío sin perder los datos.</td></tr>
+        <tr><td>Se alejó del pedido con pantallas extra (Terminaciones, Mis muestras) y una lista de muestras guardadas.</td><td>Solo lo pedido. Las terminaciones viven dentro de la ficha, donde se decide.</td></tr>
+        <tr><td>Edificios no era claramente la prioridad.</td><td>Desarrollos va primero, más ancho, con la marca «Para constructoras», y es la sección con más bloques (unidades, escala, proceso, referencias y formulario).</td></tr>
+        <tr><td>No mostraba la maquinaria ni el proceso de 15 días en la portada.</td><td>Bloque de 15 días con los 5 pasos y bloque del taller con la CNC.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Bocetos de los que partió el diseño</h3>
+    <div class="grid2">
+<pre aria-label="Boceto de la portada en desktop">PORTADA · DESKTOP 1440
+┌───────────────────────────────────────────────────────────┐
+│ M Carpintería Massone   Desarrollos Empresarial … Contacto [WA] │
+├───────────────────────────────────────────────────────────┤
+│ Muebles a medida y en serie,          Carpintería mecánica │
+│ fabricados en unos 15 días.           con taller propio…   │
+├──────────────┬─────────┬─────────┬─────────┤
+│●Para         │         │         │         │
+│ constructoras│  FOTO   │  FOTO   │  FOTO   │  ← hover:
+│    FOTO      │         │         │         │    el panel crece
+│              │         │         │         │    y los demás se
+│ Desarrollos  │Empresa- │Modulares│ Massone │    angostan
+│ Cocinas, pla…│rial     │y placar.│ Home    │
+│ [Ver oferta] │         │         │         │
+└──────────────┴─────────┴─────────┴─────────┘
+  15 días + 5 pasos  ·  El taller (CNC)  ·  Pie</pre>
+<pre aria-label="Boceto de la portada en celular">PORTADA · CELULAR 390
+┌──────────────────────┐
+│ M Massone  [WA][Menú]│
+├──────────────────────┤
+│ Muebles a medida y   │
+│ en serie, en 15 días │
+│ Carpintería mecánica…│
+├──────────────────────┤
+│●Para constructoras   │
+│        FOTO          │
+│ Desarrollos          │
+│ Cocinas, placares…   │
+│ [Ver la oferta]      │
+├──────────────────────┤  ← cada panel
+│  FOTO (100svh)       │    ocupa la
+│ Empresarial  [Ver]   │    pantalla
+└──────────────────────┘</pre>
+<pre aria-label="Boceto de Desarrollos">DESARROLLOS
+┌───────────────────────────────────────┐
+│        FOTO A PANTALLA COMPLETA       │ ← el panel convertido
+│ Para constructoras                    │
+│ Desarrollos (≈200 px)                 │
+├───────────────────────────────────────┤
+│ Equipamos edificios      Para · Obras │
+│ completos, unidad por    Incluye·Plazo│
+│ unidad.                  [Pedir cotiz.]│
+├───────────────────────────────────────┤
+│ Qué lleva cada unidad (4 fotos)       │
+│ Obras grandes · medianas · chicas     │
+│ Cómo trabajamos con la constructora   │
+│ Obras de referencia (edificio/direc.) │
+│ Formulario de cotización              │
+└───────────────────────────────────────┘</pre>
+<pre aria-label="Boceto de la ficha de producto">FICHA DE PRODUCTO
+┌─────────────────────────┬─────────────────┐
+│ Inicio / Massone Home / Rack de TV        │
+│                         │ Rack de TV      │
+│   FOTO 5:4 (fija)       │ Precio por cons.│
+│                         │ Medida 60 90 …  │
+│ [amb][curva][manija]    │ Frente  Cajón   │
+│ ┌ vista esquemática ┐   │ Manija  Termin. │
+│ │ ▭▭▭  se actualiza │   │ Color (nombres) │
+│ └───────────────────┘   │ Detalles ≤30 p. │
+│                         │ ┌ Tu elección ┐ │
+│                         │ │ resumen     │ │
+│                         │ │ Tu nombre   │ │
+│                         │ │[WhatsApp]   │ │
+│                         │ │ por mail    │ │
+└─────────────────────────┴─────────────────┘</pre>
+    </div>
+    <p class="small muted" style="margin-top:16px">Revisión contra el brief: el primer boceto tenía un rótulo «01 / 02 / 03 / 04» en cada panel. Lo saqué porque las secciones no son una secuencia. También probé el título de la portada a 120 px. Lo bajé a 60 px porque competía con los paneles, que son el momento principal. Los títulos de 120 px o más quedaron en los paneles abiertos y en los encabezados de sección.</p>
+  </section>
+
+  <section id="paleta" aria-labelledby="t-paleta">
+    <h2 id="t-paleta">Paleta</h2>
+    <p class="measure">Sale del logo: azul <code>#1E3152</code> y dorado <code>#AE8C37</code> (extraídos del PNG; el Pantone está pendiente). Tema claro. El azul va en la tipografía y en el botón principal, nunca como fondo dominante. El dorado no se usa para texto chico porque no llega a AA: para eso está su versión oscurecida.</p>
+    <div class="sw-row" style="margin-top:20px">
+      <div class="sw-card"><span style="background:#1E3152"></span><div><strong>Azul Massone</strong>#1E3152 · texto, títulos, botón principal · 12,6:1</div></div>
+      <div class="sw-card"><span style="background:#4A5570"></span><div><strong>Azul secundario</strong>#4A5570 · texto secundario · 7,4:1</div></div>
+      <div class="sw-card"><span style="background:#AE8C37"></span><div><strong>Dorado</strong>#AE8C37 · líneas, foco, marcas. No para texto</div></div>
+      <div class="sw-card"><span style="background:#75601F"></span><div><strong>Dorado texto</strong>#75601F · texto chico de acento · 5,9:1</div></div>
+      <div class="sw-card"><span style="background:#FFFFFF;box-shadow:inset 0 -1px 0 #D8DAD5"></span><div><strong>Papel</strong>#FFFFFF · fondo</div></div>
+      <div class="sw-card"><span style="background:#EFF0EC"></span><div><strong>Piedra</strong>#EFF0EC · bloques alternos, resumen, pie</div></div>
+      <div class="sw-card"><span style="background:#D8DAD5"></span><div><strong>Línea</strong>#D8DAD5 / #A9ADB5 fuerte</div></div>
+      <div class="sw-card"><span style="background:#1F7A4D"></span><div><strong>WhatsApp</strong>#1F7A4D · solo el botón de WhatsApp · 5,3:1 con blanco</div></div>
+      <div class="sw-card"><span style="background:#A3362A"></span><div><strong>Error</strong>#A3362A sobre #FBEDEA</div></div>
+      <div class="sw-card"><span style="background:#2E5E46"></span><div><strong>Éxito</strong>#2E5E46 sobre #EAF2ED</div></div>
+    </div>
+    <h3>Sobre las fotos</h3>
+    <p class="measure">Degradado de lectura solo en el tercio inferior: <code>rgba(12,18,30,.78) → .42 (32%) → 0 (58%)</code>. Con texto blanco da más de 7:1 en la zona del título aunque la foto sea clara, sin teñir la imagen con un velo de color.</p>
+    <h3>Colores de placa (contenido, no interfaz)</h3>
+    <p class="measure">Blanco, Lino, Gris piedra y Grafito admiten curva. Roble y Nogal (con veta) no la admiten. <span class="tbd">[colores reales y regla de curva a confirmar con Massone]</span></p>
+  </section>
+
+  <section id="tipo" aria-labelledby="t-tipo">
+    <h2 id="t-tipo">Tipografía</h2>
+    <p class="measure"><strong>Instrument Serif</strong> para títulos: un serif de revista, angosto y de alto contraste, que funciona entre 120 y 210 px sin ocupar media pantalla. <strong>Geist</strong> para el texto: un sans neutro y muy legible a 17 px. Las tres propuestas no comparten tipografías: la 1 usa Archivo, la 2 IBM Plex y la anterior 3 usaba Literata con Hanken Grotesk. Las dos fuentes son de Google Fonts, con licencia OFL.</p>
+    <div style="margin-top:16px">
+      <div class="type-row"><small>Mega · 64→168 px · 0,86 · −0,035em</small><span class="d-mega" style="font-size:clamp(3rem,7vw,7rem)">Desarrollos</span></div>
+      <div class="type-row"><small>Título 1 · 48→104 px · 0,92</small><span class="d-1" style="font-size:clamp(2.5rem,5vw,5rem)">Pedí cotización.</span></div>
+      <div class="type-row"><small>Título 2 · 36→64 px · 1,0</small><span class="d-2">Qué lleva cada unidad.</span></div>
+      <div class="type-row"><small>Título 3 · 28→36 px · 1,08</small><span class="d-3">Placares</span></div>
+      <div class="type-row"><small>Entrada · 18→21 px Geist 400 · 1,5</small><span class="lead">Fabricamos en serie los muebles de todas las unidades.</span></div>
+      <div class="type-row"><small>Texto · 17 px Geist 400 · 1,55</small><span>Medimos el espacio o partimos de tus planos.</span></div>
+      <div class="type-row"><small>Etiqueta · 15–16 px Geist 600</small><span style="font-weight:600">Mail o WhatsApp para responderte</span></div>
+      <div class="type-row"><small>Chico · 14 px Geist 400</small><span class="small muted">Te llega una copia por mail.</span></div>
+    </div>
+  </section>
+
+  <section id="espacio" aria-labelledby="t-espacio">
+    <h2 id="t-espacio">Espaciado y forma</h2>
+    <div class="grid2">
+      <div>
+        <p>Base 8. Márgenes laterales <code>clamp(20px, 4vw, 64px)</code>. Ancho máximo 1312 px. Bloques separados por <code>clamp(64px, 9vw, 144px)</code>. Grilla de 12 columnas con calle de 16 a 32 px.</p>
+        <div style="margin-top:16px">
+          <div class="space"><i style="width:4px"></i>4</div><div class="space"><i style="width:8px"></i>8</div><div class="space"><i style="width:12px"></i>12</div><div class="space"><i style="width:16px"></i>16</div><div class="space"><i style="width:24px"></i>24</div><div class="space"><i style="width:32px"></i>32</div><div class="space"><i style="width:48px"></i>48</div><div class="space"><i style="width:64px"></i>64</div><div class="space"><i style="width:96px"></i>96</div><div class="space"><i style="width:144px"></i>144</div>
+        </div>
+      </div>
+      <div>
+        <p><strong>La punta curva de Massone</strong> se aplica en una sola esquina, siempre arriba a la izquierda: 44 px en fotos grandes y tarjetas (32 px en el celular) y 24 px en piezas chicas. Las demás esquinas llevan 4 a 6 px. En las tarjetas, la punta se abre al pasar el mouse. Los paneles de la portada no la llevan: van al corte, como una revista.</p>
+        <div style="display:flex;gap:16px;margin-top:20px">
+          <div class="ph tip" data-tono="placar" style="width:180px;aspect-ratio:4/5"></div>
+          <div class="ph tip-s" data-tono="grafito" style="width:120px;aspect-ratio:4/5"></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">Tarjetas en 4:5 o apaisadas (16:10). Nunca cuadradas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="componentes" aria-labelledby="t-comp">
+    <h2 id="t-comp">Componentes y estados</h2>
+    <p class="measure">Cada componente es un archivo separado en <code>assets/js/components/</code> y <code>assets/css/components/</code>. Equivalencia en Astro: <code>Header.astro</code> + <code>MobileMenu.tsx</code>, <code>Panels.astro</code>, <code>SectionHero.astro</code>, <code>ProductCard.astro</code>, <code>VariantSelector.tsx</code>, <code>QuoteForm.tsx</code> y <code>Footer.astro</code>. Los datos de <code>data.js</code> pasan a colecciones de contenido tipadas.</p>
+
+    <h3>Botones: normal, deshabilitado, con foco y apretado (scale 0,97)</h3>
+    <div class="demo">
+      <a class="btn btn--primary" href="#componentes">Pedir cotización</a>
+      <a class="btn btn--wa" href="#componentes"><script>document.write(MS.icon('wa'))</script>Consultar por WhatsApp</a>
+      <a class="btn" href="#componentes">Enviar otro pedido</a>
+      <button class="btn btn--primary" disabled>Pedir cotización</button>
+      <button class="btn btn--primary qf__submit is-loading" disabled><span>Enviando pedido…</span></button>
+    </div>
+
+    <h3>Selector de variantes: elegido, normal y deshabilitado con motivo</h3>
+    <div class="demo demo--col">
+      <div class="opts opts--4">
+        <label class="opt"><input type="radio" name="d1" disabled><span class="opt__face"><span class="opt__t">60 cm</span></span></label>
+        <label class="opt"><input type="radio" name="d1"><span class="opt__face"><span class="opt__t">90 cm</span></span></label>
+        <label class="opt"><input type="radio" name="d1" checked><span class="opt__face"><span class="opt__t">120 cm</span></span></label>
+        <label class="opt"><input type="radio" name="d1"><span class="opt__face"><span class="opt__t">180 cm</span></span></label>
+      </div>
+      <div class="sw" style="grid-template-columns:1fr 1fr">
+        <label class="sw__i"><input type="radio" name="d2" checked><span class="sw__chip" style="--c:#3A3C41"></span><span class="sw__n">Grafito</span></label>
+        <label class="sw__i"><input type="radio" name="d2" disabled><span class="sw__chip sw__chip--veta" style="--c:#6B4A33"></span><span class="sw__n">Nogal</span><span class="sw__tag">Sin curva</span></label>
+      </div>
+      <p class="vs__why" style="margin:0"><script>document.write(MS.icon('alert'))</script><span><strong>Nogal no admite terminación curva.</strong> El canto no puede seguir la curva sin cortar la veta. <span class="tbd">[a confirmar]</span></span></p>
+    </div>
+
+    <h3>Campos: vacío, con foco, con error y deshabilitado</h3>
+    <div class="demo demo--col">
+      <div class="field"><label for="h1x">Nombre</label><input id="h1x"></div>
+      <div class="field has-err"><label for="h2x">Mail o WhatsApp para responderte</label><input id="h2x" value="ana@" aria-invalid="true" aria-describedby="h2e"><p class="field__err" id="h2e"><script>document.write(MS.icon('alert'))</script><span>Revisá el mail: falta algo después de la @.</span></p></div>
+      <div class="field"><label for="h3x">Apellido</label><input id="h3x" disabled value="Pérez"></div>
+    </div>
+
+    <h3>Adjuntos: listo, preparando vista previa y con error</h3>
+    <ul class="files demo" role="list" style="display:grid">
+      <li class="file"><span class="file__thumb"><script>document.write(MS.icon('file'))</script></span><span class="file__txt"><span class="file__name">planta-tipo-A.pdf</span><span class="file__meta">2,3 MB, listo para enviar</span></span><button type="button" class="file__rm" aria-label="Quitar planta-tipo-A.pdf"><script>document.write(MS.icon('close'))</script></button></li>
+      <li class="file file--loading"><span class="file__thumb"></span><span class="file__txt"><span class="file__name">render-cocina.jpg</span><span class="file__meta">Preparando vista previa…</span></span><button type="button" class="file__rm" aria-label="Quitar render-cocina.jpg"><script>document.write(MS.icon('close'))</script></button></li>
+      <li class="file file--err"><span class="file__thumb"><script>document.write(MS.icon('alert'))</script></span><span class="file__txt"><span class="file__name">presupuesto.xlsx</span><span class="file__meta">Formato no admitido. Subilo como PDF, JPG, PNG, DWG o DXF.</span></span><button type="button" class="file__rm" aria-label="Quitar presupuesto.xlsx"><script>document.write(MS.icon('close'))</script></button></li>
+    </ul>
+
+    <h3>Formulario y catálogo en cada estado (enlaces directos)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Estado</th><th>Dónde verlo</th></tr></thead>
+      <tbody>
+        <tr><td>Formulario vacío</td><td><a class="link" href="edificios.html#cotizar">edificios.html#cotizar</a></td></tr>
+        <tr><td>Formulario con error</td><td><a class="link" href="edificios.html?estado=error#cotizar">?estado=error</a></td></tr>
+        <tr><td>Adjuntos con vista previa y error por archivo</td><td><a class="link" href="edificios.html?estado=adjuntos#cotizar">?estado=adjuntos</a></td></tr>
+        <tr><td>Enviando</td><td><a class="link" href="empresarial.html?estado=enviando#cotizar">?estado=enviando</a></td></tr>
+        <tr><td>Enviado</td><td><a class="link" href="edificios.html?estado=enviado#cotizar">?estado=enviado</a></td></tr>
+        <tr><td>Falla de envío (al enviar, la primera vez falla)</td><td><a class="link" href="empresarial.html?estado=fallo#cotizar">?estado=fallo</a></td></tr>
+        <tr><td>Catálogo cargando / vacío</td><td><a class="link" href="home.html?estado=cargando#catalogo">?estado=cargando</a> · <a class="link" href="home.html?estado=vacio#catalogo">?estado=vacio</a></td></tr>
+        <tr><td>Ficha: color sin curva / curva elegida</td><td><a class="link" href="producto.html?p=rack&amp;estado=sin-curva">?estado=sin-curva</a> · <a class="link" href="producto.html?p=rack&amp;estado=curva">?estado=curva</a></td></tr>
+        <tr><td>Ficha: placar con medida del vano</td><td><a class="link" href="producto.html?p=placar">producto.html?p=placar</a></td></tr>
+        <tr><td>Ficha: mueble inexistente (error)</td><td><a class="link" href="producto.html?p=mesa-ratona">producto.html?p=mesa-ratona</a></td></tr>
+        <tr><td>Sitio en pausa</td><td><a class="link" href="pausa.html">pausa.html</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="movimiento" aria-labelledby="t-mov">
+    <h2 id="t-mov">Movimiento</h2>
+    <p class="measure">Un solo momento protagonista, el de los paneles. Todo lo demás es corto y responde a una acción. Las transiciones son CSS y se pueden interrumpir (si el mouse cambia de panel a mitad de camino, el ancho se redirige sin volver a cero). Con <code>prefers-reduced-motion: reduce</code>, todas las duraciones bajan a 0,01 ms y la View Transition se desactiva: el cambio es directo.</p>
+    <div class="tbl-wrap" style="margin-top:20px"><table>
+      <thead><tr><th>Animación</th><th>Disparador</th><th>Propiedad</th><th>Duración</th><th>Curva</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Panel se abre / los otros se angostan</strong></td><td>Mouse encima 70 ms (intención) o foco con teclado</td><td><code>flex-grow</code> 1 → 2,5 / 0,78</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td>Título del panel crece</td><td>Igual que arriba</td><td><code>font-size</code> 52 → 104 px</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td>Texto y botón del panel aparecen</td><td>Panel abierto (+120 ms de retraso)</td><td><code>grid-template-rows</code> 0fr → 1fr, <code>opacity</code>, <code>translateY(8px)</code></td><td>640 / 220 / 260 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code> / <code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Paneles vuelven al reposo</td><td>El mouse sale del grupo (120 ms de gracia)</td><td>Las mismas, sin retraso</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td><strong>Panel → encabezado de sección</strong></td><td>Clic en el panel (View Transition entre documentos, <code>pageswap</code>/<code>pagereveal</code>)</td><td>Posición y tamaño del panel y de su título</td><td>720 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+        <tr><td>Resto de la página sale / entra</td><td>Misma navegación</td><td><code>opacity</code></td><td>220 ms / 320 ms (+160 ms)</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Encabezado → panel (volver)</td><td>Botón atrás o logo</td><td>Inverso del anterior</td><td>720 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
+        <tr><td>Menú del celular abre / cierra</td><td>Botón «Menú» / «Cerrar menú», toque en el fondo, Esc</td><td><code>translateY(100% → 0)</code>, fondo <code>opacity</code></td><td>320 ms / 220 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td>Botón apretado</td><td><code>:active</code></td><td><code>scale(0.97)</code></td><td>160 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Punta de la tarjeta se abre</td><td>Mouse encima (solo puntero fino)</td><td><code>border-radius</code> 44 → 79 px</td><td>260 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Cambio de variante</td><td>Elegir medida, color, etc.</td><td>Borde y fondo de la opción; color de la vista esquemática</td><td>200 / 260 ms</td><td><code>ease</code></td></tr>
+        <tr><td>Pedido enviado</td><td>Envío correcto</td><td><code>opacity</code> + <code>translateY(10px)</code></td><td>360 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Barra fija de la ficha (celular)</td><td>El resumen entra o sale de pantalla</td><td><code>translateY(110%)</code></td><td>240 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Enviando (spinner) / cargando (esqueleto)</td><td>Envío en curso / catálogo cargando</td><td><code>rotate</code> / <code>opacity</code></td><td>700 ms / 1,4 s en bucle</td><td><code>linear</code> / <code>ease-in-out</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="nombres" aria-labelledby="t-nombres">
+    <h2 id="t-nombres">Tres nombres para Edificios</h2>
+    <p class="measure">Ninguno es «Edifice» ni «Buildings». En el prototipo se usa el primero; el subtítulo «Para constructoras» acompaña siempre, para que nadie dude de qué se trata.</p>
+    <div class="names" style="margin-top:20px">
+      <article><strong>Desarrollos</strong><p>Es la palabra del rubro inmobiliario para un edificio en construcción o en venta. Es corta y entra en el menú del celular. Habla el idioma de la constructora.</p></article>
+      <article><strong>Obra residencial</strong><p>Dice exactamente qué es: muebles para viviendas en obra. Es más descriptivo y deja afuera las oficinas, que van en Empresarial.</p></article>
+      <article><strong>Equipamiento de obra</strong><p>Pone el acento en el servicio (fabricar y colocar en obra) más que en el edificio. Es el más técnico de los tres y puede sonar a herramientas.</p></article>
+    </div>
+  </section>
+
+  <section id="mail" aria-labelledby="t-mail">
+    <h2 id="t-mail">Mail de cotización con formato propio (RF-12)</h2>
+    <p class="measure">Lo que le llega a Massone cuando alguien envía el formulario. Una función serverless arma este mail con los adjuntos y manda una copia a quien consultó. No hay base de datos.</p>
+    <div class="mail" style="margin-top:20px">
+      <div class="mail__h"><img src="assets/img/isotipo.png" width="34" height="27" alt="" style="filter:brightness(0) invert(1)"><div><strong>Nuevo pedido de cotización: Desarrollos</strong><br><span class="small" style="opacity:.85">Desde el sitio, 30/11/2026 [fecha de ejemplo]</span></div></div>
+      <div class="mail__b">
+        <dl><dt>De</dt><dd>Ana Pérez</dd><dt>Empresa / origen</dt><dd>Constructora (no se publica)</dd><dt>Responder a</dt><dd>ana@ejemplo.com</dd><dt>Obra</dt><dd>[edificio o dirección]</dd></dl>
+        <p><strong>Pedido</strong><br>Edificio de 24 unidades en 3 tipologías. Cocina, placar de dormitorio y vestidor en cada unidad.</p>
+        <p><strong>Adjuntos (2)</strong><br>planta-tipo-A.pdf (2,3 MB) · render-cocina.jpg (879 KB)</p>
+        <p class="small muted">Respondé este mail o escribile por WhatsApp. Este pedido no se guarda en el sitio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cobertura" aria-labelledby="t-cob">
+    <h2 id="t-cob">Cobertura de requerimientos</h2>
+    <p class="measure">Cada RF y RNF del plan de trabajo, con la pantalla y la forma en que se cumple. No queda ninguno sin cubrir. Los que dependen del hosting se cumplen en la publicación y el prototipo deja preparado lo que le toca.</p>
+    <div class="tbl-wrap" style="margin-top:20px"><table>
+      <thead><tr><th>ID</th><th>Requerimiento</th><th>Pantalla</th><th>Cómo se cumple</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>RF-01</td><td>Portada con las cuatro secciones, imagen grande y texto debajo</td><td>Portada</td><td>Cuatro paneles de foto a pantalla completa, con el título y el texto en la parte de abajo de cada imagen. En el celular, uno por pantalla.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-02</td><td>Edificios para constructoras, con fotos de departamentos y sin nombre de constructora</td><td>Desarrollos</td><td>Oferta, qué lleva cada unidad, escala de obra, proceso con la constructora y referencias con «nombre del edificio» o «dirección». Hay una nota visible: no se publican constructoras.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-03</td><td>Empresarial como carta de presentación</td><td>Empresarial</td><td>Recepciones, puestos de trabajo, coffee point y phone booth, con instalación, más el formulario.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-04</td><td>Formulario con nombre, apellido y empresa o de dónde viene</td><td>Formulario (Desarrollos y Empresarial)</td><td>Los tres campos son obligatorios y tienen validación y mensaje de error propio. Se suma un mail o WhatsApp para poder responder.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-05</td><td>Descripción en texto libre con límite de caracteres</td><td>Formulario</td><td>Área de texto con <code>maxlength</code> de 800 y contador «n de 800 caracteres», que avisa al llegar al 90%.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-06</td><td>Adjuntar planos o renders</td><td>Formulario</td><td>Botón y zona para arrastrar archivos. Muestra la vista previa de cada imagen, el ícono y el peso de los PDF, y errores por formato, peso o cantidad. Cada archivo se puede quitar.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-07</td><td>Catálogo estilo Mercado Libre: variantes dentro de la ficha</td><td>Ficha de producto</td><td>Todas las variantes se eligen en la misma ficha, con un resumen en vivo. La elección queda en la URL y se puede compartir.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-08</td><td>Medidas 60, 90, 120 y 180 cm, que salen de la placa</td><td>Ficha y Modulares</td><td>Selector con las cuatro medidas. Las que un mueble no tiene aparecen deshabilitadas, con el motivo y la referencia a la placa de 183 × 260 cm.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-09</td><td>Puertas o cajones, cajón interno, manija, terminación, color y medida, con colores que no van con curva</td><td>Ficha</td><td>Cada mueble define qué opciones aplica. El cajón interno se deshabilita con frente de cajones. Curva y veta se excluyen entre sí, con estado deshabilitado y una explicación visible.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-10</td><td>Detalles con límite de palabras</td><td>Ficha</td><td>Campo opcional con contador «n de 30 palabras». Si se pasa, muestra un error y bloquea la consulta hasta corregirlo.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-11</td><td>WhatsApp con mensaje precargado de quién consulta y qué eligió</td><td>Ficha, menú, encabezado, Contacto</td><td>Enlace <code>wa.me</code> con «Hola, soy [nombre]…», el mueble, cada variante, los detalles y el enlace a la ficha. Pide el nombre antes de abrir. No usa automatización paga.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-12</td><td>Envío por mail con formato personalizado y adjuntos</td><td>Formulario + esta hoja</td><td>El formulario envía a una función serverless que arma el mail de la sección «Mail de cotización». La ficha ofrece además «Prefiero consultar por mail», con un mailto armado.</td><td class="ok">Cumple (diseñado; se programa en desarrollo)</td></tr>
+        <tr><td>RF-13</td><td>Explicar la diferencia entre modulares y placares</td><td>Modulares y placares</td><td>Comparación lado a lado con dibujo: el placar dentro de un vano con ancho, alto y profundidad, contra módulos de 60, 90 y 120 cm. La ficha del placar pide la medida del vano.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-14</td><td>Sin pagos ni datos bancarios</td><td>Todo el sitio</td><td>No hay carrito, QR, alias ni CBU. Se aclara «El sitio no cobra» en la ficha, en el pie y en Home.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-15</td><td>Sin publicar, con enlace privado</td><td>Todas</td><td>Lleva <code>noindex, nofollow</code> en cada página y se publica como deploy de vista previa con contraseña hasta que Massone lo apruebe.</td><td class="ok">Cumple (se activa en el hosting)</td></tr>
+        <tr><td>RF-16</td><td>Pausar y reactivar sin perder contenido</td><td>Pausa</td><td>La página <a class="link" href="pausa.html">pausa.html</a> reemplaza al sitio mientras está pausado. El contenido queda en el repositorio y se reactiva sin cambios.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-01</td><td>Adaptable a celular y computadora</td><td>Todas</td><td>Probado en 390, 768, 1024 y 1440 px sin desborde horizontal. Los paneles pasan de 4 columnas a 2 × 2 y después a apilados.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-02</td><td>Paleta del logo, sin colores extravagantes</td><td>Todas</td><td>Azul #1E3152 y dorado #AE8C37 del logo, más blanco y un gris piedra. El Pantone queda pendiente.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-03</td><td>Tarjetas no cuadradas</td><td>Home, Modulares, Desarrollos</td><td>Tarjetas en 4:5 y 16:10 con la punta curva de Massone en una esquina.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-04</td><td>La imagen pesa tanto como la función</td><td>Portada y secciones</td><td>Fotos a pantalla completa y tipografía de gran formato, con un recorrido claro hacia la consulta.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-05</td><td>Términos en inglés donde el público los usa</td><td>Empresarial, Desarrollos</td><td>Coffee point, phone booth y vanitory.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-06</td><td>Contenido fácil de actualizar</td><td>Código</td><td>Secciones, productos, variantes, colores y obras están en <code>data.js</code>, que pasa a colecciones de contenido de Astro. Las tipografías y los colores están en <code>tokens.css</code>.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-07</td><td>Hosting con uso comercial</td><td>Publicación</td><td>El sitio es estático con una función, compatible con cualquier plan comercial. <span class="tbd">[proveedor a definir por el equipo]</span></td><td class="ok">Cumple (en publicación)</td></tr>
+        <tr><td>RNF-08</td><td>Plan gratuito del backend, con pase a USD 5</td><td>Formulario</td><td>El backend solo hace el envío del formulario. El resto del sitio es estático y no consume backend.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-09</td><td>Sin base de datos ni cuentas, con estructura para sumarlas</td><td>Todas</td><td>No hay registro ni guardado. El formulario y la ficha están aislados en componentes, así que sumar cuentas después no obliga a rehacerlos.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-10</td><td>Imágenes propias o con derechos</td><td>Todas</td><td>No hay fotos de stock. Cada imagen es un marcador que dice qué foto de Massone va.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-11</td><td>Control técnico del equipo</td><td>Código</td><td>Proyecto en un repositorio del equipo, sin constructores de sitios de terceros.</td><td class="ok">Cumple</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:12px">Además del brief: el catálogo no tiene mesas ratonas, sillas, camas ni muebles de madera maciza (<a class="link" href="producto.html?p=mesa-ratona">una mesa ratona da error</a>). Tampoco hay datos inventados: lo que falta definir está marcado como <span class="tbd">[a confirmar]</span>.</p>
+  </section>
+
+  <section id="comparacion" aria-labelledby="t-comp3">
+    <h2 id="t-comp3">Las tres propuestas</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th></th><th>1 · Premium técnica</th><th>2 · Del plano al mueble</th><th>3 · Gran formato</th></tr></thead>
+      <tbody>
+        <tr><td>Idea</td><td>Carta de presentación sobria y técnica, con bloques en azul.</td><td>El dibujo técnico como identidad: cotas, láminas y paso del plano a la foto.</td><td>La foto y la tipografía en gran formato, con cuatro paneles a pantalla completa.</td></tr>
+        <tr><td>Tipografía</td><td>Archivo</td><td>IBM Plex Sans, Condensed y Mono</td><td>Instrument Serif + Geist</td></tr>
+        <tr><td>Navegación</td><td>Menú superior</td><td>Índice lateral de láminas</td><td>Menú superior, WhatsApp en el encabezado y paneles en la portada</td></tr>
+        <tr><td>Momento principal</td><td>El plano de corte de la placa</td><td>El plano que se convierte en foto</td><td>El panel que se abre y se convierte en el encabezado de la sección</td></tr>
+        <tr><td>Edificios</td><td>Primera de cuatro tarjetas grandes</td><td>Primera lámina</td><td>Panel más ancho con la marca «Para constructoras» y la sección con más contenido</td></tr>
+        <tr><td>Le conviene a Massone si…</td><td>Quiere algo seguro y corporativo.</td><td>Quiere que el proceso y la precisión sean el mensaje.</td><td>Quiere impactar a constructoras y empresas, y se compromete a conseguir buenas fotos. Sin buenas fotos, esta propuesta pierde buena parte de su fuerza.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="preguntas" aria-labelledby="t-preg">
+    <h2 id="t-preg">Preguntas para Ale</h2>
+    <ol class="q">
+      <li><strong>Nombre de Edificios:</strong> ¿«Desarrollos», «Obra residencial» o «Equipamiento de obra»?</li>
+      <li><strong>Datos de las obras:</strong> ¿qué constructoras autorizan a mostrar el nombre del edificio o la dirección? ¿Hay fotos de departamentos o arrancamos con una cocina básica?</li>
+      <li><strong>Fotos:</strong> esta propuesta depende de ellas. ¿Cuándo pueden llegar las de Instagram, las de vestidores y cocinas, las de la CNC o el robot, y los renders de Massone Home? Para los paneles hacen falta fotos verticales y horizontales de buena resolución.</li>
+      <li><strong>Pantone:</strong> ¿Gonza tiene los códigos del azul y del dorado del logo?</li>
+      <li><strong>Lista de muebles y variantes:</strong> ¿qué opciones lleva cada mueble? Por ejemplo, ¿la cajonera solo tiene frente de cajones y la mesa de luz solo 60 cm?</li>
+      <li><strong>Colores y terminación curva:</strong> ¿cuáles son los colores reales de placa? ¿Cuáles no admiten curva y por qué? ¿Ya hay muestras de la curva?</li>
+      <li><strong>Especificaciones técnicas:</strong> ¿cuáles son las alturas y profundidades de cada mueble, y las mínimas para un placar?</li>
+      <li><strong>Precios:</strong> ¿se muestran o se piden por consulta? ¿En pesos, en dólares o en ambos? ¿Con IVA?</li>
+      <li><strong>Mayoristas:</strong> ¿alcanza con el bloque «¿Comprás por volumen?» o hace falta otro recorrido para ellos?</li>
+      <li><strong>Empresarial:</strong> ¿ofrecen phone booth con tratamiento acústico? ¿Empresarial lleva el mismo formulario que Desarrollos?</li>
+      <li><strong>Desarrollos:</strong> ¿confirmamos el formulario de cotización? ¿Hacen vanitorys y muebles de lavadero para obra?</li>
+      <li><strong>Contacto:</strong> ¿cuáles son el teléfono, el mail y el Instagram nuevos, el horario de atención y el plazo de respuesta que podemos prometer?</li>
+      <li><strong>Imágenes:</strong> ¿querés que la autorización de uso de las fotos figure en los términos del sitio?</li>
+    </ol>
+  </section>
+
+  <section id="pantallas" aria-labelledby="t-pant">
+    <h2 id="t-pant">Pantallas</h2>
+    <p class="measure"><a class="link" href="index.html">Portada</a> · <a class="link" href="edificios.html">Desarrollos</a> · <a class="link" href="empresarial.html">Empresarial</a> · <a class="link" href="modulares.html">Modulares y placares</a> · <a class="link" href="home.html">Massone Home</a> · <a class="link" href="producto.html?p=rack">Ficha de producto</a> · <a class="link" href="edificios.html#cotizar">Formulario</a> · <a class="link" href="contacto.html">Contacto</a> · Menú del celular (botón «Menú» por debajo de 1080 px) · <a class="link" href="404.html">404</a> · <a class="link" href="pausa.html">Pausa</a>. Hay capturas en la carpeta <code>capturas/</code>.</p>
+    <p class="small muted" style="margin-top:12px">La transición entre documentos funciona en Chrome y Edge 126 o posteriores, y en Safari 18.2 o posterior, con el sitio servido por http (no desde <code>file://</code>). En otros navegadores, la navegación es normal.</p>
+  </section>
+</main>
+<div id="m-ftr"></div><script>MS.renderFooter(document.getElementById('m-ftr'))</script>
+</body>
+</html>

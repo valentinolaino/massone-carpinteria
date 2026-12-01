@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Piezas: gola · puerta · cajón · interruptor
+   Cada una existe en el taller. Cada estado corresponde a algo que le pasa
+   al mueble real: en reposo, al acercar la mano (hover), señalada (foco),
+   abierta, sin poder abrirse (deshabilitada), trabada (error), cerrada OK.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   GOLA · la manija oculta: una ranura en el canto. Donde hay gola, se abre.
+   -------------------------------------------------------------------------- */
+.gola {
+  --gola-grosor: 12px;
+  display: block; flex: none;
+  background: var(--azul-hondo);
+  /* la ranura: sombra arriba, el labio de aluminio abajo */
+  box-shadow:
+    inset 0 3px 3px -1px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 0 0 var(--azul);
+  border-radius: calc(var(--r-chico) * 0.5);
+  transition:
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.gola--h { height: var(--gola-grosor); width: 100%; }
+.gola--v { width: var(--gola-grosor); height: 100%; box-shadow: inset 3px 0 3px -1px rgba(0,0,0,.45), inset -2px 0 0 0 var(--azul); }
+/* La mano llega a la gola: el labio toma luz (dorado del logo). */
+.gola--viva { box-shadow: inset 0 3px 3px -1px rgba(0,0,0,.45), inset 0 -3px 0 0 var(--dorado); }
+.gola--v.gola--viva { box-shadow: inset 3px 0 3px -1px rgba(0,0,0,.45), inset -3px 0 0 0 var(--dorado); }
+/* Sin gola no se abre: la ranura queda ciega, del color del frente. */
+.gola--ciega { background: var(--canto); box-shadow: inset 0 2px 2px -1px rgba(0,0,0,.18); }
+
+/* --------------------------------------------------------------------------
+   PUERTA · frente abatible. En la portada cada sección es una puerta.
+   -------------------------------------------------------------------------- */
+.casco {
+  /* el mueble: casco de melamina blanca, con canto */
+  position: relative;
+  padding: 10px;
+  background: var(--mel-blanca);
+  border: var(--canto-px) solid var(--canto);
+  border-bottom-color: var(--canto-fuerte);
+  border-radius: var(--r-casco);
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.casco__frentes {
+  /* detrás de los frentes: la luz de 3 mm deja ver el interior en sombra */
+  background: var(--luz);
+  border-radius: var(--r-frente);
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+
+.puerta {
+  position: relative;
+  display: block;
+  min-height: 100%;
+  color: var(--azul);
+  text-decoration: none;
+  perspective: 1800px;
+  border-radius: var(--r-frente);
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.puerta:focus-visible { outline: none; }
+.puerta:focus-visible .puerta__hoja {
+  outline: 3px solid var(--dorado); outline-offset: 3px;
+}
+
+/* El hueco que deja ver la puerta al abrirse: el interior de la sección. */
+.puerta__hueco {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding: 22px;
+  background: var(--mel-interior);
+  border-radius: var(--r-frente);
+  overflow: hidden;
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.puerta__hueco::before {
+  /* estantes del interior, cada uno con su canto */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--canto) 0 0) 0 33% / 100% 3px no-repeat,
+    linear-gradient(var(--canto) 0 0) 0 62% / 100% 3px no-repeat;
+  opacity: 0.9;
+}
+.puerta__hueco > * { position: relative; }
+.puerta__hueco-titulo { font-family: var(--f-display); font-size: var(--t-xl); font-weight: 500; }
+.puerta__hueco ul { margin: 0; padding: 0; list-style: none; font-size: var(--t-s); color: var(--azul-suave); }
+
+/* La hoja: lo que se ve con la puerta cerrada. */
+.puerta__hoja {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: 100%;
+  background: var(--mel-blanca);
+  border-radius: var(--r-frente);
+  box-shadow: inset 0 0 0 1px var(--canto);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition:
+    transform var(--bisagra-dur) var(--bisagra-curva),
+    border-radius var(--terminacion-dur) var(--terminacion-curva),
+    outline-offset 160ms ease;
+  backface-visibility: hidden;
+  will-change: auto;
+}
+/* El dorso de la hoja: se ve cuando pasa de 90°, en melamina de interior. */
+.puerta__hoja::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--mel-interior); border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--canto), inset 0 0 0 5px var(--mel-blanca);
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+.puerta__cara, .puerta__gola-zona { backface-visibility: hidden; }
+.puerta--der .puerta__hoja { transform-origin: right center; grid-template-columns: auto minmax(0, 1fr); }
+.puerta--der .puerta__gola-zona { order: -1; }
+.puerta__cara {
+  min-height: 0;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 14px 14px 20px;
+  min-width: 0;
+}
+.puerta__gola-zona { display: flex; align-items: stretch; padding: 34% 8px; }
+.puerta .foto { flex: 1 1 auto; min-height: 220px; }
+.puerta__nombre {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: var(--puerta-t, var(--t-2xl));
+  line-height: 1.08; letter-spacing: -0.02em;
+  padding-inline: 4px;
+  hyphens: manual;
+}
+.puerta__texto { font-size: var(--t-s); color: var(--azul-suave); padding-inline: 4px; margin: -6px 0 0; max-width: 34ch; }
+
+/* Reposo → la mano se acerca: la hoja se entreabre 4°, la gola toma luz. */
+@media (hover: hover) and (pointer: fine) {
+  .puerta:hover .puerta__hoja { transform: rotateY(-4deg); transition-duration: 220ms; }
+  .puerta--der:hover .puerta__hoja { transform: rotateY(4deg); }
+  .puerta:hover .gola { box-shadow: inset 3px 0 3px -1px rgba(0,0,0,.45), inset -3px 0 0 0 var(--dorado); }
+}
+.puerta:focus-visible .gola { box-shadow: inset 3px 0 3px -1px rgba(0,0,0,.45), inset -3px 0 0 0 var(--dorado); }
+
+/* Abierta: gira sobre la bisagra y deja ver el interior. */
+.puerta.esta-abierta .puerta__hoja { transform: rotateY(-100deg); will-change: transform; }
+.puerta--der.esta-abierta .puerta__hoja { transform: rotateY(100deg); }
+.puerta.esta-abierta { z-index: 2; }
+
+/* Deshabilitada: sin gola no hay por dónde abrir. */
+.puerta[aria-disabled="true"] { cursor: not-allowed; }
+.puerta[aria-disabled="true"] .puerta__hoja { background: var(--mel-interior); }
+.puerta[aria-disabled="true"] .gola { background: var(--canto); box-shadow: inset 0 2px 2px -1px rgba(0,0,0,.18); }
+
+/* Puerta rebatible (celular): bisagra arriba, gola abajo, abre hacia arriba. */
+@media (max-width: 599px) {
+  .puerta { perspective: 1200px; }
+  .puerta__hoja,
+  .puerta--der .puerta__hoja {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    transform-origin: center top;
+  }
+  .puerta--der .puerta__gola-zona { order: 0; }
+  .puerta__cara { flex-direction: row; align-items: stretch; gap: 14px; padding: 10px 10px 12px; }
+  .puerta .foto { flex: 0 0 40%; min-height: 0; }
+  .puerta .foto__etiqueta { font-size: 0.75rem; margin: 8px; max-width: calc(100% - 16px); }
+  .puerta__hoja::after { transform: rotateX(180deg) translateZ(1px); }
+  .puerta__nombre { font-size: var(--t-xl); }
+  .puerta__texto { margin: 0; }
+  .puerta__textos { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding-block: 4px; }
+  .puerta__gola-zona { padding: 0 22% 8px; }
+  .puerta .gola--v { width: 100%; height: 12px; box-shadow: inset 0 3px 3px -1px rgba(0,0,0,.45), inset 0 -2px 0 0 var(--azul); }
+  .puerta.esta-abierta .puerta__hoja,
+  .puerta--der.esta-abierta .puerta__hoja { transform: rotateX(100deg); }
+  .puerta:focus-visible .gola { box-shadow: inset 0 3px 3px -1px rgba(0,0,0,.45), inset 0 -3px 0 0 var(--dorado); }
+}
+@media (min-width: 600px) {
+  .puerta__textos { display: contents; }
+}
+
+/* --------------------------------------------------------------------------
+   CAJÓN · todo lo que se despliega. Sale con corredera y frena al final.
+   -------------------------------------------------------------------------- */
+.cajonera { display: grid; gap: var(--luz-px); background: var(--luz); border-radius: var(--r-frente);
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva); }
+.cajon { position: relative; }
+.cajon__titulo-h { margin: 0; font: inherit; font-size: var(--t-xl); } /* el texto visible lleva sus propios tamaños */
+.cajon__frente {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 18px;
+  width: 100%;
+  min-height: 76px;
+  padding: 0 22px 18px;
+  text-align: left;
+  background: var(--mel-blanca);
+  border: 0;
+  border-radius: var(--r-frente);
+  box-shadow: inset 0 0 0 1px var(--canto);
+  touch-action: pan-y;
+  transition:
+    transform var(--presion-dur) var(--presion-curva),
+    box-shadow 200ms ease,
+    border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.cajon__frente:not(:has(.cajon__num)) { grid-template-columns: minmax(0, 1fr) auto; }
+.cajon__frente .gola { grid-column: 1 / -1; margin: 0 0 16px; border-radius: 0 0 var(--r-chico) var(--r-chico); }
+.cajon__num {
+  font-family: var(--f-display); font-size: var(--t-s); color: var(--dorado-texto);
+  font-variant-numeric: tabular-nums; align-self: baseline; padding-top: 3px;
+}
+.cajon__nombre { font-family: var(--f-display); font-weight: 500; font-size: var(--t-xl); letter-spacing: -0.015em; line-height: 1.15; }
+.cajon__resumen { display: block; font-family: var(--f-texto); font-size: var(--t-s); color: var(--azul-suave); margin-top: 4px; letter-spacing: 0; }
+.cajon__accion {
+  align-self: center; display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--t-s); font-weight: 500; white-space: nowrap;
+}
+.cajon__accion .ico { width: 18px; height: 18px; transition: transform var(--corredera-abre) var(--corredera-curva); }
+.cajon[data-abierto="true"] .cajon__accion .ico { transform: rotate(180deg); }
+.cajon__frente:active { transform: scale(0.99); }
+.cajon__frente:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; z-index: 1; }
+.cajon__frente:focus-visible .gola,
+.cajon[data-abierto="true"] .cajon__frente .gola { box-shadow: inset 0 3px 3px -1px rgba(0,0,0,.45), inset 0 -3px 0 0 var(--dorado); }
+@media (hover: hover) and (pointer: fine) {
+  .cajon__frente:hover .gola { box-shadow: inset 0 3px 3px -1px rgba(0,0,0,.45), inset 0 -3px 0 0 var(--dorado); }
+  .cajon__frente:hover { box-shadow: inset 0 0 0 1px var(--canto-fuerte); }
+}
+.cajon__frente[aria-disabled="true"] { cursor: not-allowed; color: var(--azul-suave); }
+.cajon__frente[aria-disabled="true"] .gola { background: var(--canto); box-shadow: inset 0 2px 2px -1px rgba(0,0,0,.18); }
+
+/* La caja del cajón: más angosta que el frente, como la caja real. */
+.cajon__caja {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--corredera-cierra) var(--corredera-curva-cierre);
+}
+.cajon[data-abierto="true"] .cajon__caja {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--corredera-abre) var(--corredera-curva);
+}
+.cajon__caja > div { min-height: 0; overflow: hidden; }
+.cajon__interior {
+  margin: 0 14px;
+  padding: 22px 22px 26px;
+  background: var(--mel-interior);
+  border-inline: var(--canto-px) solid var(--canto);
+  border-bottom: var(--canto-px) solid var(--canto-fuerte);
+  border-radius: 0 0 var(--r-control) var(--r-control);
+  transform: translateY(-14px);
+  opacity: 0.4;
+  transition:
+    transform var(--corredera-cierra) var(--corredera-curva-cierre),
+    opacity var(--corredera-cierra) ease,
+    border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.cajon[data-abierto="true"] .cajon__interior {
+  transform: translateY(0); opacity: 1;
+  transition:
+    transform var(--corredera-abre) var(--corredera-curva),
+    opacity 200ms ease,
+    border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+/* Mientras se arrastra con el dedo: sigue el dedo, sin transición. */
+.cajon.se-arrastra .cajon__frente { transition: none; }
+
+/* Error dentro de un cajón (p. ej. campo inválido adentro): canto rojo. */
+.cajon[data-estado="error"] .cajon__frente { box-shadow: inset 0 0 0 2px var(--error); }
+.cajon[data-estado="ok"] .cajon__frente { box-shadow: inset 0 0 0 2px var(--ok); }
+
+@media (max-width: 599px) {
+  .cajon__frente { padding: 0 16px 16px; column-gap: 12px; grid-template-columns: auto minmax(0, 1fr); }
+  .cajon__accion { grid-column: 2; justify-self: start; margin-top: 10px; }
+  .cajon__frente:not(:has(.cajon__num)) { grid-template-columns: minmax(0, 1fr); }
+  .cajon__frente:not(:has(.cajon__num)) .cajon__accion { grid-column: 1; }
+  .cajon__interior { margin: 0 10px; padding: 18px 16px 22px; }
+}
+
+/* --------------------------------------------------------------------------
+   INTERRUPTOR · Recta / Curva. Cambia la terminación de todo el sitio.
+   -------------------------------------------------------------------------- */
+.interruptor {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0; padding: 0; border: 0; min-width: 0;
+}
+.interruptor legend { float: left; font-size: var(--t-xs); color: var(--azul-suave); padding: 0; margin-right: 10px; }
+.interruptor__riel {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: var(--mel-interior);
+  border: var(--canto-px) solid var(--canto);
+  border-radius: calc(var(--r-control) + 3px);
+  transition: border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+.interruptor__taco {
+  /* el taco que se desliza: una muestra de placa con canto */
+  position: absolute; top: 3px; bottom: 3px; left: 3px;
+  width: calc(50% - 3px);
+  background: var(--mel-blanca);
+  border-radius: var(--r-control);
+  box-shadow: 0 0 0 1px var(--canto-fuerte), 0 1px 0 1px rgba(30,49,82,0.08);
+  transform: translateX(0);
+  transition:
+    transform var(--terminacion-dur) var(--terminacion-curva),
+    border-radius var(--terminacion-dur) var(--terminacion-curva);
+}
+html[data-terminacion="curva"] .interruptor__taco { transform: translateX(100%); }
+.interruptor__op { position: relative; z-index: 1; }
+.interruptor__op input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.interruptor__op span {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 38px; padding: 0 12px;
+  font-size: var(--t-s); font-weight: 500; color: var(--azul-suave);
+  transition: color 160ms ease;
+}
+.interruptor__op input:checked + span { color: var(--azul); }
+.interruptor__op input:focus-visible + span { outline: 3px solid var(--dorado); outline-offset: 1px; border-radius: var(--r-control); }
+.interruptor__op svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: square; }
+@media (hover: hover) and (pointer: fine) {
+  .interruptor__op input:not(:checked):hover + span { color: var(--azul); }
+}
+/* Deshabilitada (en la ficha, con un color que no admite curva) */
+.interruptor__op input:disabled { cursor: not-allowed; }
+.interruptor__op input:disabled + span { color: #8C93A1; text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* Movimiento reducido: todo pasa, sin girar ni deslizar. */
+@media (prefers-reduced-motion: reduce) {
+  .puerta__hoja, .cajon__interior, .interruptor__taco { transition-property: opacity, background-color, box-shadow !important; }
+  .puerta:hover .puerta__hoja, .puerta--der:hover .puerta__hoja { transform: none; }
+  .puerta.esta-abierta .puerta__hoja { transform: none !important; opacity: 0.15; transition: opacity 120ms linear; }
+  .cajon__interior { transform: none; }
+}

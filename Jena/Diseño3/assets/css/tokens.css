@@ -1,0 +1,62 @@
+/* Gran formato · tokens. En Astro: src/styles/tokens.css (importado una vez en el layout). */
+:root {
+  /* Marca, del logo */
+  --ink: #1E3152;          /* azul Massone: texto, títulos, botón principal */
+  --ink-soft: #4A5570;     /* texto secundario sobre blanco (7.4:1) */
+  --ink-hover: #2A4170;
+  --gold: #AE8C37;         /* dorado del logo: solo líneas y marcas, nunca texto chico */
+  --gold-ink: #75601F;     /* dorado oscurecido para texto chico (5.9:1 sobre blanco) */
+
+  /* Superficies: blanco de revista y un gris piedra frío. Sin crema, sin fondo azul. */
+  --paper: #FFFFFF;
+  --stone: #EFF0EC;
+  --rule: #D8DAD5;
+  --rule-strong: #A9ADB5;
+
+  /* Estados */
+  --error: #A3362A;
+  --error-bg: #FBEDEA;
+  --ok: #2E5E46;
+  --ok-bg: #EAF2ED;
+  --wa: #1F7A4D;           /* verde WhatsApp oscurecido para AA con texto blanco (5.3:1) */
+
+
+  /* Tipografía */
+  --f-display: "Instrument Serif", "Times New Roman", serif;
+  --f-text: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-mega: clamp(4rem, 10.5vw, 10.5rem);   /* 64 → 168 px: títulos de sección y paneles abiertos */
+  --fs-1: clamp(3rem, 6.4vw, 6.5rem);       /* 48 → 104 px */
+  --fs-2: clamp(2.25rem, 4vw, 4rem);        /* 36 → 64 px */
+  --fs-3: clamp(1.75rem, 2.4vw, 2.25rem);   /* 28 → 36 px */
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.3125rem); /* 18 → 21 px */
+  --fs-body: 1.0625rem;                     /* 17 px */
+  --fs-small: 0.875rem;                     /* 14 px */
+  --fs-micro: 0.8125rem;                    /* 13 px, solo etiquetas de foto */
+
+  /* Espaciado (base 8) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1312px;
+  --header-h: 68px;
+
+  /* Forma: la punta curva de Massone, en UNA esquina */
+  --tip: 44px;
+  --tip-s: 24px;
+  --r-s: 6px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --d-press: 160ms;
+  --d-fast: 200ms;
+  --d-ui: 260ms;
+  --d-panel: 640ms;
+  --d-morph: 720ms;
+}
+
+@media (max-width: 760px) {
+  :root { --header-h: 60px; --tip: 32px; }
+}

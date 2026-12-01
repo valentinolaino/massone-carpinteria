@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EBE1">
+<title>Ficha · Carpintería Massone</title>
+<meta name="description" content="Armá tu combinación de muestras y consultala por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Ir al contenido</a>
+<div id="head"></div>
+<main id="main" class="wrap">
+
+  <nav class="crumbs" aria-label="Ubicación"><ol><li><a href="index.html">Portada</a></li><li id="crumb-sec"></li><li id="crumb-cur" aria-current="page"></li></ol></nav>
+  <div class="ficha-title"><h1 id="p-name"></h1><p class="lede" id="p-desc"></p></div>
+  <div class="ficha" id="ficha">
+    <div class="ficha-left">
+      <div class="seg preview-toggle" role="group" aria-label="Ver">
+        <button type="button" data-view="mueble" aria-pressed="true">Mueble</button><button type="button" data-view="foto" aria-pressed="false">Foto</button>
+      </div>
+      <div id="p-stage-wrap" class="preview"><div id="p-stage" style="width:100%;height:100%"></div><span class="size" id="p-size" aria-hidden="true"></span></div>
+      <div id="p-photo" class="photo-block" role="img" aria-label="Lugar para la foto del mueble" hidden style="aspect-ratio:5/4;border-radius:var(--shape-xl)"><div class="ph"><span id="ph-label"></span></div></div>
+      <section class="juego" aria-labelledby="juego-t" style="margin:0">
+        <h2 id="juego-t">Tu juego de muestras</h2>
+        <ul class="juego-row" id="juego-row" aria-hidden="true"></ul>
+        <p class="sr-only" id="juego-sr" aria-live="polite"></p>
+        <div><p class="price">Precio a consultar</p><p class="xsmall"><span class="tbd">[precios: se muestran o no, pesos o dólares, con o sin IVA]</span></p></div>
+        <div class="field"><label for="nombre">Tu nombre <span class="muted">(opcional)</span></label><input id="nombre" name="nombre" type="text" autocomplete="name"><p class="help">Va en el mensaje, para saber quién consulta.</p></div>
+        <a class="btn btn--block" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Consultar esta combinación</a>
+        <a class="btn btn--line btn--block" data-mail href="#">Consultar por mail</a>
+        <p class="xsmall muted">Se abre WhatsApp con tu combinación escrita. El sitio no cobra: precio, pago y entrega se arreglan en la conversación.</p>
+      </section>
+    </div>
+    <div class="ficha-right">
+      <form id="opts" aria-label="Armá tu combinación" onsubmit="return false" style="margin-top:12px"></form>
+      <div class="step">
+        <div class="field">
+          <div class="field-row"><label for="detalles" class="t" style="font:600 var(--t-l) var(--f-title)">Detalles <span class="muted" style="font:400 var(--t-s) var(--f-text)">(opcional)</span></label><span class="counter" id="det-count" aria-live="polite">0 de 40 palabras</span></div>
+          <textarea id="detalles" name="detalles" rows="3" aria-describedby="det-help det-count det-err"></textarea>
+          <p class="help" id="det-help">Por ejemplo: cantidad, zona de entrega u otra profundidad. Hasta 40 palabras.</p>
+          <p class="err" id="det-err" aria-live="polite" hidden>Son más de 40 palabras. Acortalo o contanos el resto por WhatsApp.</p>
+        </div>
+      </div>
+      <div class="step"><h2 style="font-size:var(--t-l);margin-bottom:8px">Ficha técnica</h2>
+        <table class="techs"><caption class="sr-only">Ficha técnica</caption><tbody id="techs"></tbody></table></div>
+    </div>
+  </div>
+  <div class="mobilebar"><p class="sum" id="mb-sum"></p><a class="btn" data-wa href="#" target="_blank" rel="noopener">Consultar</a></div>
+</main>
+<div id="foot"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-11-25T06:35:39.625Z",
+        "reason": "brief del cliente: 'Tema claro, fondos claros y cálidos' (prompt de diseño de Massone)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "contacto.html"
+        ],
+        "createdAt": "2026-11-25T06:35:53.973Z",
+        "reason": "falso positivo verificado en captura: padding clamp(28px..56px) / 64px; el detector no resuelve clamp()"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sistema.html"
+        ],
+        "createdAt": "2026-11-25T06:35:54.000Z",
+        "reason": "falso positivo verificado en captura: padding clamp(28px..56px) / 64px; el detector no resuelve clamp()"
+      }
+    ]
+  }
+}

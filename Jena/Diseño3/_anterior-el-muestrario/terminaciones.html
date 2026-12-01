@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EBE1">
+<title>Terminaciones · Carpintería Massone</title>
+<meta name="description" content="Colores de placa, manijas y puntas. Compará lado a lado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="terminaciones">
+<a class="skip" href="#main">Ir al contenido</a>
+<div id="head"></div>
+<main id="main" class="wrap">
+
+  <div class="page-top">
+    <div><h1>Terminaciones</h1><p class="lede">Los colores de placa, las manijas y las puntas que podés combinar. Guardá las que te interesan y comparalas lado a lado.</p></div>
+    <div class="aside-note">Paleta de producto provisoria <span class="tbd">[colores reales a confirmar]</span></div>
+  </div>
+  <section aria-label="Muestrario" style="margin-top:32px">
+    <div class="tabs" role="tablist" aria-label="Tipo de terminación">
+      <button role="tab" id="t-col" aria-controls="p-col" data-hash="colores" type="button">Colores</button>
+      <button role="tab" id="t-man" aria-controls="p-man" data-hash="manijas" type="button">Manijas</button>
+      <button role="tab" id="t-pun" aria-controls="p-pun" data-hash="puntas" type="button">Puntas</button>
+    </div>
+    <div role="tabpanel" id="p-col" aria-labelledby="t-col" tabindex="0"><h2 class="sr-only">Colores</h2><ul class="catalogo-m" id="cat-colores"></ul></div>
+    <div role="tabpanel" id="p-man" aria-labelledby="t-man" tabindex="0" hidden><h2 class="sr-only">Manijas</h2><ul class="catalogo-m" id="cat-manijas"></ul></div>
+    <div role="tabpanel" id="p-pun" aria-labelledby="t-pun" tabindex="0" hidden><h2 class="sr-only">Puntas</h2><ul class="catalogo-m" id="cat-puntas"></ul></div>
+  </section>
+
+  <section id="comparar" class="compare" aria-labelledby="h-cmp">
+    <div class="sec-head"><div><h2 id="h-cmp">Comparar terminaciones</h2><p>Elegí qué comparar y las dos opciones. El mueble de muestra es una cajonera de 90 cm.</p></div></div>
+    <div class="compare-ctrl">
+      <div class="field"><label for="cmp-attr">Qué comparás</label><select id="cmp-attr"><option value="punta">Punta</option><option value="manija">Manija</option><option value="color">Color</option></select></div>
+      <div class="field"><label for="cmp-a">Opción A</label><select id="cmp-a"></select></div>
+      <div class="field"><label for="cmp-b">Opción B</label><select id="cmp-b"></select></div>
+    </div>
+    <div class="compare-presets" role="group" aria-label="Comparaciones frecuentes">
+      <button type="button" data-p="punta:recta:curva">Recta contra curva</button>
+      <button type="button" data-p="manija:vista:gola">Manija vista contra gola</button>
+      <button type="button" data-p="color:roble:grafito">Roble contra grafito</button>
+    </div>
+    <div class="seg vs-switch" role="group" aria-label="Ver opción"><button type="button" data-side="a" aria-pressed="true">Ver A</button><button type="button" data-side="b" aria-pressed="false">Ver B</button></div>
+    <div class="vs" data-show="a" aria-live="polite">
+      <figure id="vs-a" data-side="a"><div class="preview"></div><figcaption><span><span class="side-tag">A</span> <b></b></span><button class="btn btn--line save" type="button" data-save="" aria-pressed="false" hidden>Guardar muestra</button></figcaption><p class="small muted note"></p></figure>
+      <figure id="vs-b" data-side="b"><div class="preview"></div><figcaption><span><span class="side-tag">B</span> <b></b></span><button class="btn btn--line save" type="button" data-save="" aria-pressed="false" hidden>Guardar muestra</button></figcaption><p class="small muted note"></p></figure>
+    </div>
+  </section>
+</main>
+<div id="foot"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

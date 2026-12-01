@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EBE1">
+<title>Modulares y placares · Carpintería Massone</title>
+<meta name="description" content="Placares a medida del vano y módulos estándar. Van desarmados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="modulares">
+<a class="skip" href="#main">Ir al contenido</a>
+<div id="head"></div>
+<main id="main" class="wrap">
+
+  <div class="page-top">
+    <div><h1>Modulares y placares</h1><p class="lede">Dos formas de resolver el guardado. Las dos van desarmadas y se arman con destornillador, sin colocación.</p></div>
+    <div class="aside-note"></div>
+  </div>
+  <section aria-labelledby="h-dif">
+    <div class="sec-head"><div><h2 id="h-dif">Placar o modular</h2></div></div>
+    <div class="cols-2">
+      <article class="tile">
+        <div class="photo-block" role="img" aria-label="Lugar para la foto de un placar armado dentro de un vano"><div class="ph"><span>[Foto: placar armado dentro de un vano]</span></div></div>
+        <h3>Placar</h3>
+        <dl><dt>Medida</dt><dd>A la medida de un vano: ancho × alto × profundidad.</dd><dt>Entrega</dt><dd>Desarmado, en piezas planas.</dd><dt>Cómo se pide</dt><dd>Con las medidas del vano.</dd></dl>
+        <a class="btn btn--line" href="#placar" style="justify-self:start">Consultar un placar</a>
+      </article>
+      <article class="tile">
+        <div style="display:flex;align-items:flex-end;gap:4%;aspect-ratio:4/3;padding:8% 6% 6%;background:#fff;border-radius:var(--shape)" role="img" aria-label="Tres módulos bajos estándar uno al lado del otro: 60, 90 y 60 cm">
+          <div data-paint="modbajo" data-opts='{"w":60,"color":"lino","manija":"gola"}' style="flex:60"></div>
+          <div data-paint="modbajo" data-opts='{"w":90,"color":"lino","manija":"gola","frente":"cajones"}' style="flex:90"></div>
+          <div data-paint="modbajo" data-opts='{"w":60,"color":"lino","manija":"gola"}' style="flex:60"></div>
+        </div>
+        <h3>Modular</h3>
+        <dl><dt>Medida</dt><dd>Estándar: 60, 90 o 120 cm de ancho.</dd><dt>Entrega</dt><dd>Desarmado, módulo por módulo.</dd><dt>Cómo se pide</dt><dd>Desde la ficha de cada módulo.</dd></dl>
+        <p class="small muted">Si comprás muchos, puede salir mejor precio, porque no lleva colocación. <span class="tbd">[cómo se distingue al mayorista: a definir]</span></p>
+        <a class="btn btn--line" href="#modulos" style="justify-self:start">Ver módulos</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="placar" aria-labelledby="h-plac">
+    <div class="quote" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+      <div class="quote-intro"><h2 id="h-plac">Placar a medida</h2><p class="measure">Medí el vano de pared a pared, en el punto más angosto, y elegí el color. Te respondemos por WhatsApp. Medidas mínimas y máximas <span class="tbd">[a confirmar]</span>.</p></div>
+      <form id="vano-form" class="form" novalidate>
+        <div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="field"><label for="v-w">Ancho (cm)</label><input id="v-w" name="w" type="number" inputmode="numeric" min="30" max="400" autocomplete="off" aria-describedby="vano-err"></div>
+          <div class="field"><label for="v-h">Alto (cm)</label><input id="v-h" name="h" type="number" inputmode="numeric" min="30" max="400" autocomplete="off" aria-describedby="vano-err"></div>
+          <div class="field"><label for="v-d">Profundidad (cm)</label><input id="v-d" name="d" type="number" inputmode="numeric" min="30" max="120" autocomplete="off" aria-describedby="vano-err"></div>
+        </div>
+        <div class="field"><label for="v-c">Color</label><select id="v-c" name="color"><option value="blanco">Blanco nube</option><option value="lino">Lino</option><option value="arena">Arena</option><option value="topo">Gris topo</option><option value="grafito">Grafito</option><option value="roble">Roble</option><option value="nogal">Nogal</option></select></div>
+        <p class="err" id="vano-err" role="alert" hidden></p>
+        <div><button class="btn" type="submit">Consultar por WhatsApp</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="modulos" aria-labelledby="h-mods">
+    <div class="sec-head"><div><h2 id="h-mods">Módulos estándar</h2></div></div>
+    <ul class="catalog">
+      
+    <li class="prod">
+      <div class="stage" data-paint="modbajo" data-opts='{"color": "blanco", "frente": "puertas", "manija": "vista"}'></div>
+      <h3><a href="producto.html?p=modbajo">Módulo bajo</a></h3>
+      <p>60, 90 y 120 cm · 85 cm de alto</p>
+    </li>
+      
+    <li class="prod">
+      <div class="stage" data-paint="columna" data-opts='{"color": "topo", "manija": "oculta"}'></div>
+      <h3><a href="producto.html?p=columna">Módulo columna</a></h3>
+      <p>60 y 90 cm · 200 cm de alto</p>
+    </li>
+      
+    <li class="prod">
+      <div class="stage" data-paint="aereo" data-opts='{"color": "lino", "manija": "gola"}'></div>
+      <h3><a href="producto.html?p=aereo">Módulo aéreo</a></h3>
+      <p>60, 90 y 120 cm · para colgar</p>
+    </li>
+    </ul>
+  </section>
+</main>
+<div id="foot"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

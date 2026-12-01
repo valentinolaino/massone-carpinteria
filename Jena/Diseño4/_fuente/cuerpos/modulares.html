@@ -1,0 +1,92 @@
+titulo: Modulares y placares · Carpintería Massone
+desc: Placares a la medida de tu vano y muebles modulares de 60, 90, 120 y 180 cm. Llegan desarmados, para armar con destornillador.
+seccion: modulares
+---
+<div class="pared interior">
+  <section class="interior__casco" aria-labelledby="t-mod">
+    <a class="interior__hoja" href="index.html" aria-hidden="true" tabindex="-1"></a>
+    <div class="interior__texto">
+      <h1 class="interior__titulo" id="t-mod">Modulares y placares</h1>
+      <p class="bajada">Para particulares y mayoristas. Llegan desarmados y se arman con destornillador: no hace falta colocación.</p>
+      <p class="acciones">
+        <a class="boton boton--azul" href="#catalogo">Ver el catálogo</a>
+        <a class="enlace" href="#diferencia">Placar o modular: la diferencia</a>
+      </p>
+    </div>
+    <div class="foto foto--lugar tono-placar interior__foto" role="img" aria-label="Foto pendiente: placar armado en un dormitorio">
+      <span class="foto__etiqueta">[Foto: placar armado en un dormitorio, puertas cerradas]</span>
+    </div>
+    <dl class="interior__estante">
+      <div class="interior__dato"><dt>Placar</dt><dd>A la medida de tu vano</dd></div>
+      <div class="interior__dato"><dt>Modular</dt><dd>Módulos de 60, 90, 120 y 180 cm</dd></div>
+      <div class="interior__dato"><dt>Entrega</dt><dd>Desarmado, para armar en casa</dd></div>
+    </dl>
+  </section>
+</div>
+
+<section class="tramo pared" id="diferencia" aria-labelledby="t-dif">
+  <div class="encabezado-tramo encabezado-tramo--lado">
+    <h2 id="t-dif" class="titulo-seccion">Dos formas de llenar una pared.</h2>
+    <p class="bajada">El placar se hace para un hueco. El modular se arma sumando piezas de medida fija.</p>
+  </div>
+  <div class="dos">
+    <div class="banco-vano" data-vano-demo>
+      <h3>Placar</h3>
+      <p>Se fabrica a la medida de un vano: ancho × alto × profundidad. Lo llena de pared a pared y llega desarmado.</p>
+      <div class="banco-escena" aria-live="polite"></div>
+      <div class="rango">
+        <label for="vano-ancho-demo">Ancho del vano <output for="vano-ancho-demo">210 cm</output></label>
+        <input id="vano-ancho-demo" type="range" min="90" max="360" step="5" value="210">
+      </div>
+      <ul class="lista-puntos">
+        <li>Lo medimos nosotros o nos pasás las medidas.</li>
+        <li>Puertas, cajones internos y barral, según el vano.</li>
+      </ul>
+      <p><a class="boton boton--canto" href="producto.html?p=placar">Armar mi placar</a></p>
+    </div>
+    <div data-sumador>
+      <h3>Modular</h3>
+      <p>Se arma con módulos de medida estándar, que salen de la placa de 183 × 260 cm. Se combinan entre sí y se pueden sumar después.</p>
+      <div class="banco-escena"><div class="corrida" aria-live="polite"></div></div>
+      <p class="sumador__total" data-total aria-live="polite"></p>
+      <div class="sumador" role="group" aria-label="Sumar módulos">
+        <button type="button" class="boton boton--canto" data-sumar="60">Sumar 60</button>
+        <button type="button" class="boton boton--canto" data-sumar="90">Sumar 90</button>
+        <button type="button" class="boton boton--canto" data-sumar="120">Sumar 120</button>
+        <button type="button" class="boton boton--canto" data-sumar="180">Sumar 180</button>
+        <button type="button" class="boton boton--canto" data-quitar-mod>Quitar el último</button>
+      </div>
+      <ul class="lista-puntos">
+        <li>Medidas fijas: se fabrica más rápido y en volumen.</li>
+        <li>Por cantidad puede tener mejor precio, porque no lleva colocación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tramo tramo--pegado pared" aria-labelledby="t-cual">
+  <div class="proceso">
+    <div class="proceso__texto">
+      <h2 id="t-cual" class="titulo-seccion">¿Cuál te conviene?</h2>
+      <p class="bajada">Abrí cada cajón.</p>
+    </div>
+    <div class="proceso__cajonera casco">
+      <div class="cajonera">
+        @cajon Tenés un hueco entre paredes :: <p>Placar. Lo hacemos a la medida exacta del vano y no quedan huecos a los costados.</p>
+        @cajon Querés armar una pared de guardado, o sumar después :: <p>Modular. Combinás módulos de 60, 90, 120 y 180 cm y agregás más cuando haga falta.</p>
+        @cajon Comprás por cantidad (mayoristas) :: <p>Los modulares por volumen pueden tener mejor precio. Escribinos por WhatsApp con las cantidades. <span class="dato">[cómo se distingue al mayorista en el sitio, a definir]</span></p>
+        @cajon ¿Cómo llega y cómo se arma? :: <p>Desarmado y embalado, con los herrajes. Se arma con destornillador. <span class="dato">[instructivo de armado, a confirmar]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo tramo--pegado pared catalogo" id="catalogo" aria-labelledby="t-cat" style="--esc:1.25">
+  <div class="encabezado-tramo encabezado-tramo--lado">
+    <h2 id="t-cat" class="titulo-seccion">Catálogo.</h2>
+    <p class="bajada">Todos dibujados a la misma escala. Entrá a cada uno para elegir medida, frente, manija, terminación y color.</p>
+  </div>
+  <div class="casco" data-catalogo="modulares">
+    <template><h3 class="modulo__nombre">¿Necesitás otra pieza?</h3><p class="nota">Consultanos por WhatsApp con las medidas.</p><a class="enlace" href="contacto.html">Contacto</a></template>
+  </div>
+</section>

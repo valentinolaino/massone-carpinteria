@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de diseño · Carpintería Massone</title>
+<meta name="description" content="Paleta, tipografía, componentes y decisiones del prototipo v1, para pasar a Figma.">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="assets/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="sistema">
+<main id="main" class="sys">
+  <div class="wrap">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Hoja de diseño</li></ol></nav>
+      <h1>Hoja de diseño</h1>
+      <p class="lead">Prototipo v1, dirección “Cota”. Paleta, tipografía, componentes y decisiones para pasar a Figma, más los nombres para Edificios y las preguntas para Ale.</p>
+    </header>
+
+    <section aria-labelledby="pal-h">
+      <h2 id="pal-h">Paleta</h2>
+      <p class="muted">Azul y dorado extraídos del archivo del logo. El código Pantone se agrega cuando Massone lo pase.</p>
+      <ul class="sys-swatches">
+        <li><i style="background:#1E3152"></i><div><b>Azul Massone</b><span>#1E3152 · texto, acento y botones · 11,9:1 sobre Papel</span></div></li>
+        <li><i style="background:#AE8C37"></i><div><b>Dorado Massone</b><span>#AE8C37 · solo trazos, cotas y gráfica · 2,9:1 sobre Papel, no apto para texto</span></div></li>
+        <li><i style="background:#6E5720"></i><div><b>Dorado tinta</b><span>#6E5720 · texto dorado chico y marcadores · 6,3:1</span></div></li>
+        <li><i style="background:#F7F5F0;border-bottom:1px solid #D3CBBB"></i><div><b>Papel</b><span>#F7F5F0 · fondo general</span></div></li>
+        <li><i style="background:#E8DFCF"></i><div><b>MDF</b><span>#E8DFCF · superficies y fotos pendientes · color de placa cruda</span></div></li>
+        <li><i style="background:#4A5468"></i><div><b>Pizarra</b><span>#4A5468 · texto secundario · 7:1</span></div></li>
+        <li><i style="background:#D3CBBB"></i><div><b>Línea</b><span>#D3CBBB · bordes y divisores</span></div></li>
+        <li><i style="background:#A3352B"></i><div><b>Error</b><span>#A3352B · solo validación · 6,2:1</span></div></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="tipo-h">
+      <h2 id="tipo-h">Tipografía</h2>
+      <p class="muted">Una sola familia, Archivo (Google Fonts, libre), usando su eje de ancho: expandida para títulos, normal para texto. Tiene un tono técnico, de plano y de máquina, y su construcción geométrica es cercana a la del logo.</p>
+      <div class="type-row"><span>Título 1 · 125 % ancho · 600 · 37–74 px</span><span style="font-size:2.6rem;font-stretch:125%;font-weight:600;line-height:1.05">Cortado a partir de placa</span></div>
+      <div class="type-row"><span>Título 2 · 112 % · 600 · 30–48 px</span><span style="font-size:2rem;font-stretch:112%;font-weight:600">Cómo trabajamos en obra</span></div>
+      <div class="type-row"><span>Título 3 · 112 % · 600 · 21 px</span><span style="font-size:1.3125rem;font-stretch:112%;font-weight:600">Coffee point</span></div>
+      <div class="type-row"><span>Destacado · 100 % · 400 · 21 px</span><span style="font-size:1.3125rem">Dibujamos cada mueble y lo fabricamos en CNC.</span></div>
+      <div class="type-row"><span>Texto · 100 % · 400 · 17 px / 1,55</span><span>Se fabrica a la medida de tu vano y se envía desarmado, listo para armar con destornillador.</span></div>
+      <div class="type-row"><span>Chico · 100 % · 400–600 · 13–15 px</span><span class="small">Hasta 40 palabras. Cifras tabulares en medidas.</span></div>
+    </section>
+
+    <section aria-labelledby="forma-h">
+      <h2 id="forma-h">Forma: la punta curva</h2>
+      <p class="muted">El rasgo propio de Massone (terminación redondeada, de inspiración ochentosa) se usa como forma: dos puntas curvas en diagonal y dos casi rectas. La curva grande (36–88 px, según pantalla) va en fotos y bloques; la mediana (28 px) en tarjetas; la chica (14 px) en botones y campos. Se alterna la diagonal entre bloques vecinos para que la grilla no se vea repetida.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px">
+        <div class="ph" style="width:220px;height:150px" aria-hidden="true"><span class="ph-label">Curva grande</span></div>
+        <div class="ph ph-sm" style="width:180px;height:150px" aria-hidden="true"><span class="ph-label">Curva mediana</span></div>
+        <div class="ph" style="width:220px;height:150px;border-radius:var(--r-tip) var(--r-curve) var(--r-tip) var(--r-curve)" aria-hidden="true"><span class="ph-label">Diagonal alternada</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="comp-h">
+      <h2 id="comp-h">Componentes</h2>
+      <div class="sys-components">
+        <div><h3>Botones</h3><a class="btn" href="#comp-h">Pedir cotización</a><a class="btn btn-ghost" href="#comp-h">Enviar consulta por mail</a><p class="small muted">Dicen lo que pasa. Se achican a 97 % al presionar (160 ms).</p></div>
+        <div><h3>Opción de variante</h3>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="demo" checked><span>120 cm</span></label>
+            <label class="chip"><input type="radio" name="demo"><span>180 cm</span></label>
+            <label class="chip"><input type="radio" name="demo" disabled><span>60 cm</span></label>
+          </div>
+          <p class="small muted">Elegida: borde azul doble. Deshabilitada: tachada, borde punteado y un texto que explica el motivo.</p></div>
+        <div><h3>Color</h3>
+          <div class="swatches">
+            <label class="swatch"><input type="radio" name="demo2" checked><span><i style="background:#F3F1EC"></i>Blanco</span></label>
+            <label class="swatch"><input type="radio" name="demo2"><span><i style="background:#C8A77A"></i>Roble claro<small>Solo recta</small></span></label>
+          </div></div>
+        <div><h3>Campo y error</h3>
+          <div class="field"><label for="d1">Nombre</label><input class="input" id="d1" value="Ale"></div>
+          <div class="field" data-invalid="true"><label for="d2">Apellido</label><input class="input" id="d2" aria-invalid="true" aria-describedby="d2e"><p class="field-error" id="d2e"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm-.8 3.5h1.6v5H7.2v-5Zm0 6.2h1.6v1.6H7.2v-1.6Z"/></svg><span>Escribí tu apellido.</span></p></div></div>
+        <div><h3>Marcador de dato pendiente</h3><p><span class="tbd">[dato a confirmar]</span></p><p class="small muted">Visible a propósito, para que nadie lo confunda con un dato real.</p></div>
+        <div><h3>Cota</h3>
+          <svg viewBox="0 0 240 50" role="img" aria-label="Ejemplo de cota de 120 centímetros"><g stroke="#AE8C37" stroke-width="1.3"><line x1="10" y1="16" x2="230" y2="16"/><line x1="10" y1="9" x2="10" y2="23"/><line x1="230" y1="9" x2="230" y2="23"/><line x1="6" y1="20" x2="14" y2="12"/><line x1="226" y1="20" x2="234" y2="12"/></g><text x="120" y="40" text-anchor="middle" class="cota-text">120 cm</text></svg>
+          <p class="small muted">Solo para medidas reales: placa, muebles, vanos.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="dec-h">
+      <h2 id="dec-h">Decisiones</h2>
+      <ul class="decisions">
+        <li><strong>Tema claro.</strong> El azul va en la tipografía, los botones y una sola banda (El taller). Nunca es el fondo dominante.</li>
+        <li><strong>El dorado no se usa para texto.</strong> Sobre papel no llega a AA, así que queda para cotas, subrayados y trazos. Para texto dorado se usa Dorado tinta.</li>
+        <li><strong>Mostrar la industria sin fotos todavía.</strong> En la portada, un plano de corte de la placa de 183 × 260 cm se dibuja una vez, como la CNC. En la ficha, el mueble se dibuja a escala y cambia con cada variante.</li>
+        <li><strong>Fotos pendientes en color MDF</strong>, con una etiqueta de qué foto va. No hay fotos de stock.</li>
+        <li><strong>Portada con las cuatro secciones en bloques grandes</strong>, con la imagen y el texto debajo (pedido del cliente). Edificios va primero y a ancho completo porque es la prioridad comercial.</li>
+        <li><strong>El sitio no cobra.</strong> La ficha arma un mensaje de WhatsApp o un mail con quién consulta y qué eligió. No hay carrito, pagos ni cuentas.</li>
+        <li><strong>Colores sin curva.</strong> Si elegís un color que no admite curva, la opción “Curva” se deshabilita y dice por qué. Si ya estaba elegida, pasa a recta y se avisa al lector de pantalla.</li>
+        <li><strong>Formulario de cotización.</strong> Texto libre con contador de 1000 caracteres, adjuntos, un resumen de errores con links a cada campo y el botón siempre habilitado. Si hay error, los datos no se borran.</li>
+        <li><strong>Movimiento.</strong> Hay un único momento automático (la placa en la portada). Lo demás responde a lo que hace el usuario y dura menos de 250 ms. Con “reducir movimiento”, todo aparece en su estado final.</li>
+        <li><strong>La ficha guarda la elección en la URL</strong>, así Ale o la asistente pueden compartir un mueble ya configurado.</li>
+      </ul>
+    </section>
+
+    <section id="nombres" aria-labelledby="nom-h">
+      <h2 id="nom-h">Tres nombres para Edificios</h2>
+      <ul class="names">
+        <li><strong>Massone Obra</strong><p>Hace par con Massone Home: una marca para la casa y otra para la obra. Es corto y se recuerda bien en el menú.</p></li>
+        <li><strong>Equipamiento de obra</strong><p>Dice exactamente qué es. Es el término que usa una constructora cuando cotiza muebles para un edificio.</p></li>
+        <li><strong>Proyectos residenciales</strong><p>Suena más institucional y deja lugar a edificios de cualquier tamaño. Es más largo en el menú del celular.</p></li>
+      </ul>
+      <p class="muted" style="margin-top:16px">Nuestra recomendación: <strong>Massone Obra</strong>, por coherencia con Massone Home. Descartados por el cliente: Edifice y Buildings.</p>
+    </section>
+
+    <section aria-labelledby="dir-h">
+      <h2 id="dir-h">Direcciones exploradas</h2>
+      <div class="dirs">
+        <article>
+          <h3>A · Cota (elegida)</h3>
+          <p class="small muted">Plano de taller: Archivo en dos anchos, cotas doradas sobre medidas reales, puntas curvas en diagonal y un dibujo paramétrico del mueble. Funciona sin fotos.</p>
+<pre aria-label="Boceto de la dirección A">┌───────────────────────────────────┐
+│ Muebles dibujados   ┌ placa ────┐ │
+│ y cortados en CNC   │▭▭│▭│ CNC  │ │
+│ [Pedir cotización]  └───────────┘ │
+│ ╭──────── EDIFICIOS ────────────╮ │
+│ ╰───────────────────────────────╯ │
+│ ╭ MODULARES ╮  ╭ MASSONE HOME ╮   │
+│ ╭──────── EMPRESARIAL ──────────╮ │
+└───────────────────────────────────┘</pre>
+        </article>
+        <article>
+          <h3>B · Taller</h3>
+          <p class="small muted">Editorial y fotográfica: una foto a sangre de la CNC con el título debajo, las cuatro secciones apiladas a pantalla completa y tarjetas con arco arriba. Necesita fotos de calidad para funcionar, por eso queda para cuando llegue el material.</p>
+<pre aria-label="Boceto de la dirección B">┌───────────────────────────────────┐
+│ ████████ [Foto CNC a sangre] █████ │
+│ Carpintería mecánica               │
+│ ─ Edificios ─────────── 1/4 ─      │
+│ ████████ [Foto obra] █████████     │
+│ ─ Empresarial ───────── 2/4 ─      │
+│  ╭──╮ ╭──╮ ╭──╮ tarjetas en arco   │
+└───────────────────────────────────┘</pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="preguntas" aria-labelledby="preg-h">
+      <h2 id="preg-h">Preguntas para Ale</h2>
+      <ol class="questions">
+        <li><span><strong>Nombre de Edificios.</strong> ¿Cuál de las tres propuestas? ¿Dejamos “Empresarial”, “Modulares y placares” y “Massone Home” como están?</span></li>
+        <li><span><strong>Precios.</strong> ¿Se muestran o quedan a consulta? Si se muestran: ¿en pesos, en dólares o en ambos? ¿Con IVA incluido?</span></li>
+        <li><span><strong>Empresarial.</strong> Ahora que Edificios es una sección aparte, ¿qué espacios quedan? ¿Fabrican phone booth y lockers? ¿Lleva el mismo formulario que Edificios?</span></li>
+        <li><span><strong>Edificios.</strong> ¿Confirmamos el formulario de cotización? ¿Qué datos de obra autorizan las constructoras: nombre del edificio, dirección, cantidad de unidades?</span></li>
+        <li><span><strong>Mayoristas.</strong> Proponemos una casilla “Compro por volumen” en la consulta de Modulares. ¿Alcanza o hace falta otro precio o lista?</span></li>
+        <li><span><strong>Variantes.</strong> ¿Qué muebles entran y qué opciones lleva cada uno? ¿Qué colores hay y cuáles no admiten curva? Los del prototipo son de ejemplo.</span></li>
+        <li><span><strong>Terminación curva.</strong> ¿Hay muestras o fotos para mostrarla?</span></li>
+        <li><span><strong>Banda azul.</strong> “El taller” es el único bloque con fondo azul. ¿Les gusta como contraste o la pasamos a clara?</span></li>
+        <li><span><strong>Plazos y límites.</strong> ¿Mostramos “unos 15 días desde el relevamiento”? ¿Cuántos adjuntos y de qué peso acepta el mail?</span></li>
+        <li><span><strong>Material pendiente.</strong> Fotos de la CNC, de departamentos y de Massone Home, Pantone del logo, teléfono, mail e Instagram nuevos.</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Gran formato · base: reset, tipografía, botones, foto, utilidades. */
+@view-transition { navigation: auto; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--f-text); font-size: var(--fs-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip; touch-action: manipulation; -webkit-tap-highlight-color: rgba(30,49,82,0.08);
+}
+img, svg { display: block; max-width: 100%; }
+::selection { background: #E8DCB6; color: var(--ink); }
+input, textarea { caret-color: var(--ink); accent-color: var(--ink); }
+html { scrollbar-color: var(--rule-strong) transparent; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* Títulos: Instrument Serif es de una sola variante; la jerarquía la da la escala. */
+.d-mega, .d-1, .d-2, .d-3 { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+.d-mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.035em; }
+.d-1 { font-size: var(--fs-1); line-height: 0.92; letter-spacing: -0.03em; }
+.d-2 { font-size: var(--fs-2); line-height: 1; }
+.d-3 { font-size: var(--fs-3); line-height: 1.08; }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 38ch; text-wrap: pretty; }
+.muted { color: var(--ink-soft); }
+.small { font-size: var(--fs-small); line-height: 1.5; }
+.kicker { font-size: var(--fs-small); font-weight: 500; color: var(--gold-ink); letter-spacing: 0.01em; }
+p { text-wrap: pretty; }
+.measure { max-width: 62ch; }
+
+/* Marcador de dato pendiente: siempre visible y reconocible */
+.tbd { font-family: var(--f-text); font-size: 0.86em; font-weight: 500; color: var(--gold-ink); background: #F5EFDD; padding: 0 0.3em; border-radius: 3px; white-space: normal; letter-spacing: 0; }
+.on-photo .tbd { color: #FFF; background: rgba(255,255,255,0.16); }
+
+/* Contenedor */
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.section { padding-block: clamp(64px, 9vw, 144px); }
+.section--stone { background: var(--stone); }
+.rule-top { border-top: 1px solid var(--rule); }
+
+/* Foco visible y coherente en todo el sitio */
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+.on-photo :focus-visible, .on-photo:focus-visible { outline-color: #FFF; box-shadow: 0 0 0 6px rgba(30,49,82,0.7); }
+
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--ink); color: #FFF; padding: 12px 18px; border-radius: var(--r-s); text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones: uno principal por pantalla (.btn--primary), el resto secundarios o enlaces */
+.btn {
+  --bg: transparent; --fg: var(--ink); --bd: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border: 1.5px solid var(--bd); border-radius: 999px;
+  background: var(--bg); color: var(--fg); font-weight: 600; font-size: 1rem; letter-spacing: -0.005em;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform var(--d-press) var(--ease-out), background-color var(--d-fast) ease, border-color var(--d-fast) ease, color var(--d-fast) ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn--primary { --bg: var(--ink); --fg: #FFF; --bd: var(--ink); }
+.btn--wa { --bg: var(--wa); --fg: #FFF; --bd: var(--wa); }
+.btn--light { --bg: #FFF; --fg: var(--ink); --bd: #FFF; }
+.btn--ghost-light { --fg: #FFF; --bd: rgba(255,255,255,0.8); }
+.btn--block { width: 100%; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn[disabled], .btn[aria-disabled="true"] { --bg: #E4E5E1; --fg: #5C6170; --bd: #E4E5E1; cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { --bg: var(--ink-hover); --bd: var(--ink-hover); }
+  .btn--wa:hover { --bg: #186640; --bd: #186640; }
+  .btn:not(.btn--primary):not(.btn--wa):not(.btn--light):not(.btn--ghost-light):hover { --bg: var(--ink); --fg: #FFF; }
+  .btn--ghost-light:hover { --bg: #FFF; --fg: var(--ink); --bd: #FFF; }
+}
+
+.link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: var(--gold); }
+.link:hover { text-decoration-color: currentColor; }
+
+/* ---------- Fotos: <figure class="ph" data-tono> ----------
+   Mientras no haya fotos reales se muestran como placeholders tonales con la etiqueta de la foto que va.
+   Con foto real: <img loading="lazy" decoding="async" width height> adentro, mismo contenedor. */
+.ph {
+  --a: #B9AE9C; --b: #6F6558;
+  position: relative; overflow: hidden; background-color: var(--b);
+  background-image:
+    radial-gradient(120% 80% at 70% 18%, color-mix(in srgb, var(--a) 92%, #fff) 0%, transparent 60%),
+    linear-gradient(160deg, var(--a) 0%, var(--b) 100%);
+  isolation: isolate;
+}
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.ph__label {
+  position: absolute; z-index: 2; top: 14px; left: 14px; max-width: calc(100% - 28px);
+  font-size: var(--fs-micro); line-height: 1.35; font-weight: 500; color: #FFF;
+  background: rgba(20, 26, 38, 0.55); padding: 5px 9px; border-radius: 4px;
+}
+.ph[data-tono="depto"]     { --a: #C9BFAE; --b: #6E6457; }
+.ph[data-tono="cocina"]    { --a: #D3CCBF; --b: #827868; }
+.ph[data-tono="oficina"]   { --a: #A3AAB5; --b: #3A414D; }
+.ph[data-tono="placar"]    { --a: #D2C3A6; --b: #7A6750; }
+.ph[data-tono="living"]    { --a: #A88466; --b: #3B2C22; }
+.ph[data-tono="comedor"]   { --a: #B79A7B; --b: #4D3D30; }
+.ph[data-tono="dormitorio"]{ --a: #C7B9A8; --b: #5F5447; }
+.ph[data-tono="grafito"]   { --a: #8B8E94; --b: #2D3036; }
+.ph[data-tono="cnc"]       { --a: #8C9198; --b: #22252A; }
+.ph[data-tono="placa"]     { --a: #DCD3C3; --b: #9B8E78; }
+
+/* Velo de lectura: degradado sutil solo donde va el texto (no velos de color) */
+.scrim::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(12,18,30,0.78) 0%, rgba(12,18,30,0.42) 32%, rgba(12,18,30,0) 58%);
+}
+.on-photo { color: #FFF; }
+
+/* La punta curva de Massone: una sola esquina redondeada, siempre la misma (arriba a la izquierda) */
+.tip { border-radius: var(--tip) var(--r-s) var(--r-s) var(--r-s); }
+.tip-s { border-radius: var(--tip-s) 4px 4px 4px; }
+
+/* Grilla editorial de 12 columnas */
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+
+/* Movimiento reducido: sin desplazamientos ni morph. Se conservan cambios de color. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

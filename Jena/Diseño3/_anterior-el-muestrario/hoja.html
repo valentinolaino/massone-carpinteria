@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EBE1">
+<title>Hoja de diseño · Prototipo v3 · Carpintería Massone</title>
+<meta name="description" content="Paletas, tipografía, componentes, movimiento y decisiones del prototipo v3, para pasar a Figma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="hoja">
+<a class="skip" href="#main">Ir al contenido</a>
+<div id="head"></div>
+<main id="main" class="wrap hoja">
+  <div class="page-top">
+    <div><h1>Hoja de diseño</h1><p class="lede">Prototipo v3, “El muestrario”. Todo lo necesario para pasarlo a Figma, más los nombres para Edificios, la comparación de las tres propuestas y las preguntas para Ale.</p></div>
+  </div>
+
+  <section aria-labelledby="h-marca">
+    <h2 id="h-marca">Paleta de marca</h2>
+    <p class="measure small muted">Azul y dorado salen exactos del archivo del logo. Son la voz de la interfaz: texto, botones, foco y acentos. Pantone pendiente. Contraste medido sobre la mesa <code>#F1EBE1</code>.</p>
+    <div class="sw-row" style="margin-top:16px">
+      <figure><span class="muestra is-recta" style="--c:#1E3152"></span><b>Azul Massone</b><code>#1E3152</code> · texto y botones · 11:1</figure>
+      <figure><span class="muestra is-recta" style="--c:#AE8C37"></span><b>Dorado Massone</b><code>#AE8C37</code> · contador y filetes · 2,7:1, no para texto</figure>
+      <figure><span class="muestra is-recta" style="--c:#775F22"></span><b>Dorado texto</b><code>#775F22</code> · “a confirmar” y etiquetas · 5,1:1</figure>
+      <figure><span class="muestra is-recta" style="--c:#F1EBE1"></span><b>Mesa</b><code>#F1EBE1</code> · fondo</figure>
+      <figure><span class="muestra is-recta" style="--c:#FFFDF9"></span><b>Pieza</b><code>#FFFDF9</code> · superficies</figure>
+      <figure><span class="muestra is-recta" style="--c:#5B5347"></span><b>Texto secundario</b><code>#5B5347</code> · 6,4:1</figure>
+      <figure><span class="muestra is-recta" style="--c:#8C8170"></span><b>Canto fuerte</b><code>#8C8170</code> · bordes de controles · 3,2:1</figure>
+      <figure><span class="muestra is-recta" style="--c:#A3362A"></span><b>Error</b><code>#A3362A</code> · 5,7:1</figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-prod">
+    <h2 id="h-prod">Paleta de producto <span class="tbd">[colores reales a confirmar]</span></h2>
+    <p class="measure small muted">Los colores de placa son contenido, no decoración: solo aparecen en muestras, en el mueble pintado y en las fotos. Nombres y valores de ejemplo. Las placas con veta no admiten punta curva <span class="tbd">[a confirmar]</span>.</p>
+    <div class="sw-row" style="margin-top:16px">
+      <figure><span class="muestra" style="--c:#F3F2EE"></span><b>Blanco nube</b><code>#F3F2EE</code> · recta y curva</figure>
+      <figure><span class="muestra" style="--c:#E3D8C5"></span><b>Lino</b><code>#E3D8C5</code> · recta y curva</figure>
+      <figure><span class="muestra" style="--c:#CDBFA6"></span><b>Arena</b><code>#CDBFA6</code> · recta y curva</figure>
+      <figure><span class="muestra" style="--c:#8E877C"></span><b>Gris topo</b><code>#8E877C</code> · recta y curva</figure>
+      <figure><span class="muestra" style="--c:#3B3C40"></span><b>Grafito</b><code>#3B3C40</code> · recta y curva</figure>
+      <figure><span class="muestra veta is-recta" style="--c:#C49A6C"></span><b>Roble</b><code>#C49A6C</code> + veta · solo recta</figure>
+      <figure><span class="muestra veta is-recta" style="--c:#6E4B33"></span><b>Nogal</b><code>#6E4B33</code> + veta · solo recta</figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tip">
+    <h2 id="h-tip">Tipografía</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th scope="col">Rol</th><th scope="col">Fuente</th><th scope="col">Tamaños</th><th scope="col">Uso</th></tr></thead>
+      <tbody>
+        <tr><td>Títulos</td><td style="font:600 1.25rem var(--f-title)">Literata 600 (óptica variable)</td><td><code>38–76 / 1,02</code> · <code>28–40</code> · <code>21</code></td><td>Títulos y nombres de muestras. Serif de libro: el tono de un catálogo de materiales, cálido y legible.</td></tr>
+        <tr><td>Texto e interfaz</td><td>Hanken Grotesk 400 · 500 · 600 · 700</td><td><code>17 / 1,6</code> base · <code>21</code> bajada · <code>15</code> · <code>13</code></td><td>Lectura, etiquetas de muestras, botones (600).</td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:12px">No repite Archivo (propuesta 1) ni IBM Plex (propuesta 2). Sin monoespaciada: acá no hay cotas.</p>
+  </section>
+
+  <section aria-labelledby="h-forma">
+    <h2 id="h-forma">Forma y layout</h2>
+    <ul class="list-plain measure">
+      <li><b>La punta curva</b> es una sola esquina grande arriba a la derecha (<code>28 px</code>; <code>36–72 px</code> en las piezas grandes) y tres chicas (<code>4 px</code>). Así se ven las muestras, las fotos, las tarjetas y el formulario. Una pieza con punta recta lleva las cuatro esquinas a <code>3 px</code>.</li>
+      <li><b>El canto</b>: una franja inferior de 5–8 px, más oscura, en cada pieza. <b>La argolla</b>: un agujero de 7 px arriba a la izquierda en las muestras de color.</li>
+      <li><b>Sombra cálida con desplazamiento</b>, apoyada: <code>0 1px 1px / 0 2px 6px rgba(70,50,25,.1)</code>; levantada: <code>0 6px 10px / 0 14px 28px rgba(70,50,25,.12)</code>.</li>
+      <li><b>Navegación:</b> en desktop, cada sección lleva su muestra chica en la barra, y a la derecha están “Terminaciones” y “Mis muestras”. En celular, un dock abajo con Secciones, Terminaciones y Mis muestras.</li>
+      <li><b>Portada:</b> abanico de muestras en el hero; las cuatro secciones como piezas grandes de distinto tamaño (Obra nueva a todo el ancho, primera).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-comp">
+    <h2 id="h-comp">Componentes</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th scope="col">Componente</th><th scope="col">Qué es</th><th scope="col">Estados</th></tr></thead>
+      <tbody>
+        <tr><td>Muestra</td><td>Recorte de placa: color, canto, argolla y punta. Siempre con su nombre escrito.</td><td>Apoyada, levantada (hover), punta recta o curva, con veta</td></tr>
+        <tr><td>Muestra elegible</td><td>Radio o checkbox nativo con la muestra y una etiqueta blanca con el nombre. Se recorre con flechas.</td><td>Normal, hover (sube 4 px), elegida (sube 6 px + anillo azul de 2 px), foco, deshabilitada (desaturada + motivo en rojo)</td></tr>
+        <tr><td>Juego de muestras</td><td>Fila de muestras chicas con la combinación de la ficha. Es lo que viaja al WhatsApp.</td><td>Se actualiza con cada elección; se anuncia por lector de pantalla</td></tr>
+        <tr><td>Mueble pintado</td><td>Elevación del mueble con el color, la manija, la punta y la medida elegidas. Sin cotas.</td><td>Mueble o foto</td></tr>
+        <tr><td>Mis muestras</td><td>Panel lateral (abajo en celular) con lo guardado en la sesión. Consultar por WhatsApp o sumar al pedido.</td><td>Vacío, con muestras</td></tr>
+        <tr><td>Comparador</td><td>Qué comparás + opción A + opción B, con atajos. Dos muebles lado a lado; en celular, uno por vez con botones “Ver A / Ver B”.</td><td>Por punta, manija o color</td></tr>
+        <tr><td>Pedido de cotización</td><td>Nombre, apellido, empresa u origen, contacto, descripción con contador, planos y muestras para sumar.</td><td>Vacío, con error, enviando, enviado</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="h-mov">
+    <h2 id="h-mov">Movimiento</h2>
+    <p class="measure small muted">Solo responde a la mano: nada se mueve solo y nada se repite. Todo es transición (interrumpible), no keyframes.</p>
+    <div class="tbl-wrap"><table class="tbl" style="margin-top:12px">
+      <thead><tr><th scope="col">Animación</th><th scope="col">Cuándo</th><th scope="col">Propiedad</th><th scope="col">Duración</th><th scope="col">Curva</th></tr></thead>
+      <tbody>
+        <tr><td>Muestra se levanta</td><td>Hover (solo puntero fino)</td><td><code>transform: translateY(-4px)</code> + sombra</td><td>180 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Muestra elegida</td><td>Al elegir</td><td><code>translateY(-6px)</code> + anillo + sombra</td><td>180 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Muestra presionada</td><td><code>:active</code></td><td><code>scale(0.98)</code></td><td>180 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Abanico de la portada</td><td>Hover sobre una muestra</td><td><code>translateY(-14px)</code> sobre su giro</td><td>180 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Pieza de sección / producto</td><td>Hover</td><td><code>translateY(-4px)</code> + sombra</td><td>180 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Cambio de color del mueble</td><td>Al elegir color</td><td><code>fill</code></td><td>240 ms</td><td><code>ease</code></td></tr>
+        <tr><td>Botón presionado</td><td><code>:active</code></td><td><code>scale(0.98)</code></td><td>120 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Panel Mis muestras / Secciones, abre</td><td>Botón</td><td><code>translateX</code> (<code>translateY</code> en celular)</td><td>300 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td>Panel, cierra</td><td>Cerrar, Esc o fondo</td><td>ídem</td><td>200 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Pestañas, chips, enlaces</td><td>Hover y selección</td><td><code>background-color</code></td><td>150 ms</td><td><code>ease</code></td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:12px">Con <code>prefers-reduced-motion</code>: sin elevaciones, sin desplazamientos y sin transiciones de color; la muestra elegida se marca solo con el anillo.</p>
+  </section>
+
+  <section aria-labelledby="h-dec">
+    <h2 id="h-dec">Decisiones</h2>
+    <ul class="list-plain measure">
+      <li><b>Se navega eligiendo:</b> cada sección tiene su muestra en la barra y “Mis muestras” junta lo que te interesa para consultarlo de una vez.</li>
+      <li><b>Obra nueva va primera y más grande</b> en la portada, y tiene su “línea de terminaciones para obra”: pocos colores para repetir en todas las unidades.</li>
+      <li><b>El color nunca va solo:</b> cada muestra lleva su nombre, y los colores que no admiten curva lo dicen con texto (“Solo punta recta”) y explican por qué.</li>
+      <li><b>La ficha pinta el mueble, no lo acota:</b> el plano con cotas es de la propuesta 2. Acá se ve el mueble como va a quedar, y la medida en una etiqueta.</li>
+      <li><b>No es una tienda:</b> no hay carrito ni “agregar”. Hay “Guardar muestra” y “Consultar esta combinación”.</li>
+      <li><b>Fotos de detalle:</b> canto curvo, unión a 45°, CNC cortando y herrajes; todas son lugares reservados con su etiqueta.</li>
+    </ul>
+  </section>
+
+  <section id="nombres" aria-labelledby="h-nom">
+    <h2 id="h-nom">Tres nombres para Edificios</h2>
+    <ol class="list-plain measure" style="gap:14px">
+      <li><b style="font-family:var(--f-title);font-size:var(--t-l)">Obra nueva</b><br><span class="small">El que usa este prototipo. Es como habla una constructora y deja claro que es para edificios en construcción, con colocación.</span></li>
+      <li><b style="font-family:var(--f-title);font-size:var(--t-l)">Equipamiento de obra</b><br><span class="small">Describe el servicio (amoblar todas las unidades) y no el tamaño del edificio.</span></li>
+      <li><b style="font-family:var(--f-title);font-size:var(--t-l)">Massone Proyectos</b><br><span class="small">Forma familia con Massone Home y suena a trabajo a gran escala, coordinado con la constructora.</span></li>
+    </ol>
+    <p class="xsmall muted" style="margin-top:12px">Descartados por el cliente: “Edifice” y “Buildings”. La propuesta 2 usó “Massone Obra”.</p>
+  </section>
+
+  <section aria-labelledby="h-cmp">
+    <h2 id="h-cmp">Las tres propuestas</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th scope="col"></th><th scope="col">1 · Premium y técnico</th><th scope="col">2 · Del plano al mueble</th><th scope="col">3 · El muestrario</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Idea</th><td>Imagen de marca sobria, fotos grandes</td><td>El dibujo técnico: planos a escala y cotas</td><td>El material en la mano: elegir, comparar, combinar</td></tr>
+        <tr><th scope="row">Navegación</th><td>Barra superior de texto</td><td>Índice de láminas lateral</td><td>Barra con muestras + “Mis muestras”; dock en celular</td></tr>
+        <tr><th scope="row">Tipografía</th><td>Archivo</td><td>IBM Plex Condensed, Sans y Mono</td><td>Literata + Hanken Grotesk</td></tr>
+        <tr><th scope="row">Ficha</th><td>Estilo marketplace</td><td>Plano con cotas que se redibuja</td><td>Mueble pintado + juego de muestras que viaja al WhatsApp</td></tr>
+        <tr><th scope="row">Le habla mejor a</th><td>Quien compra por imagen</td><td>Constructoras y estudios que leen planos</td><td>Quien decide por material: particulares, y constructoras que eligen una línea para todas las unidades</td></tr>
+      </tbody></table></div>
+    <p class="measure small" style="margin-top:14px"><b>Para la prioridad de Massone, que es Edificios:</b> la 2 es la que mejor muestra precisión ante una constructora, y la 3 la que mejor acompaña la elección de terminaciones (un paso real de toda obra). Una opción es tomar la estructura de la 2 para Obra y Empresarial, y el muestrario de la 3 para Terminaciones, Modulares y Home.</p>
+  </section>
+
+  <section aria-labelledby="h-preg">
+    <h2 id="h-preg">Preguntas para Ale</h2>
+    <ol class="measure" style="display:grid;gap:10px;padding-left:20px">
+      <li><b>Nombres:</b> ¿cuál de los tres nombres para Edificios elegís? ¿Seguimos con “Empresarial”, “Modulares y placares” y “Massone Home”?</li>
+      <li><b>Colores de placa:</b> ¿qué colores ofrecen hoy, con qué nombres y códigos? ¿Cuáles no admiten la punta curva, y por qué?</li>
+      <li><b>Manijas:</b> ¿qué modelos de manija vista ofrecen? ¿Oculta y gola están en todos los muebles?</li>
+      <li><b>Línea para obra:</b> ¿hay colores que recomiendan para constructoras (por reposición o precio)?</li>
+      <li><b>Precios:</b> ¿se muestran o van a consulta? ¿Pesos, dólares o ambos? ¿Con o sin IVA?</li>
+      <li><b>Empresarial:</b> ¿qué queda acá ahora que Edificios es aparte? ¿Fabrican phone booths? ¿Lleva el mismo formulario?</li>
+      <li><b>Obras:</b> ¿qué datos de las obras podemos publicar: nombre del edificio, dirección, cantidad de unidades?</li>
+      <li><b>Mayoristas:</b> ¿cómo distinguimos al mayorista del particular en Modulares?</li>
+      <li><b>Medidas:</b> altos y profundidades reales, y medidas mínimas y máximas de un placar.</li>
+      <li><b>Fotos:</b> ¿nos pasás fotos de detalle (cantos, uniones, herrajes), de la CNC y de departamentos terminados?</li>
+    </ol>
+  </section>
+</main>
+<div id="foot"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

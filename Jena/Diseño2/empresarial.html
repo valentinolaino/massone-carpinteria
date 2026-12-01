@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ECEDE8">
+<title>Empresarial · Carpintería Massone</title>
+<meta name="description" content="Recepciones, puestos de trabajo, coffee point y phone booth a medida, con instalación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/isotipo.png">
+</head>
+<body data-page="empresarial">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="rail" id="rail"></div>
+<div class="content">
+  <div id="topbar"></div>
+  <main id="main" class="wrap">
+
+    <section class="lamina" aria-labelledby="h1">
+      <div class="page-head">
+        <div>
+          <h1 id="h1">Empresarial</h1>
+          <p class="lede">Oficinas, recepciones y proyectos a medida, con instalación. Lo dibujamos con tu equipo, lo fabricamos en el taller y lo instalamos.</p>
+        </div>
+        <dl class="cajetin" aria-label="Rótulo de la lámina">
+          <div><dt>Lámina</dt><dd>03</dd></div>
+          <div class="c-title"><dt>Título</dt><dd>Empresarial</dd></div>
+          <div><dt>Para</dt><dd>Empresas y estudios</dd></div>
+          <div><dt>Fecha</dt><dd>11/2026</dd></div>
+        </dl>
+      </div>
+      <div class="lam-grid">
+        <div class="ph ph--block" role="img" aria-label="Lugar para la foto de una recepción corporativa terminada"><span>[Foto: recepción corporativa terminada]</span></div>
+        <div class="lam-plan">
+          <div data-draw="product" data-product="recepcion" data-side="no" style="flex:1; min-height:220px" data-opts='{"w":180,"term":"curva","color":"blanco"}' data-label="Plano de mostrador de recepción de 180 cm"></div>
+          <p>Mostrador de recepción, terminación curva.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lamina" aria-labelledby="h-eq">
+      <div class="sec-head"><div><h2 id="h-eq">Qué equipamos</h2></div></div>
+      <div class="cols-2">
+        <article class="piece"><div class="ph ph--block" role="img" aria-label="Lugar para la foto de una recepción"><span>[Foto: recepción]</span></div><h3>Recepciones</h3><p class="small">Mostradores de atención a medida del espacio, con la terminación curva de Massone.</p></article>
+        <article class="piece"><div class="ph ph--block" role="img" aria-label="Lugar para la foto de puestos de trabajo"><span>[Foto: puestos de trabajo en oficina]</span></div><h3>Puestos de trabajo</h3><p class="small">Escritorios y guardado repetidos para todo el equipo, cortados en CNC.</p></article>
+        <article class="piece"><div class="ph ph--block" role="img" aria-label="Lugar para la foto de un coffee point"><span>[Foto: coffee point de oficina]</span></div><h3>Coffee point</h3><p class="small">Mueble con bajo mesada y aéreos para el área de café.</p></article>
+        <article class="piece"><div class="ph ph--block" role="img" aria-label="Lugar para la foto de un phone booth"><span>[Foto: phone booth en oficina]</span></div><h3>Phone booth</h3><p class="small">Cabina para llamadas y reuniones cortas. <span class="tbd">[confirmar si Massone lo fabrica]</span></p></article>
+      </div>
+    </section>
+
+    <section class="lamina quote-box" id="cotizar" aria-labelledby="qe-t">
+      <div class="state-switch" role="group" aria-label="Prototipo: ver estados del formulario">
+        <span>Prototipo · ver estado:</span>
+        <button type="button" data-state="vacio">Vacío</button>
+        <button type="button" data-state="error">Con error</button>
+        <button type="button" data-state="enviado">Enviado</button>
+      </div>
+      <form class="quote quote-form" novalidate aria-labelledby="qe-t">
+        <div class="quote-intro">
+          <h2 id="qe-t">Pedir cotización</h2>
+          <p class="measure">Contanos qué espacio querés equipar. Si tenés plano o render, adjuntalo: lo dibujamos sobre eso.</p>
+          <div class="drop" style="margin-top:24px">
+            <svg class="drop-ico" viewBox="0 0 72 52" aria-hidden="true"><g fill="none" stroke="#1E3152" stroke-width="1.4"><path d="M6 6h44l10 10v30H6z"/><path d="M50 6v10h10"/><path d="M14 36h24M14 30h30M14 24h18"/></g><g stroke="#AE8C37" stroke-width="1.2"><path d="M14 44h30M14 41v6M44 41v6"/></g></svg>
+            <h3>Enviá tus planos o renders</h3>
+            <p>Con un plano cotizamos más rápido y con menos idas y vueltas. PDF, DWG, DXF, SKP, JPG o PNG, hasta 5 archivos de 10&nbsp;MB.</p>
+            <input id="qe-files" class="sr-only file-input" type="file" multiple accept=".pdf,.dwg,.dxf,.skp,.jpg,.jpeg,.png" aria-describedby="qe-fhelp">
+            <label class="btn btn--line" for="qe-files">Elegir archivos</label>
+            <p class="xsmall muted" id="qe-fhelp" style="margin:10px 0 0">O arrastralos a este recuadro. Es opcional.</p>
+            <p class="xsmall fcount" aria-live="polite" style="margin:6px 0 0"></p>
+            <p class="err file-err" role="alert" hidden></p>
+            <ul class="files" aria-label="Archivos adjuntos"></ul>
+          </div>
+        </div>
+        <div class="form">
+          <div class="summary" tabindex="-1" role="alert" hidden><h3></h3><ul></ul></div>
+          <div class="two">
+            <div class="field"><label for="qe-nombre">Nombre</label>
+              <input id="qe-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="qe-nombre-err">
+              <p class="err" id="qe-nombre-err" hidden></p></div>
+            <div class="field"><label for="qe-apellido">Apellido</label>
+              <input id="qe-apellido" name="apellido" type="text" autocomplete="family-name" required aria-describedby="qe-apellido-err">
+              <p class="err" id="qe-apellido-err" hidden></p></div>
+          </div>
+          <div class="field"><label for="qe-empresa">Empresa o de dónde viene la consulta</label>
+              <input id="qe-empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="qe-empresa-err qe-empresa-help">
+              <p class="help" id="qe-empresa-help">Por ejemplo: la constructora, el estudio o la obra.</p><p class="err" id="qe-empresa-err" hidden></p></div>
+          <div class="field"><label for="qe-contacto">Mail o teléfono</label>
+              <input id="qe-contacto" name="contacto" type="text" autocomplete="email" spellcheck="false" required aria-describedby="qe-contacto-err qe-contacto-help">
+              <p class="help" id="qe-contacto-help">Te respondemos por acá.</p><p class="err" id="qe-contacto-err" hidden></p></div>
+          <div class="field">
+            <div class="field-row"><label for="qe-descripcion">Qué necesitás</label><span class="counter dcount" aria-live="polite"></span></div>
+            <textarea id="qe-descripcion" name="descripcion" maxlength="800" required aria-describedby="qe-descripcion-err qe-descripcion-help"></textarea>
+            <p class="help" id="qe-descripcion-help">Qué muebles, cuántas unidades o ambientes, y para cuándo. Hasta 800 caracteres.</p>
+            <p class="err" id="qe-descripcion-err" hidden></p>
+          </div>
+          <div>
+            <button class="btn" type="submit">Enviar pedido de cotización</button>
+            <p class="xsmall muted" style="margin-top:10px">El pedido llega por mail a Massone, con los archivos. <a data-wa-text="Hola, quiero pedir una cotización para una oficina." target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a></p>
+          </div>
+        </div>
+      </form>
+      <div class="sent" hidden>
+        <h3 tabindex="-1">Pedido enviado</h3>
+        <p>Recibimos tu pedido y los archivos. Te respondemos al contacto que dejaste. <span class="tbd">[plazo de respuesta a confirmar]</span></p>
+        <dl></dl>
+        <div><button class="btn btn--line again" type="button">Enviar otro pedido</button></div>
+      </div>
+    </section>
+    <div id="foot"></div>
+  </main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

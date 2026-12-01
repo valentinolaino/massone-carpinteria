@@ -1,0 +1,31 @@
+/* Componente: Pie + WhatsApp flotante */
+.ftr { background: var(--stone); padding: clamp(72px, 9vw, 128px) 0 calc(40px + env(safe-area-inset-bottom)); }
+.ftr__top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; padding-bottom: clamp(40px, 5vw, 64px); }
+.ftr__title { font-size: var(--fs-mega); }
+.ftr__lead { font-size: var(--fs-lead); max-width: 34ch; }
+.ftr__ways { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-strong); margin: 0; }
+.ftr__ways li { border-bottom: 1px solid var(--rule-strong); }
+.ftr__ways li + li { border-left: 1px solid var(--rule-strong); }
+.ftr__ways a, .ftr__ways div { display: flex; gap: 14px; align-items: flex-start; padding: 24px 20px 28px 0; text-decoration: none; min-height: 100%; }
+.ftr__ways li + li a, .ftr__ways li + li div { padding-left: 20px; }
+.ftr__ways svg { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+.ftr__ways strong { display: block; font-size: 1.25rem; font-weight: 600; }
+.ftr__ways a:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.ftr__bottom { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; padding-top: 32px; align-items: start; }
+.ftr__bottom ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
+.ftr__bottom nav a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; font-weight: 500; }
+.ftr__bottom nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1080px) {
+  .ftr__top { grid-template-columns: 1fr; }
+  .ftr__ways { grid-template-columns: 1fr 1fr; }
+  .ftr__ways li:nth-child(3) { border-left: 0; }
+  .ftr__ways li:nth-child(3) a, .ftr__ways li:nth-child(3) div { padding-left: 0; }
+  .ftr__bottom { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ftr__ways { grid-template-columns: 1fr; }
+  .ftr__ways li + li { border-left: 0; }
+  .ftr__ways li + li a, .ftr__ways li + li div { padding-left: 0; }
+  .ftr__ways a, .ftr__ways div { padding: 18px 0; }
+  .ftr { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
