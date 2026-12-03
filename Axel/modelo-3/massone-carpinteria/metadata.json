@@ -1,0 +1,6 @@
+{
+  "name": "Massone Carpintería",
+  "description": "Carpintería mecánica semiindustrial. Muebles de placa a medida y modulares estándar con entrega en ~15 días.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

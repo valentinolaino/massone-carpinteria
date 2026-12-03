@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="es" color-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+<title>Massone | Carpintería mecánica — muebles de placa, entrega en ~15 días</title>
+<meta name="description" content="Carpintería Massone. Muebles de placa para edificios, oficinas, placares modulares y hogar. Producción rápida (~15 días). Consulta por WhatsApp o mail. Sin pagos en el sitio.">
+<style>
+  /* ============ Diseño y tokens — Modelo 3 (asimétrico, dossier editorial) ============ */
+  :root{
+    --navy:#16294E;
+    --navy-dark:#0E1B36;
+    --navy-soft:#2E406B;
+    --gold:#C9A227;
+    --gold-dark:#B89322;
+    --gold-soft:#F3E9CD;
+    --bg:#FAF7F0;
+    --panel:#FFFFFF;
+    --panel-alt:#F2EEE3;
+    --ink:#1A1A1A;
+    --ink-soft:#4A4A4A;
+    --muted:#6E6E6E;
+    --line:#D8D2C2;
+    --radius: 0px;
+    --shadow: 0 24px 56px -16px rgba(22,41,78,0.14);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --transition: border-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out), transform 240ms var(--ease-out);
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{
+    scroll-behavior:smooth;
+    -webkit-tap-highlight-color:transparent;
+    background:var(--bg);
+  }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .skip-link{
+    position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+  }
+  .skip-link:focus{
+    position:static; width:auto; height:auto; padding:10px 16px; background:var(--gold); color:var(--navy-dark); font-weight:700;
+  }
+  /* tipografía editorial */
+  h1,h2,h3,h4,.serif{
+    font-family:var(--serif);
+    font-weight:400;
+    letter-spacing:-0.02em;
+    text-wrap:balance;
+  }
+  h1{font-size:clamp(2.4rem, 6vw, 4.4rem); line-height:1.02;}
+  h2{font-size:clamp(1.7rem, 4vw, 2.9rem); line-height:1.08;}
+  h3{font-size:clamp(1.2rem, 2.6vw, 1.7rem); line-height:1.15;}
+  h4{font-size:clamp(0.95rem, 1.8vw, 1.15rem); line-height:1.2;}
+  .lead{font-size:clamp(1rem, 1.8vw, 1.2rem); color:var(--ink-soft); line-height:1.75;}
+  .small{font-size:0.82rem; color:var(--muted);}
+  .caps{font-family:var(--sans); font-size:0.7rem; letter-spacing:0.3em; font-weight:700; color:var(--gold); text-transform:uppercase;}
+  .mono{font-family:var(--sans); font-size:0.78rem;}
+  .num{font-variant-numeric: tabular-nums;}
+  /* layout */
+  .container{max-width:1240px; margin:0 auto; padding:0 32px;}
+  section[id]{scroll-margin-top:96px;}
+  .hairline{width:100%; height:1px; background:var(--line); margin:0;}
+  /* header */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(250,247,240,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+  }
+  .mark{
+    width:44px; height:44px;
+    display:grid; place-items:center;
+    background:var(--navy);
+    border:1px solid var(--line);
+    color:#fff; font-family:var(--sans); font-weight:800; font-size:1.5rem; line-height:1;
+    box-shadow:0 10px 20px -4px rgba(22,41,78,0.35);
+  }
+  .mark img{width:100%; height:100%; object-fit:contain; border-radius:2px; display:block;}
+  .mark-svg{width:100%; height:100%; display:block; border-radius:2px;}
+  .brand .word{font-family:var(--serif); font-size:1.25rem; color:var(--navy); letter-spacing:-0.02em;}
+  .brand .word b{font-weight:600;}
+  .nav-links{display:flex; gap:26px; align-items:center;}
+  .nav-links a{
+    color:var(--ink); text-decoration:none; font-size:0.88rem; font-weight:500; padding:6px 0; position:relative;
+  }
+  .nav-links a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold); transition:width 240ms var(--ease-out);}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+  .nav-links a:hover{color:var(--navy);}
+  .btn-wa{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--navy); color:#fff; padding:10px 18px; border-radius:6px;
+    text-decoration:none; font-weight:600; font-size:0.88rem;
+    box-shadow:0 8px 16px -4px rgba(22,41,78,0.35);
+    transition:transform 200ms var(--ease-out), background 200ms var(--ease-out);
+    touch-action:manipulation;
+  }
+  .btn-wa:hover{background:var(--navy-dark); transform:translateY(-1px);}
+  .menu-btn{display:none; background:none; border:none; color:var(--ink); font-size:1.4rem; cursor:pointer; padding:8px 10px; touch-action:manipulation;}
+  .menu-btn svg{display:block;}
+  @media (max-width:899px){
+    .nav-links{display:none; position:absolute; top:72px; right:32px; background:var(--panel); border:1px solid var(--line); border-top:none; padding:18px; gap:14px; flex-direction:column; box-shadow:var(--shadow); z-index:55;}
+    .menu-btn{display:block;}
+  }
+  /* rail lateral (desktop) */
+  .rail{
+    position:fixed; top:96px; left:32px; width:210px; display:none;
+    border-left:1px solid var(--line); padding-left:20px;
+  }
+  .rail .rail-head{font-family:var(--sans); font-size:0.7rem; letter-spacing:0.28em; font-weight:700; color:var(--gold); text-transform:uppercase; margin-bottom:24px;}
+  .rail ul{list-style:none;}
+  .rail li{margin-bottom:18px;}
+  .rail a{
+    display:flex; align-items:center; gap:10px; color:var(--ink-soft); text-decoration:none; font-size:0.92rem; font-weight:500;
+  }
+  .rail .seq{font-family:var(--sans); font-size:0.95rem; font-weight:800; color:var(--muted); min-width:24px;}
+  .rail a:hover{color:var(--navy);}
+  .rail a.active{color:var(--gold);}
+  .rail a.active .seq{color:var(--gold);}
+  @media (min-width:900px){
+    .rail{display:block;}
+    body{padding-left:272px;}
+  }
+  /* hero */
+  .hero{
+    position:relative;
+    padding:clamp(100px, 14vh, 170px) 32px 120px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .media{
+    position:absolute; inset:0; z-index:0; background:#F0EBDD;
+  }
+  .hero .media img,
+  .hero .media .placeholder{width:100%; height:100%; object-fit:cover; display:block; opacity:0.5;}
+  .hero .overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(22,41,78,0.55) 0%, rgba(22,41,78,0.35) 55%, rgba(250,247,240,0.75) 100%);
+  }
+  .hero .ref-tag{
+    position:absolute; bottom:30px; left:32px; z-index:20;
+    background:rgba(250,247,240,0.85); backdrop-filter:blur(6px);
+    padding:8px 14px; border:1px solid var(--line); font-size:0.7rem; font-weight:700;
+    color:var(--ink-soft); letter-spacing:0.14em; text-transform:uppercase;
+    box-shadow:0 4px 12px -4px rgba(22,41,78,0.12);
+  }
+  .hero-content{position:relative; z-index:10; max-width:820px;}
+  .hero .kicker{display:inline-block; color:var(--gold); font-weight:700; letter-spacing:0.3em; font-size:0.75rem; margin-bottom:20px;}
+  .hero h1{color:var(--white); margin-bottom:22px;}
+  .hero h1 span.navy{color:var(--gold);}
+  .hero p{color:rgba(255,255,255,0.9); font-size:clamp(1rem,1.7vw,1.25rem); margin-bottom:38px; max-width:620px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink);
+    padding:13px 26px; border-radius:6px; text-decoration:none; font-weight:600;
+    font-size:0.9rem; transition:var(--transition); touch-action:manipulation;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:var(--navy); box-shadow:var(--shadow);}
+  .btn:active{transform:scale(0.97);}
+  .btn.primary{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700;}
+  .btn.primary:hover{background:var(--navy-dark);}
+  .btn.outline{background:transparent; color:var(--navy); border-color:var(--navy);}
+  .btn.outline:hover{background:var(--navy); color:#fff;}
+  /* secciones asimétricas */
+  section.section{padding:clamp(80px, 10vh, 130px) 0; position:relative; border-bottom:1px solid var(--line);}
+  section.section:last-child{border-bottom:none;}
+  .section-head{text-align:left; max-width:720px; margin:0 0 10px 0;}
+  .section-head .seq-line{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .section-head   .seq{font-family:var(--sans); font-size:0.68rem; font-weight:800; letter-spacing:0.28em; color:var(--navy); text-transform:uppercase;}
+  .section-head .seq-bar{flex:1; height:1px; background:var(--line);}
+  .section-head h2{margin-bottom:16px; color:var(--navy);}
+  .section-head p{color:var(--ink-soft); font-size:1.05rem; line-height:1.7;}
+  /* banda asimétrica: imagen grande + texto, columnas desiguales */
+  .band{display:flex; flex-direction:column-reverse; gap:0; position:relative;}
+  @media (min-width:900px){
+    .band{flex-direction:row;}
+    .band .media{width:52%; min-height:620px; position:relative;}
+    .band .body{width:48%; padding:0 60px 0 40px; display:flex; flex-direction:column; justify-content:center;}
+    .band.reverse{flex-direction:row-reverse;}
+    .band.reverse .body{padding:0 40px 0 60px; text-align:right;}
+  }
+  .media{
+    position:relative; overflow:hidden; border:1px solid var(--line); background:#F0EBDD;
+  }
+  .media img,
+  .media .placeholder{width:100%; height:100%; object-fit:cover; display:block; transition:transform 900ms var(--ease-out);}
+  .band:hover .media img,
+  .band:hover .media .placeholder{transform:scale(1.02);}
+  .media .tag{
+    position:absolute; top:30px; left:30px; background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(6px); padding:9px 16px; border:1px solid var(--line);
+    font-size:0.75rem; font-weight:800; color:var(--navy); border-radius:6px;
+    box-shadow:0 8px 16px -4px rgba(22,41,78,0.12); letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .media .ref-label{
+    position:absolute; bottom:30px; left:30px; right:30px;
+    background:rgba(250,247,240,0.8); backdrop-filter:blur(6px);
+    padding:10px 14px; border:1px solid var(--line); font-size:0.7rem; font-weight:700;
+    color:var(--ink-soft); letter-spacing:0.12em; text-transform:uppercase; text-align:center;
+    box-shadow:0 4px 12px -4px rgba(22,41,78,0.12);
+  }
+  .body h3{margin-bottom:18px; color:var(--navy);}
+  .body p{margin-bottom:20px; color:var(--ink-soft);}
+  .body .note{font-size:0.88rem; color:var(--ink-soft); background:var(--panel-alt); padding:14px 18px; border:1px solid var(--line); border-radius:6px; margin-top:14px;}
+  .actions{margin-top:30px; display:flex; gap:10px; flex-wrap:wrap;}
+  /* tarjetas numeradas */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; margin-top:34px;}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:24px; display:flex; flex-direction:column; gap:14px;
+    transition:var(--transition);
+  }
+  .card:hover{border-color:var(--gold); box-shadow:var(--shadow); transform:translateY(-2px);}
+  .card:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .card .card-head{display:flex; justify-content:space-between; align-items:flex-start;}
+  .card .seq{font-family:var(--sans); font-size:0.7rem; font-weight:800; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase;}
+  .card .seq.active{color:var(--navy);}
+  .card h4{font-size:1rem; margin:0; color:var(--navy);}
+  .card p{font-size:0.88rem; color:var(--ink-soft); flex:1;}
+  .card .tag{font-size:0.68rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--navy);}
+  /* formulario */
+  .form-box{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:40px; max-width:760px; margin:0 auto;}
+  .form-box label{display:block; font-size:0.78rem; font-weight:700; margin-bottom:8px; color:var(--navy); font-family:var(--sans); text-transform:uppercase; letter-spacing:0.12em;}
+  .form-box input,.form-box select,.form-box textarea{
+    width:100%; border:1px solid var(--line); border-radius:6px; padding:12px 16px;
+    font-size:0.95rem; font-family:inherit; background:#fff; color:var(--ink); margin-bottom:20px;
+  }
+  .form-box input:focus-visible,.form-box select:focus-visible,.form-box textarea:focus-visible{outline:none; border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,162,39,0.2);}
+  .form-box input:focus,.form-box select:focus,.form-box textarea:focus{border-color:var(--gold);}
+  .form-box textarea{min-height:150px; resize:vertical;}
+  .char-count{text-align:right; font-size:0.75rem; color:var(--muted); margin-bottom:6px; font-family:var(--sans);}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:640px){.row2{grid-template-columns:1fr;}}
+  .form-hint{font-size:0.78rem; color:var(--muted); margin-bottom:10px;}
+  /* catálogo Massone Home */
+  .catalog-header{text-align:center; margin-bottom:50px;}
+  .filters{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:38px;}
+  .pill{
+    border:1px solid var(--line); background:var(--panel); color:var(--ink);
+    padding:9px 18px; border-radius:6px; font-size:0.85rem; cursor:pointer;
+    transition:var(--transition); touch-action:manipulation;
+  }
+  .pill.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .pill:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .products{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:26px; margin-bottom:50px;}
+  .product{border:1px solid var(--line); background:var(--panel); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:var(--transition); cursor:pointer;}
+  .product:hover{border-color:var(--gold); box-shadow:var(--shadow);}
+  .product:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .product .thumb{height:250px; background:#F0EBDD; position:relative; overflow:hidden; border-bottom:1px solid var(--line);}
+  .product .thumb img,
+  .product .thumb .placeholder{width:100%; height:100%; object-fit:cover; opacity:0.55; transition:opacity 350ms;}
+  .product .thumb:hover img,
+  .product .thumb:hover .placeholder{opacity:0.75;}
+  .product .thumb .ref-label{
+    position:absolute; bottom:0; left:0; right:0;
+    background:rgba(250,247,240,0.85); backdrop-filter:blur(6px);
+    padding:9px 12px; border-top:1px solid var(--line); font-size:0.68rem; font-weight:700;
+    color:var(--ink-soft); letter-spacing:0.12em; text-transform:uppercase; text-align:center;
+  }
+  .product .body{padding:20px 22px 24px; display:flex; flex-direction:column; gap:12px;}
+  .product h4{font-size:1rem; margin-bottom:2px; color:var(--navy);}
+  .product .price{font-size:0.82rem; color:var(--gold); font-weight:800; font-family:var(--sans);}
+  .product .spec{font-size:0.78rem; color:var(--muted); margin-bottom:6px;}
+  .product .actions{margin-top:auto; display:flex; gap:8px;}
+  /* ficha modal */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:100; background:rgba(22,41,78,0.45);
+    backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center;
+    padding:28px; opacity:0; transition:opacity 300ms var(--ease-out);
+    overscroll-behavior:contain;
+  }
+  .modal-backdrop.open{display:flex; opacity:1;}
+  .modal{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    width:100%; max-width:1040px; max-height:92vh; overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:var(--shadow);
+    transform:scale(0.97); transition:transform 350ms var(--ease-out);
+  }
+  .modal-backdrop.open .modal{transform:scale(1);}
+  .modal-body{padding:0;}
+  @media (min-width:900px){
+    .modal-body{display:flex;}
+  }
+  .modal .media{width:42%; min-height:460px; background:#F0EBDD; position:relative; overflow:hidden; border-right:1px solid var(--line);}
+  .modal .media img,
+  .modal .media .placeholder{width:100%; height:100%; object-fit:cover;}
+  .modal .media .ref-label{
+    position:absolute; bottom:0; left:0; right:0;
+    background:rgba(250,247,240,0.85); backdrop-filter:blur(6px);
+    padding:11px 14px; border-top:1px solid var(--line); font-size:0.7rem; font-weight:700;
+    color:var(--ink-soft); letter-spacing:0.12em; text-transform:uppercase; text-align:center;
+  }
+  .modal .panel{width:58%; padding:44px; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--line);}
+  @media (max-width:900px){
+    .modal .media,.modal .panel{width:100%; min-height:320px;}
+    .modal .panel{padding:32px 26px 46px; border-left:none; border-top:1px solid var(--line);}
+  }
+  .modal-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:26px; border-bottom:1px solid var(--line); padding-bottom:20px;}
+  .modal h3{margin-bottom:8px; color:var(--navy);}
+  .modal .sub{font-size:0.9rem; color:var(--ink-soft);}
+  .close-modal{
+    background:none; border:none; color:var(--muted); cursor:pointer; line-height:1; padding:6px; font-size:1.6rem;
+    touch-action:manipulation; font-family:var(--sans);
+  }
+  .close-modal svg{display:block;}
+  .close-modal:hover{color:var(--navy);}
+  .variant-group{margin-bottom:24px;}
+  .variant-group .grp-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .variant-group b{display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--ink-soft); font-weight:700; font-family:var(--sans);}
+  .variant-group .count{font-size:0.7rem; color:var(--muted); font-family:var(--sans);}
+  .options{display:flex; gap:8px; flex-wrap:wrap;}
+  .opt{
+    border:1px solid var(--line); background:var(--panel); padding:9px 16px; border-radius:6px;
+    font-size:0.85rem; cursor:pointer; transition:var(--transition); color:var(--ink);
+    touch-action:manipulation; font-family:var(--sans);
+  }
+  .opt.active{border-color:var(--gold); background:var(--gold); color:#fff; font-weight:700;}
+  .opt.color{width:32px; height:32px; padding:0; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem; color:#fff;}
+  .opt.color.active{box-shadow:0 0 0 2px #fff;}
+  .opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .notice{font-size:0.78rem; color:var(--muted); margin-top:10px; font-style:italic; border-top:1px solid var(--line); padding-top:12px;}
+  .kit{font-size:0.82rem; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; margin-top:22px;}
+  .kit b{color:var(--ink);}
+  .kit .seq{font-family:var(--sans); font-size:0.7rem; font-weight:800; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; display:block; margin-bottom:4px;}
+  .modal-actions{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;}
+  .fixed-cta{
+    position:fixed; right:32px; bottom:32px; z-index:70;
+    background:var(--gold); color:#fff; padding:14px 22px; border-radius:6px;
+    text-decoration:none; font-weight:800; box-shadow:var(--shadow); display:none; align-items:center; gap:10px;
+    touch-action:manipulation;
+  }
+  @media (max-width:900px){.fixed-cta{display:flex;}}
+  .fixed-cta:hover{background:var(--gold-dark);}
+  .fixed-cta:active{transform:scale(0.97);}
+  /* footer */
+  footer{background:var(--navy-dark); color:#D8DEE8; padding:74px 0 40px;}
+  footer .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:38px; margin-bottom:46px;}
+  footer h4{color:#fff; font-family:var(--serif); font-size:1.15rem; margin-bottom:18px; letter-spacing:-0.015em;}
+  footer .list{list-style:none; font-size:0.88rem; color:#9AA3B3; line-height:2;}
+  footer .list li{margin-bottom:8px;}
+  footer a{color:#C9D2E0; text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+  .divider{border-top:1px solid rgba(255,255,255,0.08); margin:44px 0; padding-top:30px;}
+  .fine{font-size:0.78rem; color:#C9D2E0; text-align:center;}
+  .fine b{color:#fff;}
+  /* util */
+  .hidden{display:none !important;}
+  .center{text-align:center;}
+  .ref-label-page{
+    font-size:0.7rem; color:var(--muted); text-align:center; margin-top:8px;
+    letter-spacing:0.12em; text-transform:uppercase; font-weight:700;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand" aria-label="Massone">
+      <span class="mark" aria-hidden="true">
+        <img src="logo_massone.png" alt="Logo Massone" width="44" height="44" onerror="this.style.display='none'; document.getElementById('mark-svg-fallback-3').style.display='block';">
+        <svg id="mark-svg-fallback-3" class="mark-svg" style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="4" fill="#16294E" stroke="#C9A227" stroke-width="2"/>
+          <path d="M22 20 L22 80 M38 20 L38 80 M50 80 L50 20 M62 20 L62 80 M78 20 L78 80" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/>
+          <path d="M12 56 Q50 56 50 56 T88 56" stroke="#C9A227" stroke-width="6" fill="none" opacity="0.9"/>
+        </svg>
+      </span>
+      <span class="word">Massone</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#edificios">Edificios</a>
+      <a href="#empresarial">Empresarial</a>
+      <a href="#modulares">Modulares y placares</a>
+      <a href="#home">Massone Home</a>
+    </nav>
+    <a href="https://wa.me/5493442601023?text=Hola%20Massone%2C%20quiero%20hacer%20una%20consulta%20desde%20el%20sitio.%20%C2%BFPueden%20atenderme%3F" class="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Rail lateral de navegación (desktop) -->
+<nav class="rail" id="rail">
+  <div class="rail-head">Secciones</div>
+  <ul>
+    <li><a href="#edificios" class="active"><span class="seq">01</span>Edificios</a></li>
+    <li><a href="#empresarial"><span class="seq">02</span>Empresarial</a></li>
+    <li><a href="#modulares"><span class="seq">03</span>Modulares y placares</a></li>
+    <li><a href="#home"><span class="seq">04</span>Massone Home</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="media">
+    <div class="placeholder" style="background:linear-gradient(135deg,#F0EBDD 0%,#E2D9C8 45%,#D9CEBA 100%); position:relative;">
+      <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+        <rect width="1000" height="650" fill="#F0EBDD"/>
+        <rect x="60" y="110" width="440" height="430" rx="6" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+        <rect x="100" y="170" width="360" height="90" rx="4" fill="#16294E" opacity="0.95"/>
+        <rect x="140" y="300" width="150" height="60" rx="4" fill="#C9A227" opacity="0.9"/>
+        <rect x="310" y="300" width="150" height="60" rx="4" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+        <rect x="520" y="110" width="420" height="430" rx="6" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+        <rect x="560" y="220" width="180" height="60" rx="4" fill="#2E406B" opacity="0.95"/>
+        <rect x="760" y="220" width="140" height="60" rx="4" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+        <rect x="560" y="340" width="340" height="120" rx="6" fill="#E2D9C8"/>
+        <line x1="620" y1="380" x2="860" y2="380" stroke="#C9A227" stroke-width="1" opacity="0.6"/>
+        <line x1="620" y1="410" x2="820" y2="410" stroke="#D8D2C2" stroke-width="1"/>
+      </svg>
+      <div class="ref-label">Visual de referencia — reemplazar por foto real de carpintería de @carpinteriamassone</div>
+    </div>
+  </div>
+  <div class="overlay"></div>
+  <div class="ref-tag">Visual de referencia — reemplazar por foto real de Massone</div>
+  <div class="container hero-content">
+    <span class="kicker">Carpintería mecánica · Taller propio · Dossier editorial v3</span>
+    <h1>Muebles de placa,<br><span class="navy">entregados en ~15 días.</span></h1>
+    <p>Diseñados y fabricados en máquina a partir de placas de 183 × 260 cm. Sin stock, todo por pedido. Sin pasarela de pagos: cada consulta se deriva a WhatsApp o por mail.</p>
+    <div class="hero-actions">
+      <a href="#edificios" class="btn primary">Edificios · constructoras</a>
+      <a href="#home" class="btn">Catálogo Massone Home</a>
+      <a href="#empresarial" class="btn outline">Cotización empresarial</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 EDIFICIOS -->
+<section class="section" id="edificios">
+  <div class="container">
+    <div class="section-head">
+      <div class="seq-line"><span class="seq">01</span><span class="seq-bar"></span></div>
+      <h2>Edificios</h2>
+      <p>Muebles para edificios grandes, medianos y chicos, con colocación definitiva en obra. Trabajamos a través de la constructora; se muestran referencias de departamentos sin exponer nombres de constructoras sin autorización.</p>
+    </div>
+    <div class="band reverse">
+      <div class="media">
+        <div class="placeholder" style="background:linear-gradient(135deg,#F0EBDD 0%,#E2D9C8 45%,#D9CEBA 100%); position:relative;">
+          <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+            <rect width="1000" height="650" fill="#F0EBDD"/>
+            <rect x="60" y="80" width="420" height="490" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="100" y="140" width="340" height="340" rx="6" fill="#F2EEE3" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="140" y="200" width="260" height="40" rx="3" fill="#C9A227" opacity="0.9"/>
+            <rect x="140" y="290" width="110" height="140" rx="5" fill="#16294E" opacity="0.95"/>
+            <rect x="270" y="290" width="110" height="140" rx="5" fill="#C9A227" opacity="0.9"/>
+            <rect x="520" y="80" width="420" height="490" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="560" y="160" width="340" height="40" rx="3" fill="#16294E" opacity="0.95"/>
+            <rect x="640" y="240" width="130" height="170" rx="5" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="790" y="240" width="130" height="170" rx="5" fill="#F2EEE3" stroke="#D8D2C2" stroke-width="1"/>
+          </svg>
+          <div class="tag">Colocación en obra</div>
+          <div class="ref-label">Visual de referencia — reemplazar por foto de departamento de @carpinteriamassone</div>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Oferta para constructoras</h3>
+        <p>Fabricamos en volumen y rápido, unos 15 días desde el relevamiento, contra los 2 o 3 meses de una mueblería tradicional. El cuello de botella no es la producción: es la colocación, que hacemos definitiva en obra.</p>
+        <p class="note">Se puede mostrar nombre del edificio o dirección; nunca el nombre de la constructora sin autorización.</p>
+        <div class="actions">
+          <a href="#formulario-empresarial" class="btn primary">Solicitar cotización para edificio</a>
+          <a href="mailto:consultas@massone.com.ar?subject=Cotizaci%C3%B3n%20-%20Edificio&body=Hola%20Massone%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20un%20edificio.%20%C2%BFPodr%C3%ADan%20contactarme%3F" class="btn outline">Consulta por mail</a>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <button type="button" class="card" onclick="abrirFicha('edificio-grande')" aria-label="Abrir ficha: placares y cocinas por vano para edificio grande">
+        <div class="card-head"><div class="seq active">A</div><div class="tag">Con instalación</div></div>
+        <h4>Placares y cocinas por vano</h4>
+        <p>Medidas a la medida del vano (ancho × alto × profundidad), enviados desarmados y colocados en obra.</p>
+      </button>
+      <button type="button" class="card" onclick="abrirFicha('edificio-medio')" aria-label="Abrir ficha: módulos estándar para edificio medio o chico">
+        <div class="card-head"><div class="seq active">B</div><div class="tag">Sin instalación</div></div>
+        <h4>Módulos estándar</h4>
+        <p>Rack de TV, vajilleros y cajoneras de medidas estándar, sin instalación, listos para armar con destornillador.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EMPRESARIAL -->
+<section class="section" id="empresarial" style="background:#F2EEE3;">
+  <div class="container">
+    <div class="section-head">
+      <div class="seq-line"><span class="seq">02</span><span class="seq-bar"></span></div>
+      <h2>Empresarial</h2>
+      <p>Oficinas, recepciones y proyectos a medida con instalación. Espacios corporativos, estudios y recepciones pensados para el ritmo corporativo.</p>
+    </div>
+    <div class="band">
+      <div class="media">
+        <div class="placeholder" style="background:linear-gradient(135deg,#F0EBDD 0%,#E2D9C8 40%,#D9CEBA 100%); position:relative;">
+          <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+            <rect width="1000" height="650" fill="#F0EBDD"/>
+            <rect x="60" y="100" width="480" height="450" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="100" y="160" width="400" height="90" rx="6" fill="#16294E" opacity="0.95"/>
+            <rect x="140" y="300" width="150" height="70" rx="4" fill="#C9A227" opacity="0.9"/>
+            <rect x="310" y="300" width="150" height="70" rx="4" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="560" y="100" width="380" height="450" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="600" y="240" width="170" height="70" rx="4" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="790" y="240" width="130" height="70" rx="4" fill="#C9A227" opacity="0.9"/>
+            <circle cx="920" cy="490" r="130" fill="#E2D9C8" opacity="0.5"/>
+          </svg>
+          <div class="tag">Proyectos a medida</div>
+          <div class="ref-label">Visual de referencia — reemplazar por foto de oficina de @carpinteriamassone</div>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Desde la recepción al <em>coffee point</em></h3>
+        <p>Fabricamos recepciones, estaciones de trabajo, <em>phone booth</em> para llamadas privadas y <em>coffee point</em> a medida. Cada proyecto se dibuja y se produce en máquina a partir de placas.</p>
+        <p class="note">Prioridad baja: funciona como carta de presentación ante empresas y oficinas corporativas.</p>
+        <div class="actions">
+          <a href="#formulario-empresarial" class="btn primary">Abrir formulario de cotización</a>
+          <a href="mailto:consultas@massone.com.ar?subject=Cotizaci%C3%B3n%20-%20Empresarial&body=Hola%20Massone%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20un%20proyecto%20empresarial.%20%C2%BFPodr%C3%ADan%20contactarme%3F" class="btn outline">Consulta por mail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:70px;">
+      <div class="seq-line"><span class="seq">02</span><span class="seq-bar"></span></div>
+      <h2 id="formulario-empresarial">Solicitar presupuesto</h2>
+      <p>Nombre, apellido y empresa o procedencia nos ayudan a filtrar consultas poco serias. La descripción es texto libre con límite de caracteres; se pueden adjuntar planos o renders.</p>
+    </div>
+    <div class="form-box">
+      <form onsubmit="return enviarCotizacion(event)">
+        <div class="row2">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required autocomplete="given-name" placeholder="Alejo">
+          </div>
+          <div>
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" required autocomplete="family-name" placeholder="Massone">
+          </div>
+        </div>
+        <div>
+          <label for="empresa">Empresa / Procedencia</label>
+          <input type="text" id="empresa" name="empresa" required autocomplete="organization" placeholder="Constructora / Oficina / Particular">
+        </div>
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="consulta@empresa.com" spellcheck="false">
+        </div>
+        <div>
+          <label for="telefono">Teléfono (para WhatsApp)</label>
+          <input type="tel" id="telefono" name="telefono" required autocomplete="tel" placeholder="+54 9 3447 000000" inputmode="tel" spellcheck="false">
+        </div>
+        <div>
+          <label for="descripcion">Descripción del pedido (texto libre, máximo 400 caracteres)</label>
+          <textarea id="descripcion" name="descripcion" required placeholder="Cuéntanos qué necesitás, medidas aproximadas, ambiente, plazo..."></textarea>
+          <div class="char-count" id="charCount">0 / 400</div>
+        </div>
+        <div>
+          <label for="adjuntos">Adjuntar planos o renders (opcional)</label>
+          <input type="file" id="adjuntos" name="adjuntos" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg">
+        </div>
+        <div class="actions" style="margin-top:10px;">
+          <button type="submit" class="btn primary gold">Enviar cotización</button>
+          <a href="https://wa.me/5493442601023?text=Hola%20Massone%2C%20quiero%20enviar%20una%20cotizaci%C3%B3n%20por%20WhatsApp.%20%C2%BFCu%C3%A1l%20es%20el%20procedimiento%3F" class="btn outline" target="_blank" rel="noopener">O escribir por WhatsApp</a>
+        </div>
+      </form>
+      <div id="formMsg" role="status" aria-live="polite" class="center" style="margin-top:14px; font-size:0.9rem; color:var(--navy); font-weight:600;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MODULARES Y PLACARES -->
+<section class="section" id="modulares">
+  <div class="container">
+    <div class="section-head">
+      <div class="seq-line"><span class="seq">03</span><span class="seq-bar"></span></div>
+      <h2>Modulares y placares</h2>
+      <p>Muebles de placa enviados desarmados para armar con un destornillador. Módulos estándar y placares a medida de un vano.</p>
+    </div>
+    <div class="band reverse">
+      <div class="media">
+        <div class="placeholder" style="background:linear-gradient(135deg,#F0EBDD 0%,#E2D9C8 45%,#D9CEBA 100%); position:relative;">
+          <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+            <rect width="1000" height="650" fill="#F0EBDD"/>
+            <rect x="60" y="100" width="440" height="450" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="100" y="160" width="90" height="340" rx="4" fill="#16294E" opacity="0.95"/>
+            <rect x="210" y="160" width="90" height="340" rx="4" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="320" y="160" width="160" height="130" rx="6" fill="#C9A227" opacity="0.9"/>
+            <rect x="540" y="100" width="400" height="450" rx="8" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="580" y="160" width="150" height="260" rx="6" fill="#F0EBDD" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="750" y="160" width="150" height="260" rx="6" fill="#C9A227" opacity="0.9"/>
+            <rect x="580" y="460" width="320" height="40" rx="5" fill="#E2D9C8"/>
+          </svg>
+          <div class="tag">Un vano · a medida</div>
+          <div class="ref-label">Visual de referencia — reemplazar por foto de placar de @carpinteriamassone</div>
+        </div>
+      </div>
+      <div class="body">
+        <h3>La diferencia entre modular y placar</h3>
+        <p><strong>Placar:</strong> se fabrica a la medida exacta de un vano — ancho × alto × profundidad — y se envía desarmado para armar en destino.</p>
+        <p><strong>Modular:</strong> se arma con módulos de medidas estándar (60, 90, 120 y 180 cm) que salen de la placa de 183 × 260 cm. Quien compra en volumen puede acceder a mejor precio porque no requiere colocación.</p>
+        <p class="note"><strong>Edificio:</strong> colocación definitiva en obra. <strong>Placar / modular:</strong> sin colocación, envío desarmado.</p>
+        <div class="actions">
+          <a href="#home" class="btn primary">Ver catálogo de módulos</a>
+          <a href="https://wa.me/5493442601023?text=Hola%20Massone%2C%20quiero%20consultar%20precios%20de%20volumen%20para%20mayorista%20(modulares%20y%20placares)." class="btn outline" target="_blank" rel="noopener">Volumen para mayoristas</a>
+        </div>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:50px;">
+      <button type="button" class="card" onclick="abrirFicha('placar')" aria-label="Abrir ficha: placar a medida del vano">
+        <div class="card-head"><div class="seq active">A</div><div class="tag">Medida libre</div></div>
+        <h4>Placar a la medida del vano</h4>
+        <p>Ancho × alto × profundidad exactos. Se entrega desarmado, listo para armar con destornillador.</p>
+      </button>
+      <button type="button" class="card" onclick="abrirFicha('modular')" aria-label="Abrir ficha: muebles modulares estándar">
+        <div class="card-head"><div class="seq active">B</div><div class="tag">Precio por volumen</div></div>
+        <h4>Módulos estándar</h4>
+        <p>Medidas de 60, 90, 120 y 180 cm. Ideal para volumen; mejor precio sin colocación incluida.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 04 MASSONE HOME -->
+<section class="section" id="home" style="background:#F2EEE3;">
+  <div class="container">
+    <div class="section-head">
+      <div class="seq-line"><span class="seq">04</span><span class="seq-bar"></span></div>
+      <h2>Massone Home</h2>
+      <p>Muebles sueltos sin instalación. Rack de TV, vajillero, cajonera, mesa de luz y pequeña recepción. Catálogo interactivo de variantes por ficha; consulta por WhatsApp o mail. Sin carrito de pagos.</p>
+      <p class="note">Fuera del catálogo principal: mesas ratonas, sillas, camas y muebles de madera maciza. Los laqueados y lustrados a medida van en categoría aparte, con otro precio.</p>
+    </div>
+
+    <div class="catalog-header">
+      <div class="filters">
+        <button type="button" class="pill active" data-cat="todos">Todos</button>
+        <button type="button" class="pill" data-cat="living">Living</button>
+        <button type="button" class="pill" data-cat="dormitorio">Dormitorio</button>
+        <button type="button" class="pill" data-cat="comedor">Comedor</button>
+        <button type="button" class="pill" data-cat="recepcion">Recepción</button>
+      </div>
+    </div>
+
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- Ficha modal -->
+<div class="modal-backdrop" id="modal" aria-hidden="true" aria-modal="true" role="dialog">
+  <div class="modal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <h3 id="fichaTitulo">Producto</h3>
+          <p class="sub" id="fichaSub">Descripción breve</p>
+        </div>
+        <button class="close-modal" id="cerrarFicha" aria-label="Cerrar ficha de producto">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="media">
+        <div class="placeholder" id="fichaMedia" style="background:#F0EBDD; position:relative;">
+          <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+            <rect width="1000" height="650" fill="#F0EBDD"/>
+            <rect x="60" y="90" width="420" height="470" rx="6" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="100" y="150" width="320" height="360" rx="5" fill="#F2EEE3" stroke="#D8D2C2" stroke-width="1"/>
+            <rect x="140" y="220" width="240" height="90" rx="4" fill="#C9A227" opacity="0.9"/>
+            <rect x="140" y="340" width="110" height="100" rx="4" fill="#16294E" opacity="0.95"/>
+            <rect x="270" y="340" width="110" height="100" rx="4" fill="#C9A227" opacity="0.9"/>
+          </svg>
+          <div class="ref-label">Visual de referencia — reemplazar por foto real del mueble</div>
+        </div>
+        <div class="tag" id="fichaTag">Ficha de producto · imagen de referencia</div>
+      </div>
+      <div class="panel">
+        <div class="variant-group">
+          <div class="grp-head"><b>Medida</b><span class="count" id="cntMedida">—</span></div>
+          <div class="options" id="optMedida"></div>
+        </div>
+        <div class="variant-group">
+          <div class="grp-head"><b>Configuración</b><span class="count" id="cntConfig">—</span></div>
+          <div class="options" id="optConfig"></div>
+        </div>
+        <div class="variant-group">
+          <div class="grp-head"><b>Cajón interno</b><span class="count" id="cntCajon">—</span></div>
+          <div class="options" id="optCajon"></div>
+        </div>
+        <div class="variant-group">
+          <div class="grp-head"><b>Manija</b><span class="count" id="cntManija">—</span></div>
+          <div class="options" id="optManija"></div>
+        </div>
+        <div class="variant-group">
+          <div class="grp-head"><b>Terminación</b><span class="count" id="cntTerm">—</span></div>
+          <div class="options" id="optTerm"></div>
+        </div>
+        <div class="variant-group">
+          <div class="grp-head"><b>Color</b><span class="count" id="cntColor">—</span></div>
+          <div class="options" id="optColor"></div>
+        </div>
+        <div class="variant-group">
+          <b>Detalles del pedido</b>
+          <textarea id="optDetalles" rows="3" placeholder="Breve nota del pedido (máx. 40 palabras)..." style="width:100%; border:1px solid var(--line); border-radius:6px; padding:10px 14px; font-family:inherit; font-size:0.9rem; margin-bottom:6px;"></textarea>
+          <div class="char-count" id="detalleCount">0 / 40 palabras</div>
+        </div>
+        <p class="notice" id="fichaNota">Algunas combinaciones de color no están disponibles con terminación curva. La terminación curva está en prueba y ciertos colores no aplican a curva.</p>
+        <div class="kit">
+          <span class="seq">Ficha técnica</span>
+          <b>Kit:</b> placa 183 × 260 cm · espesor 18 mm · armado con destornillador · entrega ~15 días
+        </div>
+        <div class="modal-actions">
+          <a id="btnWa" class="btn primary gold" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a id="btnMail" class="btn outline">Consulta por mail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="grid">
+      <div>
+        <h4>Massone</h4>
+        <div class="list">
+          <div>Carpintería mecánica semiindustrial</div>
+          <div>Muebles de placa · entrega ~15 días</div>
+          <div>Sin pagos en el sitio</div>
+        </div>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <div class="list">
+          <div><a href="https://wa.me/5493442601023" target="_blank" rel="noopener">WhatsApp</a></div>
+          <div><a href="mailto:consultas@massone.com.ar">consultas@massone.com.ar</a></div>
+          <div><a href="https://instagram.com/carpinteriamassone" target="_blank" rel="noopener">Instagram · @carpinteriamassone</a></div>
+        </div>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <div class="list">
+          <div><a href="#edificios">Edificios (constructoras)</a></div>
+          <div><a href="#empresarial">Empresarial</a></div>
+          <div><a href="#modulares">Modulares y placares</a></div>
+          <div><a href="#home">Massone Home</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="fine">Sitio en modo catálogo. Toda consulta o compra se deriva a WhatsApp (<code>wa.me</code>) o por mail. No hay pasarela de pagos ni base de datos de usuarios. <b>Massone Carpintería</b> · Contenido fácil de actualizar en mantenimiento.</p>
+  </div>
+</footer>
+
+<script>
+  /* ============ Menú móvil ============ */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  let menuOpen = false;
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    menuBtn.setAttribute('aria-expanded', menuOpen);
+    if(menuOpen){
+      navLinks.style.display = 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '72px';
+      navLinks.style.right = '32px';
+      navLinks.style.background = '#fff';
+      navLinks.style.border = '1px solid var(--line)';
+      navLinks.style.borderTop = 'none';
+      navLinks.style.padding = '18px';
+      navLinks.style.gap = '14px';
+      navLinks.style.boxShadow = 'var(--shadow)';
+      navLinks.style.zIndex = '55';
+    } else {
+      navLinks.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { menuOpen = false; navLinks.style.display = 'none'; menuBtn.setAttribute('aria-expanded','false'); }));
+
+  /* ============ Rail lateral activo por scroll (desktop) ============ */
+  const railLinks = document.querySelectorAll('.rail a');
+  const sections = ['edificios','empresarial','modulares','home'];
+  function updateRail(){
+    if(window.innerWidth < 900) return;
+    let current = null;
+    sections.forEach(id=>{
+      const el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= 120 && el.getBoundingClientRect().bottom >= 120) current = id;
+    });
+    railLinks.forEach(a=>{
+      const href = a.getAttribute('href').replace('#','');
+      if(href === current){ a.classList.add('active'); }
+      else { a.classList.remove('active'); }
+    });
+  }
+  window.addEventListener('scroll', updateRail);
+  updateRail();
+
+  /* ============ Contador de caracteres (cotización) ============ */
+  const txt = document.querySelector('textarea[name="descripcion"]');
+  const counter = document.getElementById('charCount');
+  if(txt && counter){
+    txt.addEventListener('input', () => {
+      counter.textContent = txt.value.length + ' / 400';
+      if(txt.value.length > 400){ txt.value = txt.value.slice(0,400); counter.textContent = '400 / 400'; }
+    });
+  }
+
+  /* ============ Contador de palabras (detalles del pedido en ficha) ============ */
+  const det = document.getElementById('optDetalles');
+  const detCounter = document.getElementById('detalleCount');
+  if(det && detCounter){
+    det.addEventListener('input', () => {
+      const words = det.value.trim() ? det.value.trim().split(/\s+/).length : 0;
+      detCounter.textContent = words + ' / 40 palabras';
+      if(words > 40){
+        const trimmed = det.value.trim().split(/\s+/).slice(0,40).join(' ');
+        det.value = trimmed;
+        detCounter.textContent = '40 / 40 palabras';
+      }
+    });
+  }
+
+  /* ============ Formulario de cotización ============ */
+  function enviarCotizacion(e){
+    e.preventDefault();
+    const form = e.target;
+    const fd = new FormData(form);
+    const datos = {
+      nombre: fd.get('nombre'),
+      apellido: fd.get('apellido'),
+      empresa: fd.get('empresa'),
+      email: fd.get('email'),
+      telefono: fd.get('telefono'),
+      descripcion: fd.get('descripcion'),
+      adjuntos: Array.from(fd.getAll('adjuntos')).filter(f=>f.size).map(f=>f.name)
+    };
+    const msg = `Hola Massone, quiero solicitar una cotización:%0A%0ANombre: ${datos.nombre} ${datos.apellido}%0AEmpresa/Procedencia: ${datos.empresa}%0AEmail: ${datos.email}%0ATeléfono: ${datos.telefono}%0A%0ADescripción:%0A${datos.descripcion}%0A%0AAdjuntos: ${datos.adjuntos.join(', ') || 'Ninguno'}`;
+    const msgMail = `Hola Massone,%0Aquisiera recibir una cotización.%0A%0ANombre: ${datos.nombre} ${datos.apellido}%0AEmpresa/Procedencia: ${datos.empresa}%0AEmail: ${datos.email}%0ATeléfono: ${datos.telefono}%0A%0ADescripción del pedido:%0A${datos.descripcion}%0A%0AAdjuntos: ${datos.adjuntos.join(', ') || 'Ninguno'}`;
+    const formMsg = document.getElementById('formMsg');
+    formMsg.innerHTML = 'Listo. Elegí cómo enviarlo:';
+    formMsg.insertAdjacentHTML('beforeend', `
+      <div class="actions" style="margin-top:10px;">
+        <a href="https://wa.me/5493442601023?text=${encodeURIComponent(msg)}" class="btn primary gold" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a href="mailto:consultas@massone.com.ar?subject=Cotizaci%C3%B3n%20de%20${encodeURIComponent(datos.nombre + ' ' + datos.apellido)}&body=${encodeURIComponent(msgMail)}" class="btn outline">Enviar por mail</a>
+      </div>
+    `);
+    form.reset(); counter.textContent = '0 / 400';
+    return false;
+  }
+
+  /* ============ Catálogo Massone Home ============ */
+  const productos = [
+    {
+      id:'rack-tv',
+      cat:'living',
+      nombre:'Rack de TV',
+      sub:'Medidas estándar de placa 183 × 260 cm',
+      detalle:'Bajo de living para TV y equipo de audio.',
+      medida:[60,90,120,180],
+      config:['Puertas','Cajones'],
+      cajon:['Sin cajón interno','Con cajón interno'],
+      manija:['Vista','Oculta','Gola'],
+      term:['Recta','Curva'],
+      color:['Blanco','Nogal','Roble','Wengué','Navy Massone'],
+      baseMsg:'Hola Massone, me interesa el Rack de TV de Massone Home.'
+    },
+    {
+      id:'vajillero',
+      cat:'comedor',
+      nombre:'Vajillero',
+      sub:'Vitrina y guardado para comedor',
+      detalle:'Vajillero con vitrina superior y cajones inferiores.',
+      medida:[90,120,180],
+      config:['Puertas','Cajones'],
+      cajon:['Sin cajón interno','Con cajón interno'],
+      manija:['Vista','Oculta','Gola'],
+      term:['Recta','Curva'],
+      color:['Blanco','Nogal','Roble','Wengué','Navy Massone'],
+      baseMsg:'Hola Massone, me interesa el Vajillero de Massone Home.'
+    },
+    {
+      id:'cajonera',
+      cat:'dormitorio',
+      nombre:'Cajonera',
+      sub:'Cajones para dormitorio',
+      detalle:'Cajonera de módulos estándar, entrega desarmada.',
+      medida:[60,90,120],
+      config:['Cajones'],
+      cajon:['Sin cajón interno','Con cajón interno'],
+      manija:['Vista','Oculta','Gola'],
+      term:['Recta','Curva'],
+      color:['Blanco','Nogal','Roble','Wengué','Navy Massone'],
+      baseMsg:'Hola Massone, me interesa la Cajonera de Massone Home.'
+    },
+    {
+      id:'mesa-luz',
+      cat:'dormitorio',
+      nombre:'Mesa de luz',
+      sub:'Mesita de noche de dos cajones',
+      detalle:'Mesa de luz compacta de dos cajones.',
+      medida:[60],
+      config:['Cajones'],
+      cajon:['Con cajón interno'],
+      manija:['Vista','Oculta'],
+      term:['Recta'],
+      color:['Blanco','Nogal','Roble'],
+      baseMsg:'Hola Massone, me interesa la Mesa de luz de Massone Home.'
+    },
+    {
+      id:'recepcion',
+      cat:'recepcion',
+      nombre:'Pequeña recepción',
+      sub:'Recepción de oficina o estudio',
+      detalle:'Pequeña recepción para oficina o estudio, sin instalación compleja.',
+      medida:[120,180],
+      config:['Puertas','Cajones'],
+      cajon:['Con cajón interno'],
+      manija:['Oculta','Gola'],
+      term:['Recta'],
+      color:['Blanco','Navy Massone','Nogal'],
+      baseMsg:'Hola Massone, me interesa la pequeña recepción de Massone Home.'
+    }
+  ];
+
+  const contenedor = document.getElementById('products');
+  const modal = document.getElementById('modal');
+  const btnCerrar = document.getElementById('cerrarFicha');
+  let activo = null;
+
+  function renderProductos(cat='todos'){
+    contenedor.innerHTML = '';
+    const filtrados = productos.filter(p=> cat==='todos' || p.cat===cat);
+    if(filtrados.length===0){
+      contenedor.innerHTML = '<p class="center small" style="padding:40px 0;">No hay productos en esta categoría.</p>';
+      return;
+    }
+    filtrados.forEach((p,i)=>{
+      const el = document.createElement('div');
+      el.className='product';
+      el.tabIndex = 0;
+      el.setAttribute('aria-label','Abrir ficha de '+p.nombre);
+      el.onclick = () => abrirFicha(p.id);
+      el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') abrirFicha(p.id); };
+      el.innerHTML = `
+        <div class="thumb">
+          <div class="placeholder" style="background:linear-gradient(135deg,#F0EBDD 0%,#E2D9C8 40%,#D9CEBA 100%); position:relative;">
+            <svg width="100%" height="100%" viewBox="0 0 1000 650" preserveAspectRatio="cover" style="display:block;" aria-hidden="true">
+              <rect width="1000" height="650" fill="#F0EBDD"/>
+              <rect x="60" y="90" width="420" height="470" rx="5" fill="#fff" stroke="#D8D2C2" stroke-width="1"/>
+              <rect x="100" y="150" width="320" height="360" rx="5" fill="#F2EEE3" stroke="#D8D2C2" stroke-width="1"/>
+              <rect x="140" y="220" width="240" height="90" rx="4" fill="#C9A227" opacity="0.9"/>
+              <rect x="140" y="340" width="110" height="100" rx="4" fill="#16294E" opacity="0.95"/>
+              <rect x="270" y="340" width="110" height="100" rx="4" fill="#C9A227" opacity="0.9"/>
+            </svg>
+            <div class="ref-label">Visual de referencia — reemplazar por foto real de @carpinteriamassone</div>
+          </div>
+        </div>
+        <div class="body">
+          <h3>${p.nombre}</h3>
+          <p class="small">${p.detalle}</p>
+          <div class="actions" style="margin-top:auto;">
+            <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="abrirFicha('${p.id}')">Abrir ficha técnica</button>
+          </div>
+        </div>`;
+      contenedor.appendChild(el);
+    });
+  }
+
+  window.abrirFicha = function(id){
+    const especial = {
+      'edificio-grande': { nombre:'Edificio grande — placares y cocinas por vano', sub:'Colocación definitiva en obra', detalle:'Muebles para edificios grandes con colocación en obra.', medida:['A la medida del vano'], config:['Placar','Modular'], cajon:['Sin cajón interno'], manija:['Oculta','Gola'], term:['Recta'], color:['Blanco','Nogal','Roble'], baseMsg:'Hola Massone, me interesa una cotización para un edificio grande.' },
+      'edificio-medio': { nombre:'Edificio medio / chico — módulos estándar', sub:'Sin instalación, armado con destornillador', detalle:'Muebles para edificios medianos y chicos, módulos estándar.', medida:[60,90,120,180], config:['Puertas','Cajones'], cajon:['Sin cajón interno','Con cajón interno'], manija:['Vista','Oculta'], term:['Recta','Curva'], color:['Blanco','Nogal','Roble'], baseMsg:'Hola Massone, me interesa una cotización para un edificio medio o chico.' },
+      'placar': { nombre:'Placar a medida del vano', sub:'Ancho × alto × profundidad exactos', detalle:'Placar fabricado a la medida del vano.', medida:['A la medida del vano'], config:['Puertas','Cajones'], cajon:['Sin cajón interno'], manija:['Oculta','Gola'], term:['Recta'], color:['Blanco','Nogal','Roble'], baseMsg:'Hola Massone, me interesa un placar a medida.' },
+      'modular': { nombre:'Muebles modulares estándar', sub:'Módulos de 60, 90, 120 y 180 cm', detalle:'Muebles modulares de placa estándar.', medida:[60,90,120,180], config:['Puertas','Cajones'], cajon:['Sin cajón interno','Con cajón interno'], manija:['Vista','Oculta','Gola'], term:['Recta','Curva'], color:['Blanco','Nogal','Roble','Wengué'], baseMsg:'Hola Massone, me interesan muebles modulares estándar.' }
+    };
+    const p2 = especial[id] || productos.find(x=>x.id===id);
+    if(!p2) return;
+    activo = p2;
+    document.getElementById('fichaTitulo').textContent = p2.nombre;
+    document.getElementById('fichaSub').textContent = p2.sub;
+    document.getElementById('fichaNota').textContent = p2.detalle;
+    document.getElementById('optDetalles').value = '';
+    document.getElementById('detalleCount').textContent = '0 / 40 palabras';
+    renderOptions('optMedida', p2.medida, m=>m+' cm', 'cntMedida');
+    renderOptions('optConfig', p2.config, c=>c, 'cntConfig');
+    renderOptions('optCajon', p2.cajon, c=>c, 'cntCajon');
+    renderOptions('optManija', p2.manija, m=>m, 'cntManija');
+    renderOptions('optTerm', p2.term, t=>t, 'cntTerm');
+    renderOptions('optColor', p2.color, c=>c, 'cntColor', true);
+    actualizarMensaje(p2);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.cerrarFicha = function(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    activo = null;
+  };
+
+  btnCerrar.addEventListener('click', cerrarFicha);
+  modal.addEventListener('click', e=>{
+    if(e.target === modal) cerrarFicha();
+  });
+
+  function renderOptions(id, valores, formatter, countId, esColor=false){
+    const box = document.getElementById(id);
+    box.innerHTML = '';
+    valores.forEach((v,i)=>{
+      const b = document.createElement('button');
+      b.type='button';
+      b.className='opt' + (esColor?' color':'') + (i===0?' active':'');
+      if(esColor){ const hex = colorHex(v); b.style.background = hex; b.style.color = colorTextContrast(hex); b.textContent = v; b.setAttribute('aria-label','Color '+v); }
+      else b.textContent = formatter(v);
+      b.onclick=()=>{
+        box.querySelectorAll('.opt').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        actualizarMensaje(activo);
+        if(countId) document.getElementById(countId).textContent = (i+1) + ' de ' + valores.length;
+      };
+      if(countId && i===0) document.getElementById(countId).textContent = '1 de ' + valores.length;
+      box.appendChild(b);
+    });
+  }
+
+  function colorHex(c){
+    const m = {Blanco:'#f5f2e8',Nogal:'#8b5e3c',Roble:'#c9a87a',Wengué:'#4a3728','Navy Massone':'#16294E'};
+    return m[c]||'#999';
+  }
+
+  function colorTextContrast(hex){
+    const h = hex.replace('#','');
+    const r = parseInt(h.substr(0,2),16);
+    const g = parseInt(h.substr(2,2),16);
+    const b = parseInt(h.substr(4,2),16);
+    const lum = (0.299*r + 0.587*g + 0.114*b)/255;
+    return lum > 0.55 ? '#1a1a1a' : '#fff';
+  }
+
+  function wordCount(s){ return s.trim() ? s.trim().split(/\s+/).length : 0; }
+
+  function actualizarMensaje(p){
+    const sel=(id)=>document.getElementById(id).querySelector('.opt.active');
+    const m = sel('optMedida').textContent;
+    const c = sel('optConfig').textContent;
+    const cj = sel('optCajon').textContent;
+    const man = sel('optManija').textContent;
+    const term = sel('optTerm').textContent;
+    const col = sel('optColor').textContent;
+    const detalles = document.getElementById('optDetalles').value;
+    const detallesTxt = detalles ? `%0A%0ADetalles del pedido: ${encodeURIComponent(detalles)}` : '';
+    const texto = `${p.baseMsg}%0A%0AMedida: ${m} cm%0AConfiguración: ${c}%0ACajón interno: ${cj}%0AManija: ${man}%0ATerminación: ${term}%0AColor: ${col}${detallesTxt}%0A%0A%22${p.detalle}%22`;
+    document.getElementById('btnWa').href = `https://wa.me/5493442601023?text=${texto}`;
+    document.getElementById('btnMail').href = `mailto:consultas@massone.com.ar?subject=Cotizaci%C3%B3n%20-%20${encodeURIComponent(p.nombre)}&body=${encodeURIComponent('Hola Massone, quisiera cotizar el '+p.nombre+'.%0A%0AMedida: '+m+' cm%0AConfiguración: '+c+'%0ACajón interno: '+cj+'%0AManija: '+man+'%0ATerminación: '+term+'%0AColor: '+col+(detalles ? '%0A%0ADetalles del pedido: '+detalles : '')+'%0A%0A'+p.detalle)}`;
+    if(detCounter) detCounter.textContent = wordCount(detalles) + ' / 40 palabras';
+  }
+
+  if(det){
+    det.addEventListener('input', ()=>{
+      if(activo) actualizarMensaje(activo);
+    });
+  }
+
+  document.querySelectorAll('.pill').forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+      pill.classList.add('active');
+      renderProductos(pill.dataset.cat);
+    });
+  });
+  renderProductos();
+
+  /* Cerrar con ESC */
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape') cerrarFicha();
+  });
+</script>
+
+</body>
+</html>
