@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2d3e5b" />
+    <meta
+      name="description"
+      content="Carpintería Massone — Propuesta 1: Editorial Arquitectónico. Mobiliario para edificios, empresas y hogares. Catálogo y consultas personalizadas."
+    />
+    <title>Carpintería Massone — Propuesta 1: Editorial Arquitectónico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal"
+      >Saltar al contenido principal</a
+    >
+
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a
+          class="brand-link"
+          href="#inicio"
+          aria-label="Carpintería Massone — Inicio"
+        >
+          <img
+            src="assets/images/logo-massone.png"
+            alt="Logo de Carpintería Massone"
+            class="brand-logo"
+            width="160"
+            height="72"
+          />
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mainNav"
+          aria-label="Abrir menú de navegación"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#portada-secciones">Secciones</a></li>
+            <li><a href="#modulares-placares">Modulares y Placares</a></li>
+            <li><a href="#catalogo-configurador">Catálogo</a></li>
+            <li><a href="#acabados-especiales">Acabados a Medida</a></li>
+            <li>
+              <a href="#cotizacion-b2b" class="nav-cta"
+                >Cotizar Obra / Empresa</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- Hero Editorial -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              Carpintería mecánica semiindustrial · Fabricación a pedido
+            </p>
+            <h1 id="heroTitle">
+              Precisión de placa,<br />arquitectura del espacio.
+            </h1>
+            <p class="hero-lead">
+              Producimos en serie y a medida a partir de placas de 183 × 260 cm
+              en aproximadamente 15 días desde el relevamiento, combinando
+              soluciones para constructoras, oficinas,
+              <em>coffee points</em>, <em>phone booths</em>, modulares y
+              mobiliario residencial.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogo-configurador" class="btn btn-primary"
+                >Explorar y configurar muebles</a
+              >
+              <a href="#cotizacion-b2b" class="btn btn-secondary"
+                >Solicitar cotización</a
+              >
+            </div>
+            <dl class="hero-metrics">
+              <div class="metric-card">
+                <dt>Plazo orientativo</dt>
+                <dd>~15 días</dd>
+              </div>
+              <div class="metric-card">
+                <dt>Medidas estándar</dt>
+                <dd>60 · 90 · 120 · 180 cm</dd>
+              </div>
+              <div class="metric-card">
+                <dt>Modalidad</dt>
+                <dd>Sin stock · Por pedido</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="assets/images/obras.jpg"
+              alt="Interior residencial con mobiliario integrado de Carpintería Massone"
+              class="hero-image"
+              fetchpriority="high"
+              width="1920"
+              height="1080"
+            />
+            <div class="hero-stamp">
+              <span>MASSONE</span>
+              <strong>M</strong>
+              <span>DESDE EL TALLER</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portada de 4 Secciones: imagen de ambiente + texto -->
+      <section
+        class="section sections-showcase"
+        id="portada-secciones"
+        aria-labelledby="seccionesTitle"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Portada de secciones</p>
+            <h2 id="seccionesTitle">Cuatro líneas pensadas para cada escala</h2>
+            <p class="section-sub">
+              Seleccioná una sección para filtrar el catálogo o dirigirte al
+              formulario de cotización.
+            </p>
+          </div>
+
+          <div class="four-sections-grid" id="fourSectionsGrid">
+            <!-- Renderizado desde app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Modulares vs Placares -->
+      <section
+        class="section comparison-section"
+        id="modulares-placares"
+        aria-labelledby="modularesTitle"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Guía técnica de estructura</p>
+            <h2 id="modularesTitle">Diferencia entre Modulares y Placares</h2>
+            <p class="section-sub">
+              Entendé cómo se fabrica, se envía y se arma cada solución antes de
+              configurar tu pedido.
+            </p>
+          </div>
+
+          <div class="comparison-grid">
+            <article class="compare-card compare-card--modular">
+              <div class="compare-media">
+                <img
+                  src="assets/images/modulares.jpg"
+                  alt="Módulos estándar de guardado"
+                  class="compare-image"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                />
+              </div>
+              <span class="badge">Módulos estándar</span>
+              <h3>Modular</h3>
+              <p>
+                Se arma combinando módulos de medidas estándar (60, 90, 120 y
+                180 cm) optimizados desde placa. Al no requerir colocación, las
+                compras por volumen para mayoristas pueden acceder a mejores
+                condiciones.
+              </p>
+              <ul>
+                <li>Medidas modulares predefinidas</li>
+                <li>Envío desarmado para armado con destornillador</li>
+                <li>Apto para mayoristas (por volumen) y particulares</li>
+              </ul>
+            </article>
+
+            <article class="compare-card compare-card--placar">
+              <div class="compare-media">
+                <img
+                  src="assets/images/vanitory.jpg"
+                  alt="Placar a medida de vano"
+                  class="compare-image"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                />
+              </div>
+              <span class="badge badge--gold">A medida de un vano</span>
+              <h3>Placar</h3>
+              <p>
+                Se fabrica a la medida exacta de un vano (ancho × alto ×
+                profundidad) y se envía desarmado para armar con destornillador,
+                resolviendo nichos o espacios definidos sin depender de
+                colocación compleja en obra.
+              </p>
+              <ul>
+                <li>Definido por ancho × alto × profundidad del vano</li>
+                <li>Envío desarmado para armado con destornillador</li>
+                <li>Optimiza espacios interiores de guardado</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catálogo y Ficha Configuradora -->
+      <section
+        class="section catalog-section"
+        id="catalogo-configurador"
+        aria-labelledby="catalogoTitle"
+      >
+        <div class="container">
+          <div class="section-heading catalog-header-row">
+            <div>
+              <p class="eyebrow">Catálogo interactivo · Ficha unificada</p>
+              <h2 id="catalogoTitle">Configurá tu mueble y armá tu consulta</h2>
+              <p class="section-sub">
+                Elegí un mueble y ajustá medida, distribución interior, herraje,
+                terminación y color dentro de la misma ficha.
+              </p>
+            </div>
+
+            <div
+              class="filter-pills"
+              role="group"
+              aria-label="Filtrar catálogo por sección"
+            >
+              <button
+                type="button"
+                class="filter-btn is-active"
+                data-filter="todos"
+                aria-pressed="true"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="Modulares y placares"
+                aria-pressed="false"
+              >
+                Modulares y placares
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="Massone Home"
+                aria-pressed="false"
+              >
+                Massone Home
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="Empresarial"
+                aria-pressed="false"
+              >
+                Empresarial
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="Edificios"
+                aria-pressed="false"
+              >
+                Edificios
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-layout">
+            <div
+              class="product-list"
+              id="productList"
+              aria-label="Listado de muebles disponibles"
+            >
+              <!-- Renderizado desde app.js -->
+            </div>
+
+            <aside
+              class="configurator-panel"
+              id="configuratorPanel"
+              aria-labelledby="configTitle"
+            >
+              <div class="config-preview">
+                <div class="config-photo">
+                  <img
+                    id="configImage"
+                    src="assets/images/home.jpg"
+                    alt=""
+                    width="1920"
+                    height="1080"
+                  />
+                </div>
+                <div class="config-top">
+                  <span class="badge" id="configSectionTag">Sección</span>
+                  <h3 id="configTitle">Seleccioná un mueble</h3>
+                  <p class="config-desc" id="configDesc"></p>
+                </div>
+
+                <div class="config-visual" id="configVisual">
+                  <div class="visual-frame" id="visualFrame">
+                    <div class="visual-cabinet" id="visualCabinet">
+                      <span id="visualMeasureLabel">120 cm</span>
+                      <small id="visualFinishLabel">Terminación recta</small>
+                    </div>
+                  </div>
+                  <p class="config-specs" id="configSpecs"></p>
+                </div>
+              </div>
+
+              <form class="config-form" id="configForm" novalidate>
+                <fieldset class="option-group">
+                  <legend>1. Medida estándar (placa 183 × 260 cm)</legend>
+                  <div class="chip-row" id="measureOptions"></div>
+                </fieldset>
+
+                <fieldset class="option-group">
+                  <legend>2. Puertas o cajones</legend>
+                  <div class="chip-row" id="layoutOptions"></div>
+                </fieldset>
+
+                <div class="toggle-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="internalDrawerCheck" />
+                    <span>Incluir cajón interno</span>
+                  </label>
+                </div>
+
+                <fieldset class="option-group">
+                  <legend>3. Tipo de manija</legend>
+                  <div class="chip-row" id="handleOptions"></div>
+                </fieldset>
+
+                <fieldset class="option-group">
+                  <legend>4. Terminación</legend>
+                  <div class="chip-row" id="finishOptions"></div>
+                </fieldset>
+
+                <fieldset class="option-group">
+                  <legend>5. Color</legend>
+                  <div class="chip-row" id="colorOptions"></div>
+                  <p
+                    class="compat-warning"
+                    id="compatWarning"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </fieldset>
+
+                <div class="option-group">
+                  <label for="orderNotes" class="field-label">
+                    6. Detalles breves del pedido
+                    <span class="hint">(máx. 25 palabras)</span>
+                  </label>
+                  <textarea
+                    id="orderNotes"
+                    rows="2"
+                    placeholder="Ej.: uso para coffee point de oficina, envío desarmado, aclarar si aplica volumen mayorista..."
+                  ></textarea>
+                  <div class="field-meta">
+                    <span id="wordCounter">0 / 25 palabras</span>
+                    <span
+                      id="wordLimitAlert"
+                      class="alert-text"
+                      role="alert"
+                    ></span>
+                  </div>
+                </div>
+
+                <div class="config-summary-box" aria-live="polite">
+                  <strong>Resumen armado:</strong>
+                  <p id="summaryPreview"></p>
+                </div>
+
+                <div class="config-actions">
+                  <a
+                    id="whatsappOrderBtn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-full"
+                  >
+                    Consultar o pedir por WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    id="copyMailOrderBtn"
+                    class="btn btn-secondary btn-full"
+                  >
+                    Preparar consulta por correo
+                  </button>
+                </div>
+                <p
+                  class="action-feedback"
+                  id="configFeedback"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acabados Especiales -->
+      <section
+        class="section special-finishes"
+        id="acabados-especiales"
+        aria-labelledby="specialTitle"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Apartado diferenciado</p>
+            <h2 id="specialTitle">Laqueados y lustrados a medida</h2>
+            <p class="section-sub">
+              Línea independiente del catálogo estándar de placa, enfocada en
+              acabados especiales definidos por proyecto y no en piezas únicas
+              de madera maciza, mesas ratonas o sillas.
+            </p>
+          </div>
+
+          <div
+            class="tabs-bar"
+            role="tablist"
+            aria-label="Opciones de acabados a medida"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tabLaqueado"
+              aria-selected="true"
+              aria-controls="panelLaqueado"
+              class="tab-btn is-active"
+              tabindex="0"
+            >
+              Laqueados a medida
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tabLustrado"
+              aria-selected="false"
+              aria-controls="panelLustrado"
+              class="tab-btn"
+              tabindex="-1"
+            >
+              Lustrados a medida
+            </button>
+          </div>
+
+          <div
+            id="panelLaqueado"
+            role="tabpanel"
+            aria-labelledby="tabLaqueado"
+            class="tab-panel"
+            tabindex="0"
+          >
+            <div class="finishes-grid">
+              <div class="finish-media">
+                <img
+                  src="assets/images/coffee-point.jpg"
+                  alt="Acabado laqueado en espacio corporativo"
+                  class="finish-image"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                />
+              </div>
+              <div class="finish-copy">
+                <h3>Laqueados a medida</h3>
+                <p>
+                  Tratamiento superficial con cotización diferenciada respecto
+                  al catálogo estándar. Se evalúa según dimensiones, frentes y
+                  alcance del proyecto, manteniendo la coherencia cromática de
+                  la marca sin ofrecer piezas únicas artesanales fuera de línea.
+                </p>
+                <a href="#cotizacion-b2b" class="text-link"
+                  >Consultar cotización de laqueado →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="panelLustrado"
+            role="tabpanel"
+            aria-labelledby="tabLustrado"
+            class="tab-panel"
+            hidden
+          >
+            <div class="finishes-grid">
+              <div class="finish-media">
+                <img
+                  src="assets/images/home.jpg"
+                  alt="Mueble con acabado lustrado para el hogar"
+                  class="finish-image"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                />
+              </div>
+              <div class="finish-copy">
+                <h3>Lustrados a medida</h3>
+                <p>
+                  Alternativa de terminación bajo presupuesto específico,
+                  separada del catálogo de medidas estándar. Ideal para definir
+                  alcances concretos con el equipo de Carpintería Massone.
+                </p>
+                <a href="#cotizacion-b2b" class="text-link"
+                  >Consultar cotización de lustrado →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario de Cotización para Empresas y Edificios -->
+      <section
+        class="section quote-section"
+        id="cotizacion-b2b"
+        aria-labelledby="quoteTitle"
+      >
+        <div class="container quote-grid">
+          <div class="quote-intro">
+            <p class="eyebrow">Edificios y Empresarial</p>
+            <h2 id="quoteTitle">
+              Formulario de cotización para constructoras y empresas
+            </h2>
+            <p>
+              Completá tus datos para presupuestar mobiliario de edificios (con
+              colocación definitiva en obra y referencias de departamentos) o
+              proyectos corporativos como
+              <em>coffee points</em>, <em>phone booths</em>, oficinas y
+              recepciones.
+            </p>
+            <ul class="quote-checklist">
+              <li>
+                Incluye nombre, apellido y empresa o procedencia de la consulta.
+              </li>
+              <li>Descripción en texto libre con límite de 600 caracteres.</li>
+              <li>
+                Adjuntá planos o renders de referencia (simulación de envío en
+                prototipo).
+              </li>
+            </ul>
+          </div>
+
+          <div class="quote-visual">
+            <img
+              src="assets/images/empresarial.jpg"
+              alt="Espacio de oficina con mobiliario corporativo"
+              class="quote-image"
+              loading="lazy"
+              width="1920"
+              height="1080"
+            />
+          </div>
+
+          <form class="quote-card" id="quoteForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="firstName"
+                  >Nombre <span class="req" aria-hidden="true">*</span></label
+                >
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  autocomplete="given-name"
+                  placeholder="Ej.: Lucía"
+                />
+              </div>
+              <div class="form-field">
+                <label for="lastName"
+                  >Apellido <span class="req" aria-hidden="true">*</span></label
+                >
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  required
+                  autocomplete="family-name"
+                  placeholder="Ej.: Fernández"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="companyOrigin"
+                >Empresa, constructora o de dónde viene la consulta
+                <span class="req" aria-hidden="true">*</span></label
+              >
+              <input
+                type="text"
+                id="companyOrigin"
+                autocomplete="organization"
+                name="companyOrigin"
+                required
+                placeholder="Ej.: Constructora del Litoral / Estudio Norte"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="projectLine">Línea principal</label>
+              <select id="projectLine" name="projectLine">
+                <option value="Edificios">
+                  Edificios (colocación definitiva en obra)
+                </option>
+                <option value="Empresarial">
+                  Empresarial (oficinas, recepción, coffee point, phone booth)
+                </option>
+                <option value="Acabado a medida">
+                  Laqueado / Lustrado a medida
+                </option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="projectDesc">
+                Descripción del pedido
+                <span class="hint">(máx. 600 caracteres)</span>
+                <span class="req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="projectDesc"
+                name="projectDesc"
+                rows="5"
+                maxlength="600"
+                required
+                placeholder="Detallá cantidad de unidades o departamentos, plazos estimados y requerimientos del espacio..."
+              ></textarea>
+              <div class="field-meta">
+                <span id="charCounter">0 / 600 caracteres</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="planFiles">Adjuntar planos o renders</label>
+              <input
+                type="file"
+                id="planFiles"
+                name="planFiles"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf"
+                multiple
+              />
+              <ul class="file-list" id="fileList" aria-live="polite"></ul>
+            </div>
+
+            <p class="form-error" id="quoteError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-full">
+              Generar solicitud de cotización por mail
+            </button>
+
+            <div
+              class="quote-result"
+              id="quoteResult"
+              hidden
+              aria-live="polite"
+            ></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img
+            src="assets/images/logo-massone.png"
+            alt="Logo de Carpintería Massone"
+            class="brand-logo brand-logo--footer"
+            width="140"
+            height="63"
+          />
+          <p>
+            Carpintería mecánica semiindustrial · Fabricación a pedido.
+            Prototipo web sin pagos en línea.
+          </p>
+        </div>
+
+        <div class="footer-contact">
+          <p><strong>Canales de contacto:</strong></p>
+          <p>
+            WhatsApp de referencia: <span id="footerPhone">11-2159-8536</span>
+          </p>
+          <p>
+            Instagram de referencia:
+            <span id="footerIg">@carpinteriamassone</span>
+          </p>
+          <p class="muted-small">
+            Nota: los datos de contacto definitivos del nuevo canal se
+            actualizan al publicar.
+          </p>
+        </div>
+
+        <a href="#inicio" class="btn btn-ghost btn-sm">Volver arriba ↑</a>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
