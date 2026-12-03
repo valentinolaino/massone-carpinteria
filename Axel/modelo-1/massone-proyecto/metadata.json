@@ -1,0 +1,6 @@
+{
+  "name": "Massone Carpintería",
+  "description": "Carpintería mecánica semiindustrial. Muebles de placa para edificios, empresas, modulares, placares y Massone Home con entrega estimada en 15 días.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

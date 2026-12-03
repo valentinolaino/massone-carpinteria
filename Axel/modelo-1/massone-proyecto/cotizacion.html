@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172b50" />
+    <title>Pedir cotización — Massone Carpintería</title>
+    <meta
+      name="description"
+      content="Solicitá presupuesto para edificios, empresas, placares a medida, modulares o Massone Home. Adjuntá planos o renders."
+    />
+    <link rel="stylesheet" href="/src/styles/massone.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+
+    <header>
+      <div class="container header-inner">
+        <a href="/index.html" class="brand" aria-label="Massone Carpintería">
+          <span class="brand-mark">
+            <img
+              src="/assets/aistudio/logo_massone_12d722da.png"
+              alt="Logo de Carpintería Massone"
+              width="52"
+              height="44"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span class="brand-word">Massone</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+          <a href="/index.html">Inicio</a>
+          <a href="/edificios.html">Edificios</a>
+          <a href="/empresarial.html">Empresarial</a>
+          <a href="/modulares.html">Modulares</a>
+          <a href="/home.html">Massone Home</a>
+        </nav>
+
+        <div class="header-cta">
+          <a href="/cotizacion.html" class="btn-header">Pedir cotización</a>
+          <button
+            type="button"
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="/index.html">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span>Pedir cotización</span>
+          </div>
+          <h1>Solicitar presupuesto</h1>
+          <p>
+            Nombre, apellido y empresa o procedencia nos ayudan a ordenar cada pedido. Podés indicar
+            medidas aproximadas, tipo de proyecto y adjuntar planos o renders.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="quote-layout">
+            <aside class="quote-sidebar">
+              <div class="meta-line">
+                <span>Proceso de obra</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span class="num">~15 días hábiles</span>
+              </div>
+              <h3>Cómo cotizamos</h3>
+              <ol class="quote-steps">
+                <li>
+                  <span class="step-num">01</span>
+                  <div>
+                    <strong>Recepción de datos</strong>
+                    Indicá si el proyecto es para edificio, empresa, modular o Massone Home.
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">02</span>
+                  <div>
+                    <strong>Relevamiento y plano</strong>
+                    Revisamos medidas de vano o adjuntos en PDF, DWG o imagen para optimizar placas
+                    de 183 × 260 cm.
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">03</span>
+                  <div>
+                    <strong>Producción en ~15 días</strong>
+                    Fabricamos en taller propio y coordinamos entrega desarmada o colocación en obra
+                    según la línea elegida.
+                  </div>
+                </li>
+              </ol>
+              <div class="band-note">
+                ¿Necesitás revisar las variantes antes? <a href="/home.html">Volvé al catálogo</a> o
+                consultá <a href="/modulares.html">Modulares y placares</a>.
+              </div>
+            </aside>
+
+            <div class="form-box">
+              <div id="selectionBanner" class="selection-banner hidden"></div>
+              <p class="form-note">
+                Formulario de muestra · los datos y archivos adjuntos no se envían ni se almacenan
+                todavía.
+              </p>
+
+              <form id="quoteForm" novalidate>
+                <div>
+                  <label for="tipoProyecto">Línea de proyecto</label>
+                  <select id="tipoProyecto" name="tipoProyecto" required>
+                    <option value="edificio">Edificio / Constructora</option>
+                    <option value="empresarial">Empresarial / Oficina</option>
+                    <option value="modular">Modulares y placares</option>
+                    <option value="home">Massone Home</option>
+                  </select>
+                </div>
+
+                <div class="row2">
+                  <div>
+                    <label for="nombre">Nombre</label>
+                    <input
+                      type="text"
+                      id="nombre"
+                      name="nombre"
+                      required
+                      autocomplete="given-name"
+                      placeholder="Alejo"
+                    />
+                  </div>
+                  <div>
+                    <label for="apellido">Apellido</label>
+                    <input
+                      type="text"
+                      id="apellido"
+                      name="apellido"
+                      required
+                      autocomplete="family-name"
+                      placeholder="Massone"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="empresa">Empresa / Procedencia</label>
+                  <input
+                    type="text"
+                    id="empresa"
+                    name="empresa"
+                    required
+                    autocomplete="organization"
+                    placeholder="Constructora / Oficina / Particular"
+                  />
+                </div>
+
+                <div class="row2">
+                  <div>
+                    <label for="email">Correo electrónico</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      autocomplete="email"
+                      placeholder="consulta@empresa.com"
+                      spellcheck="false"
+                    />
+                  </div>
+                  <div>
+                    <label for="telefono">Teléfono (para WhatsApp)</label>
+                    <input
+                      type="tel"
+                      id="telefono"
+                      name="telefono"
+                      required
+                      autocomplete="tel"
+                      placeholder="+54 9 3447 000000"
+                      inputmode="tel"
+                      spellcheck="false"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="descripcion">
+                    Descripción del pedido (texto libre, máximo 400 caracteres)
+                  </label>
+                  <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    maxlength="400"
+                    required
+                    placeholder="Contanos qué necesitás, medidas aproximadas, ambiente o plazo..."
+                  ></textarea>
+                  <div class="char-count" id="charCount">0 / 400</div>
+                </div>
+
+                <div>
+                  <label for="adjuntos">Adjuntar planos o renders (opcional)</label>
+                  <input
+                    type="file"
+                    id="adjuntos"
+                    name="adjuntos"
+                    multiple
+                    accept=".pdf,.jpg,.jpeg,.png,.dwg"
+                  />
+                  <div class="file-preview" id="filePreview">Sin archivos seleccionados.</div>
+                </div>
+
+                <div class="actions">
+                  <button type="submit" class="btn gold">Vista previa de cotización</button>
+                  <a href="#contacto" class="btn outline demo-contact">O escribir por WhatsApp</a>
+                </div>
+              </form>
+
+              <div id="formMsg" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="grid">
+          <div>
+            <h4>Massone</h4>
+            <div class="list">
+              <div>Carpintería mecánica semiindustrial</div>
+              <div class="num">Muebles de placa · entrega ~15 días</div>
+              <div>Sin pagos en el sitio</div>
+            </div>
+          </div>
+          <div>
+            <h4>Páginas</h4>
+            <div class="list">
+              <a href="/index.html">Inicio</a>
+              <a href="/edificios.html">Edificios (constructoras)</a>
+              <a href="/empresarial.html">Empresarial</a>
+              <a href="/modulares.html">Modulares y placares</a>
+              <a href="/home.html">Massone Home</a>
+              <a href="/cotizacion.html">Pedir cotización</a>
+            </div>
+          </div>
+          <div>
+            <h4>Contacto</h4>
+            <div class="list">
+              <a href="/cotizacion.html">Formulario de cotización</a>
+              <a href="/massone-proyecto.zip" download="massone-proyecto.zip" class="download-zip">Descargar proyecto (.zip)</a>
+              <a href="#contacto" class="demo-contact">WhatsApp</a>
+              <a href="#contacto" class="demo-contact">consultas@massone.com.ar</a>
+              <a href="#contacto" class="demo-contact">Instagram · @carpinteriamassone</a>
+            </div>
+          </div>
+        </div>
+        <div class="divider">
+          <p class="fine">
+            Maqueta visual multipágina de catálogo. Los accesos de contacto y el formulario de
+            cotización son demostrativos: no envían ni almacenan información todavía.
+            <strong>Massone Carpintería</strong>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/scripts/quote-page.ts"></script>
+  </body>
+</html>

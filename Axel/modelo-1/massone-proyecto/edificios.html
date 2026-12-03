@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172b50" />
+    <title>Edificios y constructoras — Massone Carpintería</title>
+    <meta
+      name="description"
+      content="Muebles de placa para edificios grandes, medianos y chicos. Producción en ~15 días desde el relevamiento con colocación definitiva en obra."
+    />
+    <link rel="stylesheet" href="/src/styles/massone.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+
+    <header>
+      <div class="container header-inner">
+        <a href="/index.html" class="brand" aria-label="Massone Carpintería">
+          <span class="brand-mark">
+            <img
+              src="/assets/aistudio/logo_massone_12d722da.png"
+              alt="Logo de Carpintería Massone"
+              width="52"
+              height="44"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span class="brand-word">Massone</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+          <a href="/index.html">Inicio</a>
+          <a href="/edificios.html">Edificios</a>
+          <a href="/empresarial.html">Empresarial</a>
+          <a href="/modulares.html">Modulares</a>
+          <a href="/home.html">Massone Home</a>
+        </nav>
+
+        <div class="header-cta">
+          <a href="/cotizacion.html?tipo=edificio" class="btn-header">Pedir cotización</a>
+          <button
+            type="button"
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="/index.html">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span>Edificios</span>
+          </div>
+          <h1>Edificios y constructoras</h1>
+          <p>
+            Muebles para edificios grandes, medianos y chicos, con colocación definitiva en obra.
+            Trabajamos a través de la constructora mostrando referencias de departamentos sin
+            exponer nombres comerciales sin autorización.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="band reverse">
+            <div class="band-media">
+              <img
+                src="/src/assets/images/edificios_apartment_kitchen_1796258911291.jpg"
+                alt="Amoblamiento de cocina y placar terminado en departamento"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="band-body">
+              <div class="meta-line">
+                <span>Colocación en obra</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span class="num">~15 días desde relevamiento</span>
+              </div>
+              <h3>Oferta para constructoras</h3>
+              <p>
+                Fabricamos en volumen y rápido: unos 15 días desde el relevamiento, contra los 2 o 3
+                meses habituales de una mueblería tradicional. El cuello de botella no es la
+                producción, sino la colocación que realizamos de forma definitiva en obra.
+              </p>
+              <p class="band-note">
+                Se puede mostrar nombre del edificio o dirección; nunca el nombre de la constructora
+                sin autorización expresa.
+              </p>
+              <div class="actions">
+                <a href="/cotizacion.html?tipo=edificio" class="btn primary">
+                  Solicitar cotización para edificio
+                </a>
+                <a href="/modulares.html" class="btn outline">Ver diferencias modulares</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <button
+              type="button"
+              class="arch-card"
+              data-ficha="edificio-grande"
+              aria-label="Abrir ficha: placares y cocinas por vano para edificio grande"
+            >
+              <span class="card-index">01 · Edificio grande</span>
+              <h4>Placares y cocinas por vano</h4>
+              <p>
+                Medidas exactas del vano (ancho × alto × profundidad), enviados desarmados y
+                colocados de forma definitiva en obra.
+              </p>
+              <span class="card-link">Configurar ficha técnica →</span>
+            </button>
+
+            <button
+              type="button"
+              class="arch-card"
+              data-ficha="edificio-medio"
+              aria-label="Abrir ficha: módulos estándar para edificio medio o chico"
+            >
+              <span class="card-index">02 · Edificio medio / chico</span>
+              <h4>Módulos estándar</h4>
+              <p>
+                Rack de TV, vajilleros y cajoneras de medidas estándar, sin instalación compleja,
+                listos para armar con destornillador.
+              </p>
+              <span class="card-link">Configurar ficha técnica →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ficha modal compartida -->
+    <div
+      class="modal-backdrop"
+      id="modal"
+      aria-hidden="true"
+      aria-modal="true"
+      role="dialog"
+      aria-labelledby="fichaTitulo"
+    >
+      <div class="modal">
+        <div class="modal-body">
+          <div class="modal-media" id="fichaMedia"></div>
+          <div class="modal-panel">
+            <div class="modal-head">
+              <div>
+                <h3 id="fichaTitulo">Producto</h3>
+                <p class="sub" id="fichaSub">Especificación técnica</p>
+              </div>
+              <button
+                type="button"
+                class="close-modal"
+                id="cerrarFicha"
+                aria-label="Cerrar ficha técnica"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="18" x2="18" y2="6"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="variant-group">
+              <span class="variant-label">Medida</span>
+              <div class="options" id="optMedida"></div>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Configuración</span>
+              <div class="options" id="optConfig"></div>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Cajón interno</span>
+              <div class="options" id="optCajon"></div>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Manija</span>
+              <div class="options" id="optManija"></div>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Terminación</span>
+              <div class="options" id="optTerm"></div>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Color</span>
+              <div class="options" id="optColor"></div>
+            </div>
+            <div class="variant-group">
+              <label class="variant-label" for="optDetalles">Detalles del pedido</label>
+              <textarea
+                id="optDetalles"
+                class="modal-textarea"
+                rows="3"
+                placeholder="Cantidad de unidades, ubicación de obra o nota breve (máx. 40 palabras)..."
+              ></textarea>
+              <div class="char-count" id="detalleCount">0 / 40 palabras</div>
+            </div>
+
+            <p class="modal-notice" id="fichaNota"></p>
+            <div class="modal-kit">
+              <strong>Placa base:</strong> 183 × 260 cm · espesor 18 mm · entrega estimada ~15 días
+            </div>
+            <div class="modal-actions">
+              <a id="btnIrCotizacion" class="btn gold" href="/cotizacion.html?tipo=edificio">
+                Pedir cotización con esta selección
+              </a>
+              <button type="button" id="btnWaDemo" class="btn outline">Vista previa rápida</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="grid">
+          <div>
+            <h4>Massone</h4>
+            <div class="list">
+              <div>Carpintería mecánica semiindustrial</div>
+              <div class="num">Muebles de placa · entrega ~15 días</div>
+              <div>Sin pagos en el sitio</div>
+            </div>
+          </div>
+          <div>
+            <h4>Páginas</h4>
+            <div class="list">
+              <a href="/index.html">Inicio</a>
+              <a href="/edificios.html">Edificios (constructoras)</a>
+              <a href="/empresarial.html">Empresarial</a>
+              <a href="/modulares.html">Modulares y placares</a>
+              <a href="/home.html">Massone Home</a>
+              <a href="/cotizacion.html">Pedir cotización</a>
+            </div>
+          </div>
+          <div>
+            <h4>Contacto</h4>
+            <div class="list">
+              <a href="/cotizacion.html">Formulario de cotización</a>
+              <a href="/massone-proyecto.zip" download="massone-proyecto.zip" class="download-zip">Descargar proyecto (.zip)</a>
+              <a href="#contacto" class="demo-contact">WhatsApp</a>
+              <a href="#contacto" class="demo-contact">consultas@massone.com.ar</a>
+              <a href="#contacto" class="demo-contact">Instagram · @carpinteriamassone</a>
+            </div>
+          </div>
+        </div>
+        <div class="divider">
+          <p class="fine">
+            Maqueta visual multipágina de catálogo. Los accesos de contacto y el formulario de
+            cotización son demostrativos: no envían ni almacenan información todavía.
+            <strong>Massone Carpintería</strong>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/scripts/common.ts"></script>
+  </body>
+</html>
