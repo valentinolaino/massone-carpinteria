@@ -34,18 +34,18 @@
     </section>
 
     <section class="lamina" aria-labelledby="h-dif">
-      <div class="sec-head"><div><h2 id="h-dif">La diferencia, en dos dibujos</h2></div></div>
+      <div class="sec-head"><div><h2 id="h-dif">Placar o modular: la diferencia</h2></div></div>
       <div class="cols-2">
         <article class="piece">
           <h3>Placar</h3>
-          <div data-draw="placar" style="height:300px"></div>
-          <div data-draw="flat" style="height:150px"></div>
+          <div class="ph ph--block" data-foto="[Foto: placar a la medida del vano]"><img src="assets/img/ejemplos/placar-abierto.jpg" alt="Placar armado con un sector abierto que muestra barral con ropa y estantes (foto de ejemplo)" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <div class="ph ph--block ph--strip" data-foto="[Foto: placar colocado de pared a pared, puertas cerradas]"><img src="assets/img/ejemplos/placar-pared.jpg" alt="Placar de madera clara de pared a pared en un dormitorio, con puertas, espejos y cajones (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <dl><dt>Medida</dt><dd>A la medida de un vano: ancho × alto × profundidad.</dd><dt>Entrega</dt><dd>Desarmado, en piezas planas.</dd><dt>Cómo se pide</dt><dd>Con las medidas del vano.</dd></dl>
           <a class="btn btn--line" href="#placar" style="align-self:start">Consultar un placar</a>
         </article>
         <article class="piece">
           <h3>Modular</h3>
-          <div data-draw="modules" style="height:300px"></div>
+          <div class="ph ph--block ph--fill" data-foto="[Foto: módulos estándar combinados en un dormitorio]"><img src="assets/img/ejemplos/modulos-dormitorio.jpg" alt="Módulos altos de guardado en gris claro en un dormitorio, con banco tapizado (foto de ejemplo)" width="1280" height="1600" loading="lazy" decoding="async"></div>
           <p class="small">Se combinan módulos de medidas estándar. Si comprás muchos, puede salir mejor precio, porque no lleva colocación.</p>
           <dl><dt>Medida</dt><dd>Estándar: 60, 90 o 120 cm de ancho.</dd><dt>Entrega</dt><dd>Desarmado, módulo por módulo.</dd><dt>Cómo se pide</dt><dd>Desde la ficha de cada módulo.</dd></dl>
           <a class="btn btn--line" href="#modulos" style="align-self:start">Ver módulos</a>
@@ -54,8 +54,8 @@
     </section>
 
     <section class="lamina" id="placar" aria-labelledby="h-plac">
-      <div class="sec-head"><div><h2 id="h-plac">Placar a medida</h2><p class="kicker">Cargá las medidas del vano en centímetros y el plano se ajusta.</p></div></div>
-      <div class="cols-2" style="align-items:start">
+      <div class="sec-head"><div><h2 id="h-plac">Pedí tu placar a medida</h2><p class="kicker">Medí el vano, cargá las tres medidas y te llega la consulta armada a WhatsApp.</p></div></div>
+      <div class="cols-2 vano">
         <form id="vano-form" class="form" novalidate>
           <div class="two" style="grid-template-columns:1fr 1fr 1fr">
             <div class="field"><label for="v-w">Ancho</label><input id="v-w" name="w" type="number" autocomplete="off" inputmode="numeric" min="30" max="400" placeholder="160" aria-describedby="vano-err"></div>
@@ -63,10 +63,18 @@
             <div class="field"><label for="v-d">Profundidad</label><input id="v-d" name="d" type="number" autocomplete="off" inputmode="numeric" min="30" max="120" placeholder="60" aria-describedby="vano-err"></div>
           </div>
           <p class="err" id="vano-err" role="alert" hidden></p>
-          <p class="small muted">Medí el vano de pared a pared, en el punto más angosto. Medidas mínimas y máximas <span class="tbd">[a confirmar]</span>.</p>
+          <p class="small muted">Las tres medidas en centímetros. Medidas mínimas y máximas <span class="tbd">[a confirmar]</span>.</p>
           <div><button class="btn" type="submit">Consultar por WhatsApp</button></div>
         </form>
-        <div class="lam-plan" style="min-height:340px"><div id="vano-plan" data-draw="placar" style="flex:1" data-label="Plano del placar con las medidas cargadas"></div></div>
+        <aside class="piece medir" aria-labelledby="h-medir">
+          <h3 id="h-medir">Cómo medir el vano</h3>
+          <ol class="medir-pasos">
+            <li><b>Ancho.</b> De pared a pared, arriba, al medio y abajo. Anotá la medida más chica: las paredes casi nunca están derechas.</li>
+            <li><b>Alto.</b> Del piso al techo, o al dintel si hay, en los dos costados. Otra vez, la más chica.</li>
+            <li><b>Profundidad.</b> Lo que puede ocupar el placar sin trabar la puerta del cuarto. Para colgar perchas hacen falta unos 60 cm. <span class="tbd">[a confirmar]</span></li>
+          </ol>
+          <p class="small muted">¿Hay zócalo, un enchufe o una ventana cerca? Mandá una foto del vano junto con la consulta.</p>
+        </aside>
       </div>
     </section>
 
@@ -75,15 +83,15 @@
       <p class="kicker">¿Comprás por volumen? Consultanos el precio mayorista. <span class="tbd">[cómo se distingue al mayorista: a definir]</span></p></div></div>
       <ul class="catalog">
         <li class="card">
-          <div class="card-plan" data-draw="product" data-product="modbajo" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-photo"><div class="ph" data-foto="[Foto: módulos bajos armados en línea]"><img src="assets/img/ejemplos/modulos-bajos.jpg" alt="Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div></div>
           <div class="card-body"><h3><a href="producto.html?p=modbajo">Módulo bajo</a></h3><p class="sizes">60 · 90 · 120 cm</p><p class="small muted">85 cm de alto. Puertas o cajones.</p></div>
         </li>
         <li class="card">
-          <div class="card-plan" data-draw="product" data-product="columna" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-photo"><div class="ph" data-foto="[Foto: módulo columna en lavadero]"><img src="assets/img/ejemplos/modulo-columna.jpg" alt="Módulos columna altos en grafito y madera, de piso a techo (foto de ejemplo)" width="1465" height="1600" loading="lazy" decoding="async"></div></div>
           <div class="card-body"><h3><a href="producto.html?p=columna">Módulo columna</a></h3><p class="sizes">60 · 90 cm</p><p class="small muted">200 cm de alto. Puertas.</p></div>
         </li>
         <li class="card">
-          <div class="card-plan" data-draw="product" data-product="aereo" data-side="no" data-fit="self" data-opts='{"frente":"puertas"}'></div>
+          <div class="card-photo"><div class="ph" data-foto="[Foto: módulos aéreos en cocina]"><img src="assets/img/ejemplos/modulos-aereos.jpg" alt="Módulos aéreos blancos sin manija colgados sobre la mesada de una cocina (foto de ejemplo)" width="1280" height="1600" loading="lazy" decoding="async"></div></div>
           <div class="card-body"><h3><a href="producto.html?p=aereo">Módulo aéreo</a></h3><p class="sizes">60 · 90 · 120 cm</p><p class="small muted">70 cm de alto. Para colgar.</p></div>
         </li>
       </ul>

@@ -127,119 +127,21 @@
     document.body.appendChild(footer);
   }
 
-  /* ---------------- Dibujo paramétrico del mueble ----------------
-     Vista frontal en escala: 1 cm = 2 unidades. Las cotas muestran medidas reales. */
-  function drawFurniture(id, cfg, opts = {}) {
-    const p = D.productos[id];
-    const k = 2;
-    const isPlacar = p.tipo === "placar";
-    const W = isPlacar ? cfg.vano.ancho : cfg.ancho;
-    const H = isPlacar ? cfg.vano.alto : p.alto;
-    const maxW = isPlacar ? Math.max(W, 120) : Math.max(...p.medidas);
-    const cotas = opts.cotas !== false;
-    const padL = cotas ? 56 : 8, padB = cotas ? 52 : 8, padT = isPlacar ? 24 : 12, padR = isPlacar ? 24 : 10;
-    const vbW = maxW * k + padL + padR + (isPlacar ? 20 : 0);
-    const vbH = H * k + padT + padB + (isPlacar ? 10 : 0);
-    const x0 = padL + (maxW - W) * k / 2 + (isPlacar ? 10 : 0);
-    const y0 = padT + (isPlacar ? 10 : 0);
-    const w = W * k, h = H * k;
-    const col = D.colores.find((c) => c.id === cfg.color) || D.colores[0];
-    const dark = ["grafito", "nogal"].includes(col.id);
-    const inner = dark ? "rgba(247,245,240,.55)" : "rgba(30,49,82,.55)";
-    const curva = cfg.term === "curva";
-    const r = curva ? Math.min(16 * k, h / 4, w / 4) : 1.5;
-    const colgante = id === "alto";
-    const plinth = colgante || isPlacar ? 0 : 6 * k;
-    const t = 1.8 * k; // canto de placa 18 mm
-    let s = "";
-
-    // vano del placar
-    if (isPlacar) {
-      s += `<rect x="${x0 - 8}" y="${y0 - 8}" width="${w + 16}" height="${h + 8}" fill="none" stroke="#AE8C37" stroke-width="1.4" stroke-dasharray="6 5"/>`;
-      s += `<text x="${x0 + w + 4}" y="${y0 - 12}" class="cota-text" text-anchor="end" style="font-size:12px;fill:#6E5720">vano</text>`;
-    }
-
-    // cuerpo
-    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h - plinth}" rx="${r}" fill="${col.hex}" stroke="#1E3152" stroke-width="2"/>`;
-    if (plinth) s += `<rect x="${x0 + 3 * k}" y="${y0 + h - plinth}" width="${w - 6 * k}" height="${plinth}" fill="#1E3152" opacity=".85"/>`;
-
-    // recepción: tapa superior
-    if (p.frente[0] === "liso") {
-      s += `<rect x="${x0 - 3 * k}" y="${y0 - 3 * k}" width="${w + 6 * k}" height="${3 * k}" rx="${curva ? 3 * k : 1}" fill="${col.hex}" stroke="#1E3152" stroke-width="2"/>`;
-    }
-
-    // área de frentes
-    const fx = x0 + t, fy = y0 + t, fw = w - 2 * t;
-    let fh = h - plinth - 2 * t;
-    let topY = fy;
-    if (cfg.manija === "gola" && p.frente[0] !== "liso") {
-      s += `<rect x="${fx}" y="${fy}" width="${fw}" height="${3 * k}" fill="#1E3152" opacity=".8"/>`;
-      topY = fy + 3 * k; fh -= 3 * k;
-    }
-    const gap = 0.6;
-    const nCols = isPlacar ? Math.max(2, Math.round(W / 50)) : W <= 60 ? 1 : W <= 120 ? 2 : 3;
-    const fr = (x, y, ww, hh) => `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" rx="${curva ? 2.5 : 0.5}" fill="none" stroke="${inner}" stroke-width="1.2"/>`;
-    const handleV = (x, y) => `<rect x="${x - 1.5}" y="${y}" width="3" height="${Math.min(18 * k, fh * 0.25)}" rx="1.5" fill="#1E3152"/>`;
-    const handleH = (cx, y, ww) => `<rect x="${cx - ww / 2}" y="${y}" width="${ww}" height="3" rx="1.5" fill="#1E3152"/>`;
-
-    if (p.frente[0] === "liso") {
-      s += fr(fx, topY, fw, fh);
-      if (cfg.interno) s += `<rect x="${fx + fw * 0.55}" y="${topY + fh * 0.35}" width="${fw * 0.38}" height="${fh * 0.25}" fill="none" stroke="${inner}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-    } else if (cfg.frente === "cajones") {
-      const rows = p.filas || (H <= 55 ? 1 : H <= 80 ? 4 : 3);
-      const drawerH = p.hueco ? fh * 0.42 : fh / rows;
-      const cw = (fw - gap * (nCols - 1)) / nCols;
-      for (let c = 0; c < nCols; c++) {
-        for (let rI = 0; rI < (p.hueco ? 1 : rows); rI++) {
-          const x = fx + c * (cw + gap), y = topY + rI * drawerH;
-          s += fr(x + 0.6, y + 0.6, cw - 1.2, drawerH - 1.2);
-          if (cfg.manija === "vista") s += handleH(x + cw / 2, y + Math.min(10 * k, drawerH * 0.28), Math.min(24 * k, cw * 0.4));
-        }
-      }
-      if (p.hueco) {
-        s += `<rect x="${fx + 1}" y="${topY + drawerH + 2}" width="${fw - 2}" height="${fh - drawerH - 3}" fill="#1E3152" opacity=".14"/>`;
-      }
-    } else {
-      // puertas
-      const cw = (fw - gap * (nCols - 1)) / nCols;
-      for (let c = 0; c < nCols; c++) {
-        const x = fx + c * (cw + gap);
-        s += fr(x + 0.6, topY + 0.6, cw - 1.2, fh - 1.2);
-        if (cfg.manija === "vista") {
-          const leftSide = nCols > 1 && c % 2 === 1;
-          const hx = leftSide ? x + 6 * k : x + cw - 6 * k;
-          const hy = colgante ? topY + fh - Math.min(18 * k, fh * 0.25) - 8 * k : topY + Math.min(10 * k, fh * 0.12);
-          s += handleV(hx, hy);
-        }
-      }
-      if (cfg.interno) {
-        const cw1 = cw - 12 * k;
-        s += `<rect x="${fx + 6 * k}" y="${topY + fh * 0.62}" width="${cw1}" height="${Math.min(16 * k, fh * 0.2)}" fill="none" stroke="${inner}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-      }
-    }
-
-    // cotas (el texto escala con el dibujo para leerse igual en muebles altos)
-    const fs = Math.round(opts.small ? Math.max(16, vbH / 16) : Math.max(13, vbH / 26));
-    if (cotas) {
-      const cy = y0 + h + 26;
-      s += `<g class="cota" stroke="#AE8C37" stroke-width="1.2">
-        <line x1="${x0}" y1="${cy}" x2="${x0 + w}" y2="${cy}"/>
-        <line x1="${x0}" y1="${cy - 7}" x2="${x0}" y2="${cy + 7}"/><line x1="${x0 + w}" y1="${cy - 7}" x2="${x0 + w}" y2="${cy + 7}"/>
-        <line x1="${x0 - 4}" y1="${cy + 4}" x2="${x0 + 4}" y2="${cy - 4}"/><line x1="${x0 + w - 4}" y1="${cy + 4}" x2="${x0 + w + 4}" y2="${cy - 4}"/>
-      </g>
-      <text x="${x0 + w / 2}" y="${cy + 20}" text-anchor="middle" class="cota-text" style="font-size:${fs}px">${W} cm</text>`;
-      const cx = x0 - 24;
-      s += `<g class="cota" stroke="#AE8C37" stroke-width="1.2">
-        <line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 + h}"/>
-        <line x1="${cx - 7}" y1="${y0}" x2="${cx + 7}" y2="${y0}"/><line x1="${cx - 7}" y1="${y0 + h}" x2="${cx + 7}" y2="${y0 + h}"/>
-      </g>
-      <text x="${cx - 8}" y="${y0 + h / 2}" text-anchor="middle" class="cota-text" transform="rotate(-90 ${cx - 8} ${y0 + h / 2})" style="font-size:${fs}px">${H} cm</text>`;
-    }
-
-    const label = opts.label || `Dibujo frontal: ${p.nombre}, ${W} cm de ancho por ${H} cm de alto`;
-    return `<svg viewBox="0 0 ${vbW} ${vbH}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
-  }
-  window.MASSONE.draw = drawFurniture;
+  /* ---------------- Fotos de cada mueble ----------------
+     Foto de ejemplo por mueble (assets/img/ejemplos). Se reemplaza por la foto propia con el mismo nombre de archivo. */
+  const FOTOS = {
+    rack: { src: "assets/img/ejemplos/rack-tv.jpg", alt: "Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" },
+    vajillero: { src: "assets/img/ejemplos/vajillero.jpg", alt: "Vajillero de madera con puertas, en un comedor (foto de ejemplo)" },
+    cajonera: { src: "assets/img/ejemplos/cajonera.jpg", alt: "Cajonera baja de frente liso gris en un dormitorio (foto de ejemplo)" },
+    mesaluz: { src: "assets/img/ejemplos/mesa-de-luz.jpg", alt: "Mesa de luz de madera con cajón junto a una cama, con luz cálida (foto de ejemplo)" },
+    recepcion: { src: "assets/img/ejemplos/recepcion-mostrador.jpg", alt: "Mostrador de recepción chico con frente de madera acanalada (foto de ejemplo)" },
+    placar: { src: "assets/img/ejemplos/placar-dormitorio.jpg", alt: "Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)" },
+    bajo: { src: "assets/img/ejemplos/modulos-bajos.jpg", alt: "Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)" },
+    alto: { src: "assets/img/ejemplos/modulos-aereos.jpg", alt: "Módulos aéreos blancos sin manija colgados sobre la mesada de una cocina (foto de ejemplo)" },
+    columna: { src: "assets/img/ejemplos/modulo-columna.jpg", alt: "Módulos columna altos en grafito y madera, de piso a techo (foto de ejemplo)" },
+    cajones: { src: "assets/img/ejemplos/modulo-cajones.jpg", alt: "Módulo bajo de cocina con frentes de roble claro y un cajón abierto, con divisores para vajilla (foto de ejemplo)" }
+  };
+  const foto = (id) => FOTOS[id] || FOTOS.rack;
 
   function defaultCfg(p) {
     return {
@@ -255,11 +157,10 @@
       const ids = grid.dataset.catalog.split(",");
       grid.innerHTML = ids.map((id) => {
         const p = D.productos[id];
-        const cfg = defaultCfg(p);
         const medidas = p.tipo === "placar" ? "A medida del vano" : p.medidas.length > 1 ? `${p.medidas.join(", ")} cm` : `${p.medidas[0]} cm`;
         const tag = p.tipo === "placar" ? "Va desarmado" : p.seccion === "modulares" ? "Módulo estándar" : "Sin instalación";
         return `<li><a class="card" href="producto.html?p=${id}">
-          <div class="card-draw"><span class="card-tag">${tag}</span>${drawFurniture(id, cfg, { small: true, label: `Dibujo de ${p.nombre}` })}</div>
+          <div class="ph card-photo" data-foto="[Foto: ${esc(p.nombre)} en un ambiente]"><img src="${foto(id).src}" alt="${esc(foto(id).alt)}" loading="lazy" decoding="async"><span class="card-tag">${tag}</span></div>
           <div><h3>${p.nombre}</h3></div>
           <p>${p.desc}</p>
           <div class="card-meta"><span>${medidas}</span><span>Ver opciones</span></div>
@@ -377,8 +278,6 @@
     $("#pdp-info").innerHTML = html;
 
     const form = $("#opts");
-    const stage = $("#stage-svg");
-    if (!isPlacar && p.alto / Math.max(...p.medidas) < 0.6) stage.parentElement.dataset.low = "true";
     const setRadio = (name, v) => { const el = form.querySelector(`input[name="${name}"][value="${v}"]`); if (el) el.checked = true; };
     setRadio("ancho", cfg.ancho); setRadio("frente", cfg.frente); setRadio("interno", cfg.interno ? "1" : "0");
     setRadio("manija", cfg.manija); setRadio("term", cfg.term); setRadio("color", cfg.color);
@@ -409,7 +308,7 @@
       return lines.join("\n");
     }
 
-    function render(animate) {
+    function render() {
       // reglas: color sin curva, interno solo con puertas
       const curvaInput = form.querySelector('input[name="term"][value="curva"]');
       const hint = $("#term-hint");
@@ -432,13 +331,6 @@
       const sel = (k, v) => { const el = form.querySelector(`[data-sel="${k}"]`); if (el) el.textContent = v; };
       sel("ancho", `${cfg.ancho} cm`); sel("frente", label.frente(cfg.frente)); sel("interno", cfg.interno ? "Sí" : "No");
       if (cfg.manija) sel("manija", label.manija(cfg.manija)); sel("term", label.term(cfg.term)); sel("color", label.color(cfg.color));
-
-      // dibujo
-      const draw = () => { stage.innerHTML = drawFurniture(id, cfg); };
-      if (animate && !reduce) {
-        stage.dataset.changing = "true";
-        setTimeout(() => { draw(); stage.dataset.changing = "false"; }, 120);
-      } else draw();
 
       // resumen
       const rows = [["Mueble", p.nombre]];
@@ -481,7 +373,7 @@
         const v = Math.max(+t.min, Math.min(+t.max, +t.value || +t.min));
         cfg.vano[t.name.slice(2)] = v;
       }
-      render(["ancho", "frente", "interno", "manija", "term", "color", "v-ancho", "v-alto"].includes(t.name));
+      render();
     });
     form.addEventListener("input", (e) => {
       if (e.target.id === "detalles") {
@@ -510,15 +402,28 @@
     $("#cta-wa").addEventListener("click", guard);
     $("#cta-mail").addEventListener("click", guard);
 
-    // miniaturas (galería)
+    // galería de fotos: Ambiente (el mueble) · Detalle (canto curvo) · Manija (gola). Todas reemplazables.
+    const amb = foto(id);
+    const photo = $("#stage-photo");
+    photo.src = amb.src; photo.alt = amb.alt;
+    const tAmb = $("#thumb-ambiente");
+    if (tAmb) tAmb.src = amb.src;
     const thumbs = $$(".thumbs button");
     const note = $("#stage-note");
     thumbs.forEach((b) => b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
       thumbs.forEach((x) => x.setAttribute("aria-pressed", x === b));
       note.textContent = b.dataset.note;
+      const ti = b.querySelector("img");
+      const v = b.dataset.vista === "ambiente" ? amb : { src: ti.dataset.full, alt: ti.dataset.alt };
+      photo.closest(".stage").dataset.foto = b.dataset.foto;
+      const swap = () => { photo.src = v.src; photo.alt = v.alt; photo.dataset.changing = "false"; };
+      if (reduce) return swap();
+      photo.dataset.changing = "true";
+      setTimeout(swap, 140);
     }));
 
-    render(false);
+    render();
   }
 
   /* ---------------- Formulario de cotización ---------------- */
@@ -720,23 +625,17 @@
     $$("[data-st]", el).forEach((b) => b.addEventListener("click", () => forms[0]._demo[b.dataset.st]()));
   }
 
-  /* ---------------- Portada: la CNC corta la placa (único momento orquestado) ---------------- */
-  function placa() {
-    const svg = $("#placa");
-    if (!svg) return;
-    const pieces = $$(".piece", svg);
-    const labels = $$(".piece-label, .piece-fill", svg);
-    if (reduce) return;
-    pieces.forEach((p) => { p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1"; });
-    labels.forEach((l) => { l.style.opacity = "0"; });
-    let t = 250;
-    pieces.forEach((p, i) => {
-      const d = 260 + (i % 2 ? 40 : 0);
-      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: d, delay: t, easing: "cubic-bezier(0.77, 0, 0.175, 1)", fill: "forwards" });
-      const lab = $$(`[data-i="${i}"]`, svg);
-      lab.forEach((l) => l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: t + d - 60, easing: "ease-out", fill: "forwards" }));
-      t += d * 0.62;
-    });
+  /* ---------------- Portada: la foto se abre como un corte de CNC (único momento orquestado) ----------------
+     Un barrido de izquierda a derecha, con el filo dorado de la fresa en el borde, mientras la foto se asienta.
+     Espera a que la foto cargue. Con "reducir movimiento" la clase corte-on no se agrega y la foto está entera desde el inicio. */
+  function corte() {
+    const el = $("[data-corte]");
+    if (!el || !document.documentElement.classList.contains("corte-on")) return;
+    const im = el.querySelector("img");
+    let hecho = false;
+    const abrir = () => { if (hecho) return; hecho = true; requestAnimationFrame(() => el.classList.add("is-in")); };
+    if (!im || (im.complete && im.naturalWidth)) abrir();
+    else { im.addEventListener("load", abrir, { once: true }); im.addEventListener("error", abrir, { once: true }); setTimeout(abrir, 1200); }
   }
 
   chrome();
@@ -746,5 +645,5 @@
   product();
   quoteForms();
   protoPanel();
-  placa();
+  corte();
 })();

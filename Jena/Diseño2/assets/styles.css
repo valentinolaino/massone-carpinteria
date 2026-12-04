@@ -45,6 +45,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-open: cubic-bezier(0.22, 1, 0.36, 1);   /* apertura de fotos */
 
   color-scheme: light;
 }
@@ -203,34 +204,26 @@ p { margin: 0; text-wrap: pretty; }
   .hero .lede { max-width: none; }
 }
 
-/* ---------- Plano / foto ---------- */
-.pf { position: relative; margin: 0; }
-.pf-stage { position: relative; aspect-ratio: var(--plate-land); border-radius: var(--r-piece); overflow: hidden; background: var(--sheet); border: 1px solid var(--rule); }
-.pf-plan, .pf-photo { position: absolute; inset: 0; }
-.pf-plan { display: grid; place-items: center; padding: 4% 5%; }
-.pf-plan svg { width: 100%; height: 100%; overflow: visible; }
-.pf-photo { clip-path: inset(0 0 0 0); transition: clip-path 360ms var(--ease-in-out); }
-.pf[data-view="plan"] .pf-photo { clip-path: inset(0 0 0 100%); }
-.pf-cut { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--gold); opacity: 0; pointer-events: none; }
-.pf-toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: var(--r-btn); overflow: hidden; margin-top: 12px; }
-.pf-toggle button {
-  min-height: 40px; min-width: 76px; padding: 6px 14px; border: 0; background: transparent; color: var(--ink);
-  font: 500 var(--t-s)/1 var(--f-text); cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
-}
-.pf-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.pf-toggle button:active { transform: scale(0.97); }
-.pf-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+/* ---------- Foto de portada y de ficha ---------- */
+.hero-foto, .pf-foto { position: relative; margin: 0; }
+.hero-foto .ph--block { box-shadow: 0 1px 0 var(--rule); }
+.hero-foto__pie { display: flex; justify-content: flex-end; margin-top: 12px; }
+.pf-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.pf-caption p { max-width: 44ch; }
 
-/* Construcción del plano (momento principal) */
-.is-drawing .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms var(--ease-in-out) forwards; animation-delay: var(--d, 0ms); }
-.is-drawing .cota, .is-drawing .lbl { opacity: 0; animation: fade 240ms var(--ease-out) forwards; animation-delay: 760ms; }
-.is-drawing .fill { opacity: 0; animation: fade 300ms var(--ease-out) forwards; animation-delay: 700ms; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes fade { to { opacity: 1; } }
-.pf.is-cutting .pf-photo { clip-path: inset(0 100% 0 0); animation: cutReveal 700ms var(--ease-in-out) forwards; }
-.pf.is-cutting .pf-cut { opacity: 1; animation: cutLine 700ms var(--ease-in-out) forwards; }
-@keyframes cutReveal { to { clip-path: inset(0 0 0 0); } }
-@keyframes cutLine { from { transform: translateX(0); } 95% { opacity: 1; } to { transform: translateX(var(--stage-w, 800px)); opacity: 0; } }
+/* Apertura de foto (portada). El marco se abre desde un recorte con las mismas
+   puntas R mientras la imagen se asienta: el movimiento es de la foto, no del texto.
+   Solo con .revela-on (lo pone el <head> si no hay reduced-motion). */
+.revela-on [data-revela] { clip-path: inset(7% 6% 7% 6% round var(--r-piece)); opacity: 0; }
+.revela-on [data-revela] > img { scale: 1.12; }
+.revela-on [data-revela].is-in {
+  clip-path: inset(0 0 0 0 round var(--r-piece)); opacity: 1;
+  transition: clip-path 1100ms var(--ease-open) var(--d, 0ms), opacity 500ms var(--ease-out) var(--d, 0ms);
+}
+.revela-on [data-revela].is-in > img { scale: 1; transition: scale 1600ms var(--ease-out) var(--d, 0ms); }
+/* el rótulo acompaña después, sin moverse de lugar */
+.revela-on .hero-foto__pie { opacity: 0; }
+.revela-on .hero-foto:has(.is-in) .hero-foto__pie { opacity: 1; transition: opacity 400ms var(--ease-out) 650ms; }
 
 /* Placeholder de foto: rayado de corte */
 .ph {
@@ -240,30 +233,25 @@ p { margin: 0; text-wrap: pretty; }
     #F1F2EE;
 }
 .ph span { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; font-size: var(--t-xs); color: var(--graphite); }
-.ph--block { position: relative; aspect-ratio: var(--plate-land); border-radius: var(--r-piece); overflow: hidden; }
+/* Foto de ejemplo dentro del lugar de foto: mismo contenedor. Reemplazar el src por la foto real. */
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* width: 100% evita que Safari deduzca el ancho desde el alto de la fila (foto encogida en grillas) */
+.ph--block { position: relative; width: 100%; aspect-ratio: var(--plate-land); border-radius: var(--r-piece); overflow: hidden; }
 .ph--port { aspect-ratio: var(--plate-port); }
-
-/* Dibujos SVG */
-.dw .body { fill: none; stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-.dw .front { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.dw .fill { stroke: none; }
-.dw .hidden { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
-.dw .thin { fill: none; stroke: var(--graphite); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
-.dw .handle { fill: var(--ink); stroke: none; }
-.dw .cota line, .dw .cota path { stroke: var(--gold); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-.dw .cota text, .dw .lbl { fill: var(--ink); font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
-.dw .lbl { fill: var(--graphite); font-family: var(--f-text); }
-.dw .view { fill: var(--graphite); font-family: var(--f-text); }
-.dw .wall { fill: url(#hatch); stroke: var(--graphite); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.ph--strip { aspect-ratio: 260 / 110; }
+/* En una pieza más corta que su vecina, la foto toma el alto que sobra (sin hueco abajo) */
+@media (min-width: 901px) { .ph--fill { flex: 1 1 auto; aspect-ratio: auto; min-height: 260px; } }
 
 /* ---------- Secciones de portada ---------- */
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: clamp(16px, 2vw, 24px); }
 .sec-head h2 { font-size: var(--t-xl); }
 .sec-head .kicker { font-size: var(--t-s); color: var(--graphite); margin-top: 6px; }
 .lam-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); align-items: stretch; }
-.lam-plan { border: 1px solid var(--rule); border-radius: var(--r-piece); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-.lam-plan svg { width: 100%; height: 100%; }
-.lam-plan p { font-size: var(--t-xs); color: var(--graphite); }
+/* la foto principal manda el alto de la fila; la secundaria lo acompaña */
+.lam-grid > .ph--block { align-self: start; }
+.lam-side { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lam-side .ph--block { flex: 1; aspect-ratio: auto; min-height: 220px; }
+.lam-side figcaption { font-size: var(--t-xs); color: var(--graphite); }
 .lam-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); margin-top: 20px; align-items: end; }
 .lam-text p { font-size: var(--t-m); }
 .lam-text .go { justify-self: end; }
@@ -272,7 +260,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 900px) {
   .lam-grid, .lam-text { grid-template-columns: minmax(0, 1fr); }
   .lam-text .go { justify-self: start; }
-  .lam-plan > [data-draw] { min-height: 220px !important; }
+  .lam-side .ph--block { flex: none; aspect-ratio: var(--plate-land); min-height: 0; }
 }
 
 /* Proceso como cota de 15 días */
@@ -323,7 +311,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Escala de obra (Edificios) */
 .scale-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
-.scale-row svg { width: 100%; height: auto; }
+@media (max-width: 900px) { .scale-row .ph--port { aspect-ratio: var(--plate-land); } }
 @media (max-width: 900px) { .scale-row { grid-template-columns: minmax(0, 1fr); } }
 
 .refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
@@ -344,8 +332,9 @@ p { margin: 0; text-wrap: pretty; }
   transition: border-color 150ms ease;
 }
 .card:hover { border-color: var(--ink); }
-.card-plan { aspect-ratio: var(--plate-land); padding: 18px 20px 6px; border-bottom: 1px dashed var(--rule); }
-.card-plan svg { width: 100%; height: 100%; }
+.card-photo { position: relative; aspect-ratio: var(--plate-land); overflow: hidden; }
+.card-photo .ph > img { transition: scale 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .card:hover .card-photo img { scale: 1.035; } }
 .card-body { padding: 16px 20px 20px; display: grid; gap: 6px; }
 .card h3 { font-size: var(--t-l); }
 .card h3 a { text-decoration: none; }
@@ -359,8 +348,6 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Ficha de producto ---------- */
 .ficha { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); align-items: start; }
 .ficha-main { min-width: 0; }
-.ficha .pf-stage { aspect-ratio: 260 / 140; }
-.ficha .pf-plan { padding: 3% 4% 2%; }
 .aside { position: sticky; top: 24px; display: grid; gap: 14px; }
 .order { border: 1.5px solid var(--ink); border-radius: var(--r-piece); padding: 20px; background: var(--sheet); display: grid; gap: 14px; }
 .order h2 { font-size: var(--t-l); }
@@ -433,9 +420,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); out
   body.has-mobilebar { padding-bottom: 84px; }
   html:has(body.has-mobilebar) { scroll-padding-bottom: 96px; }
 }
-@media (max-width: 700px) {
-  .ficha .pf-stage { aspect-ratio: 4 / 3; }
-}
+@media (max-width: 700px) { .pf-foto .ph--block { aspect-ratio: 4 / 3; } }
 
 /* ---------- Formulario de cotización ---------- */
 .quote { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); }
@@ -510,27 +495,31 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); out
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .is-drawing .ln { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .is-drawing .cota, .is-drawing .lbl, .is-drawing .fill { opacity: 1; }
-  .pf-photo, .sheet-dialog, .btn, .chip > span { transition: none !important; }
-  .pf.is-cutting .pf-photo { clip-path: inset(0 0 0 0); }
-  .pf-cut { display: none; }
+  .sheet-dialog, .btn, .chip > span, .card-photo .ph > img { transition: none !important; }
+  .card:hover .card-photo img { scale: 1; }
 }
 
 /* Proceso: pie con comparación + foto de la máquina */
-.proc-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; margin-top: 8px; }
+.proc-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; margin-top: 8px; }
+.proc-foot > .ph--block { aspect-ratio: 260 / 150; }
+.proc-foot .compare { margin-top: 0; }
 @media (max-width: 900px) { .proc-foot { grid-template-columns: minmax(0, 1fr); } }
 /* Lámina con el plano a la izquierda */
 @media (min-width: 901px) {
   .lamina--rev .lam-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .lamina--rev .lam-grid > .lam-plan { order: -1; }
+  .lamina--rev .lam-grid > .lam-side { order: -1; }
 }
 .file-input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Foto pendiente: el plano se ve tenue debajo del lugar reservado */
-.pf .ph { background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(220, 222, 214, 0.7) 9px 10px), rgba(241, 242, 238, 0.86); }
-.pf[data-view="photo"] .pf-plan { opacity: 0.55; }
-.pf-plan { transition: opacity 360ms var(--ease-in-out); }
+/* Placar a medida: formulario + guía para medir el vano */
+.vano { align-items: start; }
+.medir h3 { font-size: var(--t-l); }
+.medir-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: m; }
+.medir-pasos li { position: relative; padding-left: 36px; counter-increment: m; font-size: var(--t-s); }
+.medir-pasos li::before {
+  content: counter(m); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--ink); font: 500 0.75rem/19px var(--f-mono); text-align: center;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .chip input:not(:disabled):not(:checked) + span:hover { border-color: var(--ink); }

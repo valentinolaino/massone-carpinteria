@@ -1,0 +1,71 @@
+---
+titulo: Pedir cotización
+seccion: cotizacion
+descripcion: Pedí cotización para una obra o una oficina. Adjuntá planos o renders.
+scripts: formulario
+---
+<section class="seccion" style="padding-top: clamp(40px, 5vw, 72px)" aria-labelledby="cotiza-titulo">
+  <div class="envoltura cotiza">
+    <div class="cotiza__intro">
+      <h1 id="cotiza-titulo">Pedir cotización</h1>
+      <p>Para obra nueva y para empresas. Contanos qué necesitás y adjuntá planos o renders si los tenés.</p>
+      <p>Respondemos por mail con el presupuesto o con las preguntas que falten. <span class="marcador">[plazo de respuesta a confirmar]</span></p>
+      <div class="plano plano--ocre">
+        <strong class="medida" style="font-size:1.125rem">¿Es un mueble del catálogo?</strong>
+        <p>Usá su ficha: elegís las variantes y consultás por WhatsApp, es más rápido. <a href="home.html">Massone Home</a> · <a href="modulares.html">Modulares</a></p>
+      </div>
+    </div>
+
+    <form class="form" id="cotizar" novalidate data-estado="vacio" aria-labelledby="cotiza-titulo">
+      <div class="resumen-error" id="resumen-error" tabindex="-1" role="alert" hidden>
+        <h2 class="sr">Errores</h2>
+        <h3>Revisá estos datos antes de enviar:</h3>
+        <ul></ul>
+      </div>
+
+      <fieldset class="campo ancho" style="border:0; padding:0; margin:0">
+        <legend class="campo__titulo" style="padding:0; margin-bottom:7px">Es para</legend>
+        <div class="origen">
+          <label class="op"><input type="radio" name="origen" value="Obra nueva" data-origen="edificios"><span class="op__cara">Una obra nueva<small>Edificio o desarrollo</small></span></label>
+          <label class="op"><input type="radio" name="origen" value="Empresa" data-origen="empresarial"><span class="op__cara">Una empresa<small>Oficina, recepción, local</small></span></label>
+          <label class="op"><input type="radio" name="origen" value="Otro proyecto" data-origen="otro"><span class="op__cara">Otro proyecto<small>Casa, estudio, consultorio</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="campo"><label for="c-nombre">Nombre</label><input class="entrada" id="c-nombre" name="nombre" autocomplete="given-name" aria-describedby="c-nombre-error"><p class="campo__error" id="c-nombre-error" hidden></p></div>
+      <div class="campo"><label for="c-apellido">Apellido</label><input class="entrada" id="c-apellido" name="apellido" autocomplete="family-name" aria-describedby="c-apellido-error"><p class="campo__error" id="c-apellido-error" hidden></p></div>
+      <div class="campo ancho"><label for="c-empresa">Empresa, o de dónde viene la consulta</label><input class="entrada" id="c-empresa" name="empresa" autocomplete="organization" aria-describedby="c-empresa-ayuda c-empresa-error"><span class="campo__ayuda" id="c-empresa-ayuda">Por ejemplo: Constructora del Sur, o «Particular, por recomendación».</span><p class="campo__error" id="c-empresa-error" hidden></p></div>
+      <div class="campo"><label for="c-mail">Mail</label><input class="entrada" id="c-mail" name="mail" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="c-mail-error"><p class="campo__error" id="c-mail-error" hidden></p></div>
+      <div class="campo"><label for="c-tel">Teléfono <span class="texto-2">(opcional)</span></label><input class="entrada" id="c-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel"></div>
+
+      <div class="campo ancho">
+        <label for="c-desc">Qué necesitás</label>
+        <textarea class="area" id="c-desc" name="descripcion" aria-describedby="c-desc-ayuda c-desc-error" placeholder="Por ejemplo: edificio de 24 unidades en etapa de estructura. Cocinas y placares para todas las unidades, colocación en obra."></textarea>
+        <div class="form__fila-pie"><span class="campo__ayuda" id="c-desc-ayuda">Cantidad de unidades, ambientes, plazos de la obra.</span><span class="contador" id="c-desc-contador" aria-live="polite"></span></div>
+        <p class="campo__error" id="c-desc-error" hidden></p>
+      </div>
+
+      <div class="campo ancho">
+        <span class="campo__titulo" id="c-adj-etq">Planos o renders <span class="texto-2">(opcional)</span></span>
+        <div class="adjuntos" id="adjuntos">
+          <input type="file" id="c-adj" name="adjuntos" multiple accept=".pdf,.dwg,.dxf,.skp,.jpg,.jpeg,.png,.webp" aria-labelledby="c-adj-etq" aria-describedby="c-adj-ayuda c-adj-error">
+          <span class="adjuntos__titulo">Arrastrá los archivos o tocá para elegirlos</span>
+          <span class="campo__ayuda" id="c-adj-ayuda">PDF, DWG, DXF, SKP, JPG o PNG. Hasta 5 archivos de 20 MB cada uno. <span class="marcador">[límite a confirmar]</span></span>
+        </div>
+        <ul class="lista-adj" id="lista-adj" aria-live="polite"></ul>
+        <p class="campo__error" id="c-adj-error" hidden></p>
+      </div>
+
+      <div class="falla" id="falla" role="alert" hidden>
+        <h3>No pudimos enviar el pedido.</h3>
+        <p>Revisá la conexión y volvé a intentar. Lo que escribiste sigue acá. También podés mandarlo por WhatsApp.</p>
+        <div class="cierre__acciones"><button class="btn btn--grafito btn--chico" type="button" id="reintentar">Volver a intentar</button><a class="btn btn--linea btn--chico" href="#" id="wa-falla" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+      </div>
+
+      <div class="form__envio">
+        <button class="btn" type="submit" id="enviar"><span id="enviar-texto">Enviar pedido de cotización</span></button>
+        <p>Prototipo: el envío se simula. El sitio no cobra ni pide datos bancarios.</p>
+      </div>
+    </form>
+  </div>
+</section>

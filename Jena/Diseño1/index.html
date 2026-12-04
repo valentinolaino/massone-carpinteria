@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/data.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script>/* Corte de la foto de portada: se prepara antes de pintar para que no parpadee */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("corte-on");</script>
 </head>
 <body data-page="index">
 <main id="main">
@@ -26,9 +28,9 @@
           <a class="btn btn-ghost" href="#secciones">Ver qué fabricamos</a>
         </div>
       </div>
-      <figure style="margin:0">
-        <svg id="placa" class="placa" viewBox="0 0 592 422" role="img" aria-label="Plano de corte de una placa de 183 por 260 centímetros: de una misma placa salen piezas de 60, 90, 120 y 180 centímetros, con el sobrante rayado."><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#C9BDA6" stroke-width="2"/></pattern></defs><rect class="board" x="60" y="44" width="520" height="366" rx="2"/><rect class="waste" x="540" y="44" width="40" height="120"/><rect class="waste" x="480" y="164" width="100" height="120"/><rect class="waste" x="540" y="284" width="40" height="120"/><rect class="waste" x="60" y="404" width="520" height="6"/><rect class="piece-fill" data-i="0" x="63" y="47" width="354" height="114" rx="2"/><rect class="piece" x="63" y="47" width="354" height="114" rx="2" pathLength="1"/><text class="piece-label" data-i="0" x="240.0" y="108.0" text-anchor="middle">180</text><rect class="piece-fill" data-i="1" x="423" y="47" width="114" height="114" rx="22"/><rect class="piece" x="423" y="47" width="114" height="114" rx="22" pathLength="1"/><text class="piece-label" data-i="1" x="480.0" y="108.0" text-anchor="middle">60</text><rect class="piece-fill" data-i="2" x="63" y="167" width="234" height="114" rx="2"/><rect class="piece" x="63" y="167" width="234" height="114" rx="2" pathLength="1"/><text class="piece-label" data-i="2" x="180.0" y="228.0" text-anchor="middle">120</text><rect class="piece-fill" data-i="3" x="303" y="167" width="174" height="114" rx="2"/><rect class="piece" x="303" y="167" width="174" height="114" rx="2" pathLength="1"/><text class="piece-label" data-i="3" x="390.0" y="228.0" text-anchor="middle">90</text><rect class="piece-fill" data-i="4" x="63" y="287" width="174" height="114" rx="22"/><rect class="piece" x="63" y="287" width="174" height="114" rx="22" pathLength="1"/><text class="piece-label" data-i="4" x="150.0" y="348.0" text-anchor="middle">90</text><rect class="piece-fill" data-i="5" x="243" y="287" width="174" height="114" rx="2"/><rect class="piece" x="243" y="287" width="174" height="114" rx="2" pathLength="1"/><text class="piece-label" data-i="5" x="330.0" y="348.0" text-anchor="middle">90</text><rect class="piece-fill" data-i="6" x="423" y="287" width="114" height="114" rx="2"/><rect class="piece" x="423" y="287" width="114" height="114" rx="2" pathLength="1"/><text class="piece-label" data-i="6" x="480.0" y="348.0" text-anchor="middle">60</text><g stroke="#AE8C37" stroke-width="1.3"><line x1="60" y1="22" x2="580" y2="22"/><line x1="60" y1="15" x2="60" y2="29"/><line x1="580" y1="15" x2="580" y2="29"/><line x1="34" y1="44" x2="34" y2="410"/><line x1="27" y1="44" x2="41" y2="44"/><line x1="27" y1="410" x2="41" y2="410"/></g><text class="cota-text" x="320.0" y="14" text-anchor="middle">260 cm</text><text class="cota-text" x="26" y="227.0" text-anchor="middle" transform="rotate(-90 26 227.0)">183 cm</text></svg>
-        <figcaption class="placa-caption">Las medidas estándar de 60, 90, 120 y 180 cm salen de la placa de 183 × 260 cm. Plano de corte ilustrativo.</figcaption>
+      <figure class="hero-foto">
+        <div class="ph hero-ph" data-corte data-foto="[Foto: piezas recién cortadas sobre la placa, en la CNC del taller]"><img src="assets/img/ejemplos/piezas-cortadas.jpg" alt="Piezas recién cortadas apiladas sobre la placa en la mesa de la CNC (foto de ejemplo)" width="1600" height="1067" decoding="async" fetchpriority="high"></div>
+        <figcaption class="placa-caption">Piezas recién cortadas en la CNC. De la placa de 183 × 260 cm salen las medidas estándar de 60, 90, 120 y 180 cm.</figcaption>
       </figure>
     </div>
   </section>
@@ -37,7 +39,7 @@
     <ul class="sections">
       <li class="block-full">
         <a class="block block-full" href="edificios.html">
-          <div class="ph" role="img" aria-label="Foto a definir: cocina de un departamento terminado"><span class="ph-label">[Foto: cocina de departamento terminado]</span></div>
+          <div class="ph" data-foto="[Foto: cocina de departamento terminado]"><img src="assets/img/ejemplos/cocina-departamento.jpg" alt="Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="block-body">
             <div><span class="kicker">Para constructoras</span><h2>Edificios</h2></div>
             <p>Cocinas, placares y vestidores para edificios grandes, medianos y chicos, con colocación definitiva en obra.</p>
@@ -47,7 +49,7 @@
       </li>
       <li>
         <a class="block" href="modulares.html">
-          <div class="ph" role="img" aria-label="Foto a definir: placar armado en un dormitorio"><span class="ph-label">[Foto: placar armado en dormitorio]</span></div>
+          <div class="ph" data-foto="[Foto: placar armado en dormitorio]"><img src="assets/img/ejemplos/placar-dormitorio.jpg" alt="Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)" width="1199" height="1600" loading="lazy" decoding="async"></div>
           <div class="block-body">
             <div><span class="kicker">Para particulares y mayoristas</span><h2>Modulares y placares</h2></div>
             <span class="block-link">Ver catálogo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -57,7 +59,7 @@
       </li>
       <li>
         <a class="block block-alt" href="home.html">
-          <div class="ph" role="img" aria-label="Foto a definir: rack de TV en un living"><span class="ph-label">[Foto: rack de TV en living]</span></div>
+          <div class="ph" data-foto="[Foto: rack de TV en living]"><img src="assets/img/ejemplos/rack-tv.jpg" alt="Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="block-body">
             <div><span class="kicker">Para la casa</span><h2>Massone Home</h2></div>
             <span class="block-link">Ver catálogo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -67,7 +69,7 @@
       </li>
       <li class="block-full">
         <a class="block block-full block-alt" href="empresarial.html">
-          <div class="ph" role="img" aria-label="Foto a definir: recepción de una oficina corporativa"><span class="ph-label">[Foto: recepción corporativa]</span></div>
+          <div class="ph" data-foto="[Foto: recepción corporativa]"><img src="assets/img/ejemplos/recepcion-corporativa.jpg" alt="Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)" width="1600" height="1200" loading="lazy" decoding="async"></div>
           <div class="block-body">
             <div><span class="kicker">Para empresas</span><h2>Empresarial</h2></div>
             <p>Recepciones, puestos de trabajo, coffee point y phone booth. Proyectos a medida con instalación.</p>
@@ -90,7 +92,7 @@
           <div><dt>Maquinaria</dt><dd><span class="tbd">[modelo de CNC a confirmar]</span></dd></div>
         </dl>
       </div>
-      <div class="ph" role="img" aria-label="Foto a definir: CNC cortando una placa en el taller"><span class="ph-label">[Foto: CNC de corte en el taller]</span></div>
+      <div class="ph" data-foto="[Foto: CNC de corte en el taller]"><img src="assets/img/ejemplos/cnc-placa.jpg" alt="Router CNC cortando una placa de madera en el taller (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
     </div>
   </section>
 </main>

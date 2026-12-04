@@ -24,5 +24,8 @@ MS.tbd = (s) => MS.esc(s).replace(/\[([^\]]+)\]/g, '<span class="tbd">[$1]</span
 MS.waLink = (text) => 'https://wa.me/' + MASSONE.contacto.wa + '?text=' + encodeURIComponent(text);
 MS.mailLink = (subject, body) => 'mailto:' + MASSONE.contacto.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 /* Foto o placeholder: misma API cuando lleguen las fotos reales */
-MS.photo = (label, tono, cls = '', extra = '') =>
-  '<div class="ph ' + cls + '" data-tono="' + tono + '" ' + extra + '><span class="ph__label" aria-hidden="true">' + MS.esc(label) + '</span></div>';
+/* Foto: si el dato trae img (foto de ejemplo en assets/img/ejemplos), va la foto; si no, el lugar tonal con la etiqueta.
+   data-foto conserva qué foto propia va ahí, para reemplazarla. */
+MS.photo = (label, tono, cls = '', extra = '', d = null, eager = false) => d && d.img
+  ? '<div class="ph ' + cls + '" data-tono="' + tono + '" data-foto="' + MS.esc(label) + '" ' + extra + '><img src="assets/img/ejemplos/' + d.img + '.jpg" alt="' + MS.esc(d.imgAlt) + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async"></div>'
+  : '<div class="ph ' + cls + '" data-tono="' + tono + '" ' + extra + '><span class="ph__label" aria-hidden="true">' + MS.esc(label) + '</span></div>';

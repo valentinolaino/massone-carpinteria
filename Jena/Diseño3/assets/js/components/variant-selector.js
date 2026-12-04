@@ -49,16 +49,12 @@ MS.renderProduct = function (mount) {
     '<div class="pd wrap">' +
       '<div class="pd__media">' +
         '<div class="pd__stage">' +
-          MS.photo(p.foto, p.tono, 'pd__photo tip', 'role="img" aria-label="' + MS.esc(p.foto) + '" data-main') +
+          MS.photo(p.foto, p.tono, 'pd__photo tip', p.img ? 'data-main' : 'role="img" aria-label="' + MS.esc(p.foto) + '" data-main', p, true) +
         '</div>' +
         '<ul class="pd__thumbs" role="list">' +
-          [[p.foto, p.tono, 'Ambiente'], ['[Foto: detalle de la terminación curva en el canto]', 'placa', 'Punta curva'], ['[Foto: frente con manija gola]', 'grafito', 'Manija']].map((t, i) =>
-            '<li><button type="button" class="pd__thumb' + (i === 0 ? ' is-on' : '') + '" aria-pressed="' + (i === 0) + '" data-label="' + MS.esc(t[0]) + '" data-tono="' + t[1] + '"><span class="ph tip-s" data-tono="' + t[1] + '"></span><span>' + t[2] + '</span></button></li>').join('') +
+          [[p.foto, p.tono, 'Ambiente', p.img, p.imgAlt], ['[Foto: detalle de la terminación curva en el canto]', 'placa', 'Punta curva', 'canto-curvo', 'Detalle de la terminación curva en la esquina de un mueble de madera oscura (foto de ejemplo)'], ['[Foto: frente con manija gola]', 'grafito', 'Manija', 'frente-gola', 'Frentes de cocina lisos sin manijas, abiertos con gola (foto de ejemplo)']].map((t, i) =>
+            '<li><button type="button" class="pd__thumb' + (i === 0 ? ' is-on' : '') + '" aria-pressed="' + (i === 0) + '" data-label="' + MS.esc(t[0]) + '" data-tono="' + t[1] + '"' + (t[3] ? ' data-img="' + t[3] + '" data-alt="' + MS.esc(t[4]) + '"' : '') + '><span class="ph tip-s" data-tono="' + t[1] + '">' + (t[3] ? '<img src="assets/img/ejemplos/' + t[3] + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '</span><span>' + t[2] + '</span></button></li>').join('') +
         '</ul>' +
-        '<figure class="pd__preview">' +
-          '<div class="pd__svg" aria-hidden="true"></div>' +
-          '<figcaption class="small muted">Vista esquemática de tu elección. Proporciones aproximadas.</figcaption>' +
-        '</figure>' +
       '</div>' +
 
       '<div class="pd__cfg">' +
@@ -198,7 +194,6 @@ MS.renderProduct = function (mount) {
     wa.setAttribute('aria-disabled', over ? 'true' : 'false');
     mount.querySelector('.pd-bar__t').textContent = p.nombre + ', ' + (isPlacar ? 'a medida' : st.medida + ' cm') + ', ' + c.nombre;
 
-    drawPreview();
     /* La elección queda en la URL para compartirla */
     const u = new URL(location.href);
     u.searchParams.set('p', p.id);
@@ -207,39 +202,6 @@ MS.renderProduct = function (mount) {
     u.searchParams.delete('estado');
     history.replaceState(null, '', u);
   };
-
-  /* Vista esquemática (SVG): ancho proporcional a la medida, frente, manija, punta y color */
-  function drawPreview() {
-    const c = color();
-    const W = isPlacar ? 150 : { 60: 70, 90: 100, 120: 130, 180: 190 }[st.medida];
-    const tall = p.id === 'vajillero' || p.id === 'modulo-columna' || isPlacar;
-    const H = tall ? 170 : p.id === 'mesa-de-luz' ? 60 : 80;
-    const x = (240 - W) / 2, y = 190 - H;
-    const r = st.term === 'curva' ? 12 : 1.5;
-    const n = Math.max(1, Math.round(W / 50));
-    const dark = ['grafito', 'nogal'].includes(c.id);
-    const line = dark ? 'rgba(255,255,255,.55)' : 'rgba(30,49,82,.55)';
-    let fronts = '';
-    if (st.frente === 'cajones') {
-      const k = tall ? 5 : p.id === 'mesa-de-luz' ? 2 : 3;
-      for (let i = 1; i < k; i++) fronts += '<line x1="' + (x + 3) + '" x2="' + (x + W - 3) + '" y1="' + (y + (H * i) / k) + '" y2="' + (y + (H * i) / k) + '" stroke="' + line + '" stroke-width="1.2"/>';
-    } else {
-      for (let i = 1; i < n; i++) fronts += '<line y1="' + (y + 3) + '" y2="' + (y + H - 3) + '" x1="' + (x + (W * i) / n) + '" x2="' + (x + (W * i) / n) + '" stroke="' + line + '" stroke-width="1.2"/>';
-    }
-    let handles = '';
-    if (st.manija === 'gola') handles = '<rect x="' + x + '" y="' + (y + 5) + '" width="' + W + '" height="3" fill="' + line + '"/>';
-    else if (st.manija === 'vista') {
-      const cols = st.frente === 'cajones' ? 1 : n;
-      for (let i = 0; i < cols; i++) handles += '<rect x="' + (x + (W / cols) * i + W / cols / 2 - 7) + '" y="' + (y + 12) + '" width="14" height="2.6" rx="1.3" fill="' + line + '"/>';
-    } else handles = '<path d="M' + (x + W / 2 - 9) + ' ' + (y + 1) + ' q9 5 18 0" fill="none" stroke="' + line + '" stroke-width="1.4"/>';
-    const legs = tall ? '' : '<rect x="' + (x + 6) + '" y="190" width="' + (W - 12) + '" height="6" fill="#C9CBC6"/>';
-    mount.querySelector('.pd__svg').innerHTML =
-      '<svg viewBox="0 0 240 210" role="presentation"><line x1="10" x2="230" y1="196.5" y2="196.5" stroke="#D8DAD5"/>' + legs +
-      '<path d="' + roundTop(x, y, W, H, r) + '" fill="' + c.hex + '" stroke="rgba(30,49,82,.35)"/>' + fronts + handles +
-      (isPlacar ? '' : '<text x="120" y="' + (y - 10) + '" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#4A5570">' + st.medida + ' cm</text>') + '</svg>';
-  }
-  /* Punta curva = esquinas superiores redondeadas (rasgo Massone) */
-  function roundTop(x, y, w, h, r) { return 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h) + 'Z'; }
 
   form.addEventListener('change', (e) => {
     const t = e.target;
@@ -289,8 +251,10 @@ MS.renderProduct = function (mount) {
   mount.querySelectorAll('.pd__thumb').forEach((b) => b.addEventListener('click', () => {
     mount.querySelectorAll('.pd__thumb').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const main = mount.querySelector('[data-main]');
-    main.dataset.tono = b.dataset.tono; main.setAttribute('aria-label', b.dataset.label);
-    main.querySelector('.ph__label').textContent = b.dataset.label;
+    main.dataset.tono = b.dataset.tono;
+    const im = main.querySelector('img');
+    if (im && b.dataset.img) { im.src = 'assets/img/ejemplos/' + b.dataset.img + '.jpg'; im.alt = b.dataset.alt; main.dataset.foto = b.dataset.label; }
+    else { main.setAttribute('aria-label', b.dataset.label); main.querySelector('.ph__label').textContent = b.dataset.label; }
   }));
 
   /* Demo de estados para revisión: ?estado=sin-curva */

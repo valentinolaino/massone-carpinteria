@@ -14,9 +14,6 @@
 .pd__thumb .ph { aspect-ratio: 3 / 2; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--d-fast) ease; }
 .pd__thumb.is-on { color: var(--ink); }
 .pd__thumb.is-on .ph { outline-color: var(--ink); }
-.pd__preview { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 18px; align-items: center; padding: 14px 18px; background: var(--stone); border-radius: var(--r-s); }
-.pd__svg svg { width: 100%; height: auto; }
-.pd__svg path, .pd__svg rect, .pd__svg line { transition: fill var(--d-ui) ease, d var(--d-ui) var(--ease-out); }
 
 .pd__cfg { display: grid; gap: 0; }
 .pd__title { font-size: clamp(3rem, 5.6vw, 6rem); margin-top: 10px; }
@@ -109,7 +106,6 @@
 }
 @media (max-width: 600px) {
   .pd__photo { aspect-ratio: 4 / 5; margin-inline: calc(var(--gutter) * -1); width: calc(100% + 2 * var(--gutter)); border-radius: 0 !important; }
-  .pd__preview { grid-template-columns: 120px 1fr; }
   .opts--3 { grid-template-columns: 1fr; }
   .opts--3 .opt__face { grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; }
   .opts--3 .opt__ico { grid-row: span 2; margin: 0; }

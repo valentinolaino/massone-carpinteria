@@ -5,6 +5,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt = (n) => (Math.round(n * 10) / 10).toString().replace(".", ",");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ------------------------------------------------------------------
@@ -79,318 +80,38 @@
   }
 
   /* ------------------------------------------------------------------
-     2. Motor de dibujo: planos con cotas a escala
-     Unidades del viewBox = cm. Los márgenes y textos se calculan en px
-     según el ancho real, así el plano no se achica hasta volverse ilegible.
+     2. Fotos: apertura al entrar en pantalla (portada)
+     El marco de la foto se abre desde un recorte más chico mientras la
+     imagen se asienta (de 1.12 a 1). Solo transform, clip-path y opacity.
+     La clase revela-on la pone el <head> (sin reduced-motion), así la foto
+     no llega a pintarse antes de revelarse.
      ------------------------------------------------------------------ */
-  const LN = (cls, d) => `<path class="${cls} ln" pathLength="1" d="${d}"/>`;
-  const R = (x, y, w, h, r = 0) => {
-    // rectángulo como path, con puntas redondeadas si r > 0
-    if (!r) return `M${x} ${y}h${w}v${h}h${-w}Z`;
-    r = Math.min(r, w / 2, h / 2);
-    return `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
-  };
-  const fmt = (n) => (Math.round(n * 10) / 10).toString().replace(".", ",");
-
-  function cotaH(x1, x2, y, from, k, text, fs) {
-    const t = 4 * k;
-    return `<g class="cota">
-      <path d="M${x1} ${from}V${y + t}M${x2} ${from}V${y + t}"/>
-      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>
-      <path d="M${x1 - t} ${y + t}L${x1 + t} ${y - t}M${x2 - t} ${y + t}L${x2 + t} ${y - t}"/>
-      <text x="${(x1 + x2) / 2}" y="${y - 5 * k}" font-size="${fs}" text-anchor="middle">${text}</text></g>`;
-  }
-  function cotaV(y1, y2, x, from, k, text, fs) {
-    const t = 4 * k;
-    const cx = x - 6 * k, cy = (y1 + y2) / 2;
-    return `<g class="cota">
-      <path d="M${from} ${y1}H${x - t}M${from} ${y2}H${x - t}"/>
-      <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>
-      <path d="M${x - t} ${y1 + t}L${x + t} ${y1 - t}M${x - t} ${y2 + t}L${x + t} ${y2 - t}"/>
-      <text x="${cx}" y="${cy}" font-size="${fs}" text-anchor="middle" transform="rotate(-90 ${cx} ${cy})">${text}</text></g>`;
-  }
-
-  // Frente de un mueble (vista frontal). Devuelve {lines, fills}
-  function fronts(p, o, W, bodyH, k) {
-    let lines = "", fills = "";
-    const t = 1.8, g = 0.5;
-    const rr = o.term === "curva" ? 3.2 : 0.3;
-    const col = (M.colors.find((c) => c.id === o.color) || M.colors[0]).hex;
-    const fx = t, fy = t, fw = W - 2 * t, fh = bodyH - 2 * t;
-    const gola = o.manija === "gola";
-    const handleAtBottom = p.kind === "wall";
-    const handle = (x, y, w, h, vertical, side) => {
-      // side: posición del tirador en el frente
-      if (o.manija === "vista") {
-        if (vertical) {
-          const hx = side === "left" ? x + 3 : x + w - 4.2;
-          const hy = handleAtBottom ? y + h - 16 : y + Math.min(6, h * 0.12);
-          return `<rect class="handle fill" x="${hx}" y="${hy}" width="1.2" height="${Math.min(12, h * 0.4)}" rx="0.6"/>`;
-        }
-        return `<rect class="handle fill" x="${x + w / 2 - 6}" y="${y + Math.min(4, h * 0.2)}" width="12" height="1.2" rx="0.6"/>`;
-      }
-      if (o.manija === "oculta") {
-        const cx = vertical ? (side === "left" ? x + 6 : x + w - 6) : x + w / 2;
-        const yy = handleAtBottom ? y + h : y;
-        const dir = handleAtBottom ? -1 : 1;
-        return LN("front", `M${cx - 4} ${yy}Q${cx} ${yy + dir * 3.2} ${cx + 4} ${yy}`);
-      }
-      return "";
+  const revelables = $$("[data-revela]");
+  if (document.documentElement.classList.contains("revela-on")) {
+    const abrir = (el) => {
+      if (el._abierta) return;
+      el._abierta = true;
+      requestAnimationFrame(() => el.classList.add("is-in"));
     };
-    if (p.kind === "desk") {
-      // Recepción: panel frontal, tapa y superficie de trabajo oculta detrás
-      fills += `<path class="fill" fill="${col}" fill-opacity="0.38" d="${R(0, 3, W, bodyH - 3, rr * 2)}"/>`;
-      lines += LN("front", R(-2, 0, W + 4, 3, Math.min(rr, 1.4)));
-      lines += `<path class="hidden ln" pathLength="1" d="M2 ${bodyH - 75}H${W - 2}"/>`;
-      lines += `<text class="lbl" x="${W / 2}" y="${bodyH - 75 - 3 * k}" font-size="${11 * k}" text-anchor="middle">superficie de trabajo, detrás</text>`;
-      return { lines, fills };
-    }
-    if (o.frente === "cajones") {
-      let cols, rows;
-      if (fh < 45) { rows = 1; cols = Math.max(1, Math.round(W / 60)); }
-      else { rows = fh < 60 ? 2 : 3; cols = W >= 120 ? 2 : 1; }
-      const cw = (fw - g * (cols - 1)) / cols, chh = (fh - g * (rows - 1)) / rows;
-      for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
-        const x = fx + c * (cw + g);
-        let y = fy + r * (chh + g), h = chh;
-        if (gola) { lines += LN("thin", `M${x} ${y + 2.6}H${x + cw}`); y += 3.2; h -= 3.2; }
-        fills += `<path class="fill" fill="${col}" fill-opacity="0.38" d="${R(x, y, cw, h, rr)}"/>`;
-        lines += LN("front", R(x, y, cw, h, rr));
-        lines += handle(x, y, cw, h, false);
-      }
-    } else if (o.frente === "puertas") {
-      const n = W <= 60 ? 1 : W >= 180 ? 3 : 2;
-      const dw = (fw - g * (n - 1)) / n;
-      let y = fy, h = fh;
-      if (gola) { lines += LN("thin", `M${fx} ${fy + 2.6}H${fx + fw}`); y += 3.2; h -= 3.2; }
-      if (o.interno) {
-        const ih = Math.min(16, h * 0.3);
-        const iy = y + h - ih - Math.min(8, h * 0.12);
-        lines += `<path class="hidden ln" pathLength="1" d="${R(fx + 4, iy, fw - 8, ih, 0)}"/>`;
-        if (fw > 50) lines += `<text class="lbl" x="${fx + fw / 2}" y="${iy + ih / 2 + 4 * k}" font-size="${11 * k}" text-anchor="middle">cajón interno</text>`;
-      }
-      for (let i = 0; i < n; i++) {
-        const x = fx + i * (dw + g);
-        fills += `<path class="fill" fill="${col}" fill-opacity="0.3" d="${R(x, y, dw, h, rr)}"/>`;
-        lines += LN("front", R(x, y, dw, h, rr));
-        const side = n === 1 ? "right" : i < n / 2 - 0.01 ? "right" : "left";
-        lines += handle(x, y, dw, h, true, n === 3 && i === 1 ? "right" : side);
-      }
-    }
-    return { lines, fills };
+    // espera a que la foto esté cargada para no revelar el fondo vacío (con tope de 1,2 s)
+    const cuandoCargue = (el) => {
+      const im = $("img", el);
+      if (!im || (im.complete && im.naturalWidth)) return abrir(el);
+      im.addEventListener("load", () => abrir(el), { once: true });
+      im.addEventListener("error", () => abrir(el), { once: true });
+      setTimeout(() => abrir(el), 1200);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const im = $("img", e.target);
+        if (im) im.loading = "eager";
+        cuandoCargue(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    revelables.forEach((el) => io.observe(el));
   }
-
-  // Plano de un mueble: vista frontal (+ lateral si entra)
-  function drawProduct(el) {
-    const p = M.products[el.dataset.product];
-    if (!p) return;
-    const o = Object.assign({ w: p.def, frente: p.frente[0] || "", interno: false, manija: p.manija[0] || "", term: "recta", color: "blanco" }, JSON.parse(el.dataset.opts || "{}"), el._opts || {});
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 200), ch = box.height || cw * 0.6;
-    const maxW = el.dataset.fit === "self" ? o.w : Math.max(...p.sizes);
-    const wantSide = el.dataset.side !== "no" && cw >= 520;
-    const padL = 50, padR = 16, padT = 14, padB = wantSide || el.dataset.views === "yes" ? 74 : 52, gapS = 64;
-    const spanCm = maxW + (wantSide ? p.d : 0);
-    const fixedPx = padL + padR + (wantSide ? gapS : 0);
-    let ppc = (cw - fixedPx) / spanCm;
-    if (ch) ppc = Math.min(ppc, (ch - padT - padB) / p.h);
-    const k = 1 / ppc; // 1 px en cm
-    const W = o.w, H = p.h, z = p.zocalo || 0, bodyH = H - z;
-    const rr = o.term === "curva" ? 5 : 0.4;
-    const fs = 13 * k;
-    const totalW = (cw) * k, totalH = (ch) * k;
-    // centrado: la vista frontal se dibuja con la placa máxima como referencia
-    const usedW = spanCm + fixedPx * k;
-    const x0 = (totalW - usedW) / 2 + padL * k;
-    const usedH = H + (padT + padB) * k;
-    const y0 = Math.max(padT * k, (totalH - usedH) / 2 + padT * k);
-    const ox = x0 + (maxW - W) / 2; // el mueble queda centrado dentro del ancho máximo
-
-    const f = fronts(p, o, W, bodyH, k);
-    let s = `<g transform="translate(${ox} ${y0})">`;
-    s += f.fills;
-    s += LN("body", R(0, 0, W, bodyH, rr));
-    if (z) s += LN("body", `M3 ${bodyH}V${H}H${W - 3}V${bodyH}`);
-    s += f.lines;
-    // cotas
-    s += cotaH(0, W, H + 26 * k, H + 4 * k, k, `${W} cm`, fs);
-    s += cotaV(0, H, -26 * k, -4 * k, k, `${H} cm`, fs);
-    if (o.term === "curva") s += `<text class="lbl" x="${W + 6 * k}" y="${8 * k}" font-size="${11 * k}">R</text>`;
-    if (wantSide || el.dataset.views === "yes") s += `<text class="view" x="0" y="${H + 58 * k}" font-size="${12 * k}">Vista frontal</text>`;
-    s += "</g>";
-    if (wantSide) {
-      const sx = x0 + maxW + gapS * k;
-      s += `<g transform="translate(${sx} ${y0})">`;
-      s += LN("body", R(0, 0, p.d, bodyH, rr));
-      if (z) s += LN("body", `M0 ${bodyH}V${H}H${p.d - 4}V${bodyH}`);
-      s += LN("thin", `M${p.d - 1.8} 1.8V${bodyH - 1.8}`);
-      s += cotaH(0, p.d, H + 26 * k, H + 4 * k, k, `${p.d}`, fs);
-      s += `<text class="view" x="0" y="${H + 58 * k}" font-size="${12 * k}">Vista lateral</text></g>`;
-    }
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${totalW} ${totalH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(el.dataset.label || `Plano de ${p.name}: ${W} cm de ancho por ${H} cm de alto`)}">${s}</svg>`;
-  }
-
-  // Cocina de obra: módulos bajos + aéreos (lámina de Massone Obra)
-  function drawKitchen(el) {
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 200), ch = box.height || cw * 0.7;
-    const mods = [60, 90, 60, 60];
-    const W = mods.reduce((a, b) => a + b, 0), H = 230;
-    const padL = 48, padR = 14, padT = 12, padB = 50;
-    const ppc = Math.min((cw - padL - padR) / W, (ch - padT - padB) / H);
-    const k = 1 / ppc, fs = 13 * k;
-    const tw = cw * k, th = ch * k;
-    const x0 = (tw - (W + (padL + padR) * k)) / 2 + padL * k;
-    const y0 = (th - (H + (padT + padB) * k)) / 2 + padT * k;
-    let s = `<g transform="translate(${x0} ${y0})">`;
-    let x = 0;
-    mods.forEach((m) => {
-      s += LN("body", R(x, 70 + 75, m, 85 - 8, 0.4)); // bajo
-      s += LN("front", R(x + 1.8, 147, m - 3.6, 73, 0.3));
-      s += LN("body", R(x, 0, m, 70, 0.4)); // aéreo
-      s += LN("front", R(x + 1.8, 1.8, m - 3.6, 66.4, 0.3));
-      x += m;
-    });
-    s += LN("body", `M-1 145H${W + 1}V141H-1Z`); // mesada
-    s += LN("body", `M3 222V${H}H${W - 3}V222`);
-    s += cotaH(0, W, H + 26 * k, H + 4 * k, k, `${W} cm`, fs);
-    s += cotaV(0, H, -26 * k, -4 * k, k, `${H} cm`, fs);
-    s += "</g>";
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${tw} ${th}" role="img" aria-label="${esc(el.dataset.label || "Plano de cocina: módulos bajos y aéreos")}">${s}</svg>`;
-  }
-
-  // Placar dentro de un vano (lámina de Modulares y placares)
-  function drawPlacar(el) {
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 200), ch = box.height || cw * 0.8;
-    const W = el.dataset.w ? +el.dataset.w : 160, H = el.dataset.h ? +el.dataset.h : 240, D = el.dataset.d ? +el.dataset.d : 60;
-    const wall = 14;
-    const padL = 50, padR = 14, padT = 12, padB = 66;
-    const ppc = Math.min((cw - padL - padR) / (W + 2 * wall), (ch - padT - padB) / (H + wall));
-    const k = 1 / ppc, fs = 13 * k;
-    const tw = cw * k, th = ch * k;
-    const x0 = (tw - (W + 2 * wall + (padL + padR) * k)) / 2 + padL * k + wall;
-    const y0 = (th - (H + wall + (padT + padB) * k)) / 2 + padT * k + wall;
-    let s = `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45) scale(${k * 1.4})"><line x1="0" y1="0" x2="0" y2="6" stroke="#9AA0A8" stroke-width="1"/></pattern></defs>`;
-    s += `<g transform="translate(${x0} ${y0})">`;
-    s += `<path class="wall" d="M${-wall} ${-wall}H${W + wall}V${H}H${W}V0H0V${H}H${-wall}Z"/>`;
-    const n = W >= 150 ? 3 : 2, dw = (W - 3.6 - 0.5 * (n - 1)) / n;
-    s += LN("body", R(0.4, 0.4, W - 0.8, H - 0.8, 0.4));
-    for (let i = 0; i < n; i++) s += LN("front", R(1.8 + i * (dw + 0.5), 1.8, dw, H - 3.6 - 8, 0.3));
-    s += LN("thin", `M1.8 ${H - 8}H${W - 1.8}`);
-    s += cotaH(0, W, H + 26 * k, H + 4 * k, k, `ancho ${el.dataset.w ? W : "a medida"}`, fs);
-    s += cotaV(0, H, -26 * k - wall, -4 * k - wall, k, `alto ${el.dataset.h ? H : "a medida"}`, fs);
-    s += `<text class="lbl" x="${W / 2}" y="${H + 50 * k}" font-size="${12 * k}" text-anchor="middle">profundidad ${el.dataset.d ? D + " cm" : "a medida"}</text>`;
-    s += "</g>";
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${tw} ${th}" role="img" aria-label="${esc(el.dataset.label || "Plano de placar dentro de un vano, con ancho y alto a medida")}">${s}</svg>`;
-  }
-
-  // Módulos estándar en línea (Modulares)
-  function drawModules(el) {
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 200), ch = box.height || cw * 0.6;
-    const mods = [60, 90, 60];
-    const W = mods.reduce((a, b) => a + b, 0) + 2 * 8, H = 85;
-    const padL = 48, padR = 14, padT = 12, padB = 56;
-    const ppc = Math.min((cw - padL - padR) / W, (ch - padT - padB) / H);
-    const k = 1 / ppc, fs = 13 * k;
-    const tw = cw * k, th = ch * k;
-    const x0 = (tw - (W + (padL + padR) * k)) / 2 + padL * k;
-    const y0 = (th - (H + (padT + padB) * k)) / 2 + padT * k;
-    let s = `<g transform="translate(${x0} ${y0})">`;
-    let x = 0;
-    mods.forEach((m, i) => {
-      s += LN("body", R(x, 0, m, 77, 0.4));
-      s += LN("body", `M${x + 3} 77V85H${x + m - 3}V77`);
-      s += LN("front", R(x + 1.8, 1.8, m - 3.6, 73.4, 0.3));
-      s += cotaH(x, x + m, H + 22 * k, H + 4 * k, k, `${m}`, fs);
-      x += m + (i < mods.length - 1 ? 8 : 0);
-    });
-    s += `<text class="lbl" x="0" y="${H + 50 * k}" font-size="${12 * k}">módulos estándar: 60 · 90 · 120 cm</text>`;
-    s += "</g>";
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${tw} ${th}" role="img" aria-label="${esc(el.dataset.label || "Tres módulos estándar uno al lado del otro: 60, 90 y 60 cm")}">${s}</svg>`;
-  }
-
-  // Placar desarmado: las piezas planas, en proporción real
-  function drawFlat(el) {
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 200), ch = box.height || cw * 0.4;
-    const pcs = [[60, 240], [60, 240], [160, 60], [160, 60], [53, 236], [53, 236], [53, 236]];
-    const gap = 10;
-    const W = pcs.reduce((a, p) => a + p[0], 0) + gap * (pcs.length - 1), H = 240;
-    const ppc = Math.min((cw - 20) / W, (ch - 34) / H);
-    const k = 1 / ppc;
-    const tw = cw * k, th = ch * k;
-    let x = (tw - W) / 2;
-    const y0 = (th - H - 26 * k) / 2;
-    let s = "";
-    pcs.forEach((p) => { s += LN("front", R(x, y0 + H - p[1], p[0], p[1], 0.6)); x += p[0] + gap; });
-    s += `<text class="lbl" x="${tw / 2}" y="${y0 + H + 20 * k}" font-size="${12 * k}" text-anchor="middle">va desarmado: laterales, techo, piso y puertas</text>`;
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${tw} ${th}" role="img" aria-label="Placar desarmado en piezas planas: dos laterales, techo, piso y tres puertas">${s}</svg>`;
-  }
-
-  // Edificios chicos, medianos y grandes
-  function drawBuilding(el) {
-    const floors = +el.dataset.floors || 4;
-    const box = el.getBoundingClientRect();
-    const cw = Math.max(box.width, 160), ch = box.height || 180;
-    const W = 60, fh = 6, H = 16 * fh;
-    const ppc = Math.min((cw - 20) / W, (ch - 20) / H);
-    const k = 1 / ppc;
-    const tw = cw * k, th = ch * k;
-    const bw = floors > 10 ? 44 : floors > 5 ? 36 : 28, bh = floors * fh;
-    const x0 = (tw - bw) / 2, y0 = th - 6 * k - bh;
-    let s = LN("thin", `M0 ${th - 6 * k}H${tw}`);
-    s += LN("body", R(x0, y0, bw, bh, 0));
-    for (let i = 1; i < floors; i++) s += LN("thin", `M${x0} ${y0 + i * fh}H${x0 + bw}`);
-    for (let j = 1; j < 4; j++) s += LN("thin", `M${x0 + (bw / 4) * j} ${y0}V${y0 + bh}`);
-    el.innerHTML = `<svg class="dw" viewBox="0 0 ${tw} ${th}" aria-hidden="true">${s}</svg>`;
-  }
-
-  const DRAW = { product: drawProduct, kitchen: drawKitchen, placar: drawPlacar, modules: drawModules, flat: drawFlat, building: drawBuilding };
-  function render(el) { const fn = DRAW[el.dataset.draw]; if (fn) fn(el); }
-  const ro = new ResizeObserver((entries) => {
-    entries.forEach((e) => {
-      const el = e.target;
-      const w = Math.round(e.contentRect.width);
-      if (el._w === w) return;
-      el._w = w;
-      render(el);
-    });
-  });
-  $$("[data-draw]").forEach((el) => { render(el); ro.observe(el); });
-
-  /* ------------------------------------------------------------------
-     3. Plano → foto
-     ------------------------------------------------------------------ */
-  function setView(fig, view) {
-    fig.dataset.view = view;
-    $$(".pf-toggle button", fig).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-  }
-  $$(".pf").forEach((fig) => {
-    $$(".pf-toggle button", fig).forEach((b) => b.addEventListener("click", () => {
-      fig.classList.remove("is-cutting");
-      $(".pf-plan", fig).classList.remove("is-drawing");
-      setView(fig, b.dataset.view);
-    }));
-    if (fig.dataset.autoplay === "yes") {
-      if (reduce) { setView(fig, "photo"); return; }
-      setView(fig, "plan");
-      const plan = $(".pf-plan", fig);
-      const timers = [];
-      // si la persona elige Plano o Foto, la secuencia se detiene y respeta su elección
-      $$(".pf-toggle button", fig).forEach((b) => b.addEventListener("click", () => timers.forEach(clearTimeout)));
-      // el plano se construye, después la línea de corte destapa la foto
-      plan.classList.add("is-drawing");
-      timers.push(setTimeout(() => {
-        fig.style.setProperty("--stage-w", $(".pf-stage", fig).offsetWidth + "px");
-        fig.dataset.view = "photo";
-        fig.classList.add("is-cutting");
-        $$(".pf-toggle button", fig).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === "photo")));
-      }, 1500));
-      timers.push(setTimeout(() => { fig.classList.remove("is-cutting"); plan.classList.remove("is-drawing"); }, 2300));
-    }
-  });
 
   /* ------------------------------------------------------------------
      4. Ficha de producto
@@ -417,16 +138,11 @@
     $("#p-desc").textContent = p.desc;
     $("#c-title").textContent = p.name;
     $("#c-sheet").textContent = `${id === "rack" ? "05" : p.section === "home" ? "05" : "04"}.${Object.keys(M.products).indexOf(id) + 1}`;
-    $("#ph-label").textContent = `[Foto: ${p.photo}]`;
-    const plan = $("#p-plan");
-    plan.dataset.product = id;
-    // el escenario se ajusta a la proporción del mueble: sin franjas vacías en muebles bajos
-    const fitStage = () => {
-      const side = window.innerWidth >= 700;
-      const r = ((Math.max(...p.sizes) + (side ? p.d + 40 : 0) + 40) / (p.h + 55));
-      $(".ficha .pf-stage").style.aspectRatio = String(Math.max(side ? 1.35 : 1.1, Math.min(side ? 2.8 : 2.2, r)));
-    };
-    fitStage(); window.addEventListener("resize", fitStage);
+    // Foto de ejemplo (reemplazable): data-foto guarda qué foto propia va acá
+    const fotoBox = $("#p-foto"), fotoImg = $("#p-foto-img");
+    fotoBox.dataset.foto = `[Foto: ${p.photo}]`;
+    fotoImg.src = `assets/img/ejemplos/${p.img}.jpg`;
+    fotoImg.alt = p.imgAlt;
 
     const chip = (name, val, label, extra = "") => `<label class="chip"><input type="radio" name="${name}" value="${val}"${extra}><span>${label}</span></label>`;
     const icon = {
@@ -447,7 +163,7 @@
     if (p.interno) {
       html += `<fieldset class="opt" aria-labelledby="lg-interno"><div class="opt-label" id="lg-interno">Cajón interno<span class="opt-val" id="v-interno"></span></div><div class="opt-choices">
         ${chip("interno", "no", "Sin cajón interno")}${chip("interno", "si", "Con cajón interno")}
-        <p class="opt-hint" id="h-interno">Va detrás de las puertas. En el plano se dibuja con línea de trazos.</p></div></fieldset>`;
+        <p class="opt-hint" id="h-interno">Va detrás de las puertas, para ordenar el interior.</p></div></fieldset>`;
     }
     if (p.manija.length) {
       html += `<fieldset class="opt" aria-labelledby="lg-manija"><div class="opt-label" id="lg-manija">Manija<span class="opt-val" id="v-manija"></span></div><div class="opt-choices">
@@ -465,21 +181,6 @@
     const setRadio = (name, val) => { const r = form.querySelector(`input[name="${name}"][value="${val}"]`); if (r) r.checked = true; };
     setRadio("w", st.w); setRadio("frente", st.frente); setRadio("interno", "no"); setRadio("manija", st.manija); setRadio("term", st.term); setRadio("color", st.color);
 
-    let tween = null;
-    function drawWith(w) { plan._opts = Object.assign({}, st, { w }); drawProduct(plan); }
-    function animateWidth(from, to) {
-      if (reduce || from === to) return drawWith(to);
-      cancelAnimationFrame(tween);
-      const t0 = performance.now(), dur = 240;
-      const ease = (t) => 1 - Math.pow(1 - t, 3);
-      const step = (now) => {
-        const t = Math.min(1, (now - t0) / dur);
-        drawWith(Math.round(from + (to - from) * ease(t)));
-        if (t < 1) tween = requestAnimationFrame(step);
-      };
-      tween = requestAnimationFrame(step);
-    }
-
     function constraints() {
       const col = M.colors.find((c) => c.id === st.color);
       const curva = form.querySelector('input[name="term"][value="curva"]');
@@ -494,7 +195,7 @@
       const intern = $$('input[name="interno"]', form);
       intern.forEach((r) => (r.disabled = st.frente !== "puertas"));
       const hi = $("#h-interno");
-      if (hi) hi.textContent = st.frente === "puertas" ? "Va detrás de las puertas. En el plano se dibuja con línea de trazos." : "Solo con frente de puertas.";
+      if (hi) hi.textContent = st.frente === "puertas" ? "Va detrás de las puertas, para ordenar el interior." : "Solo con frente de puertas.";
       if (st.frente !== "puertas" && st.interno) { st.interno = false; setRadio("interno", "no"); }
     }
     function label() {
@@ -512,7 +213,7 @@
       if (st.nombre.trim()) lines.push(`Consulta: ${st.nombre.trim()}`);
       return lines.join("\n");
     }
-    function update(prevW) {
+    function update() {
       constraints();
       const rows = label();
       $("#order-list").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
@@ -521,17 +222,16 @@
       set("#v-manija", M.labels[st.manija] || ""); set("#v-term", M.labels[st.term]); set("#v-color", M.colors.find((c) => c.id === st.color).name);
       $("#c-scale").textContent = `${st.w} × ${p.h} × ${p.d}`;
       $("#mb-sum").innerHTML = `<strong>${esc(p.name)}</strong>${esc(rows.map((r) => r[1]).join(" · "))}`;
-      animateWidth(prevW == null ? st.w : prevW, st.w);
     }
     form.addEventListener("change", (e) => {
-      const t = e.target, prevW = st.w;
+      const t = e.target;
       if (t.name === "w") st.w = +t.value;
       if (t.name === "frente") st.frente = t.value;
       if (t.name === "interno") st.interno = t.value === "si";
       if (t.name === "manija") st.manija = t.value;
       if (t.name === "term") st.term = t.value;
       if (t.name === "color") st.color = t.value;
-      update(prevW);
+      update();
     });
 
     // Detalles con límite de palabras
@@ -570,7 +270,7 @@
       <tr><th scope="row">Fabricación</th><td>Por pedido, sin stock. Unos 15 días desde que se confirma.</td></tr>
       <tr><th scope="row">Entrega</th><td>${p.section === "modulares" ? "Desarmado, para armar con destornillador." : "Sin instalación."} <span class="tbd">[envío y zona a confirmar]</span></td></tr>`;
     document.body.classList.add("has-mobilebar");
-    update(null);
+    update();
   }
 
   /* ------------------------------------------------------------------
@@ -693,19 +393,10 @@
   });
 
   /* ------------------------------------------------------------------
-     6. Placar a medida: vano → plano → WhatsApp
+     6. Placar a medida: medidas del vano → WhatsApp
      ------------------------------------------------------------------ */
   const vano = $("#vano-form");
   if (vano) {
-    const pl = $("#vano-plan");
-    const upd = () => {
-      ["w", "h", "d"].forEach((k) => {
-        const v = +vano.elements[k].value;
-        if (v >= 30 && v <= 400) pl.dataset[k] = v; else delete pl.dataset[k];
-      });
-      drawPlacar(pl);
-    };
-    vano.addEventListener("input", upd);
     vano.addEventListener("submit", (e) => {
       e.preventDefault();
       const [w, h, d] = ["w", "h", "d"].map((k) => vano.elements[k].value.trim());

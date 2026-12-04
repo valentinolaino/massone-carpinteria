@@ -1,0 +1,187 @@
+{
+ "cajonera": {
+  "alt": "Cajonera baja de frente liso gris en un dormitorio (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "canteadora": {
+  "alt": "Pieza de madera avanzando sobre rodillos en una máquina de canto (foto de ejemplo)",
+  "w": 1600,
+  "h": 920
+ },
+ "canto-curvo": {
+  "alt": "Detalle de la terminación curva en la esquina de un mueble de madera oscura (foto de ejemplo)",
+  "w": 1066,
+  "h": 1600
+ },
+ "cnc-cabezal": {
+  "alt": "Cabezal de una CNC fresando una pieza de madera, en primer plano (foto de ejemplo)",
+  "w": 1066,
+  "h": 1600
+ },
+ "cnc-placa": {
+  "alt": "Router CNC cortando una placa de madera en el taller (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "cocina-basica": {
+  "alt": "Cocina básica de departamento con bajo mesada en madera clara y mesada blanca (foto de ejemplo)",
+  "w": 1024,
+  "h": 683
+ },
+ "cocina-colocada": {
+  "alt": "Cocina en U recién colocada en un departamento, con bajo mesada gris oscuro y estantes (foto de ejemplo)",
+  "w": 1200,
+  "h": 1600
+ },
+ "cocina-departamento": {
+  "alt": "Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "cocina-unidad-tipo": {
+  "alt": "Cocina de unidad tipo con bajo mesada y alacenas blancas (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "coffee-point": {
+  "alt": "Coffee point de oficina con bajo mesada y alacenas oscuras dentro de un nicho de madera (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "diseno-pantalla": {
+  "alt": "Estación de diseño con dos monitores sobre un escritorio de madera (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "edificio-chico": {
+  "alt": "Edificio de departamentos chico, de pocos pisos, con balcones corridos (foto de ejemplo)",
+  "w": 1280,
+  "h": 1600
+ },
+ "edificio-grande": {
+  "alt": "Dos torres de departamentos altas, con balcones curvos, vistas desde abajo (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "edificio-mediano": {
+  "alt": "Edificio de departamentos mediano, de unos diez pisos, con balcones en la esquina (foto de ejemplo)",
+  "w": 1066,
+  "h": 1600
+ },
+ "frente-gola": {
+  "alt": "Frentes de cocina lisos sin manijas, abiertos con gola (foto de ejemplo)",
+  "w": 1200,
+  "h": 1600
+ },
+ "fresa": {
+  "alt": "Fresas para router de madera en un soporte (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "lockers": {
+  "alt": "Lockers de madera numerados con cerradura (foto de ejemplo)",
+  "w": 1600,
+  "h": 1128
+ },
+ "mesa-de-luz": {
+  "alt": "Mesa de luz de madera con cajón junto a una cama, con luz cálida (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "modulo-cajones": {
+  "alt": "Módulo bajo de cocina con frentes de roble claro y un cajón abierto, con divisores para vajilla (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "modulos-bajos": {
+  "alt": "Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "modulos-dormitorio": {
+  "alt": "Módulos altos de guardado en gris claro en un dormitorio, con banco tapizado (foto de ejemplo)",
+  "w": 1280,
+  "h": 1600
+ },
+ "oficina-corporativa": {
+  "alt": "Oficina corporativa con escritorio de punta curva y muebles de guardado de madera a medida (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "phone-booth": {
+  "alt": "Phone booth: cabinas vidriadas para llamadas dentro de una oficina abierta (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "piezas-apiladas": {
+  "alt": "Placas y piezas de madera apiladas, con el canto a la vista (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "piezas-cortadas": {
+  "alt": "Piezas recién cortadas apiladas sobre la placa en la mesa de la CNC (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "placar-abierto": {
+  "alt": "Placar armado con un sector abierto que muestra barral con ropa y estantes (foto de ejemplo)",
+  "w": 1600,
+  "h": 1200
+ },
+ "placar-dormitorio": {
+  "alt": "Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)",
+  "w": 1199,
+  "h": 1600
+ },
+ "puestos-trabajo": {
+  "alt": "Puestos de trabajo en línea: escritorios blancos con cajoneras y sillas de oficina (foto de ejemplo)",
+  "w": 1600,
+  "h": 1065
+ },
+ "rack-tv": {
+  "alt": "Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "recepcion-corporativa": {
+  "alt": "Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)",
+  "w": 1600,
+  "h": 1200
+ },
+ "recepcion-mostrador": {
+  "alt": "Mostrador de recepción chico con frente de madera acanalada (foto de ejemplo)",
+  "w": 1600,
+  "h": 970
+ },
+ "relevamiento": {
+  "alt": "Medición con nivel láser en una obra, con un trabajador al fondo (foto de ejemplo)",
+  "w": 1066,
+  "h": 1600
+ },
+ "sala-reuniones": {
+  "alt": "Sala de reuniones con mesa ovalada de madera, sillas y paredes revestidas en madera (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "taller-general": {
+  "alt": "Taller de muebles: plano general con máquinas de corte y canto y mesas de armado (foto de ejemplo)",
+  "w": 1600,
+  "h": 1067
+ },
+ "vajillero": {
+  "alt": "Vajillero de madera con puertas, en un comedor (foto de ejemplo)",
+  "w": 1280,
+  "h": 1600
+ },
+ "vanitory": {
+  "alt": "Vanitory suspendido de madera clara con columna de guardado en un baño (foto de ejemplo)",
+  "w": 1149,
+  "h": 1600
+ },
+ "vestidor": {
+  "alt": "Vestidor con módulos de guardado, cajones y barral con ropa colgada (foto de ejemplo)",
+  "w": 1066,
+  "h": 1600
+ }
+}

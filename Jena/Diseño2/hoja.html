@@ -65,9 +65,9 @@
     <section class="lamina" aria-labelledby="h-ret">
       <h2 id="h-ret">Retícula y forma</h2>
       <ul class="list-plain measure">
-        <li><b>Módulo placa 260 : 183.</b> Fotos, escenarios de plano y tarjetas del catálogo usan esa proporción (horizontal). La columna del índice mide <code>248 px</code>; el contenido, hasta <code>1120 px</code>.</li>
+        <li><b>Módulo placa 260 : 183.</b> Fotos y tarjetas del catálogo usan esa proporción (horizontal); las fotos de edificios, la vertical 183 : 260. La columna del índice mide <code>248 px</code>; el contenido, hasta <code>1120 px</code>.</li>
         <li><b>Desktop 1440:</b> índice de láminas fijo a la izquierda. <b>Celular 390:</b> barra superior con botón “Láminas” que abre el índice como hoja desde abajo.</li>
-        <li><b>Punta curva (R).</b> Las piezas (fotos, planos, tarjetas, pedido) llevan <code>R 18 px</code>. Las láminas son papel: <code>3 px</code>. Botones y campos: <code>10 px</code>. En los planos, la terminación curva redondea cuerpo y frentes, y se marca con una R.</li>
+        <li><b>Punta curva (R).</b> Las piezas (fotos, tarjetas, pedido) llevan <code>R 18 px</code>. Las láminas son papel: <code>3 px</code>. Botones y campos: <code>10 px</code>.</li>
         <li><b>Márgenes:</b> <code>clamp(20px, 3,4vw, 56px)</code>. Separación entre piezas: <code>clamp(16px, 2vw, 28px)</code>.</li>
       </ul>
     </section>
@@ -79,9 +79,9 @@
         <tbody>
           <tr><td>Índice de láminas</td><td>Navegación principal. Número de lámina + nombre. Massone Obra lleva “Para constructoras”.</td><td>Normal, hover, actual (lámina blanca con borde), foco</td></tr>
           <tr><td>Lámina</td><td>Contenedor de cada bloque, con marcas de corte en dos esquinas.</td><td>Normal; prioritaria (borde azul) para Massone Obra</td></tr>
-          <tr><td>Cajetín</td><td>Rótulo del plano: lámina, título, medidas o público, fecha. Solo en el hero, en el encabezado de cada sección y en la ficha.</td><td>4 celdas en fila; 2 × 2 en celular</td></tr>
-          <tr><td>Plano / foto</td><td>Escenario 260:183 con el plano SVG y la foto encima. Selector “Plano · Foto”.</td><td>Plano, foto, construyendo, cortando</td></tr>
-          <tr><td>Cota</td><td>Línea de medida dorada con trazos de extensión y marcas a 45°. Cifra en Plex Mono 13.</td><td>Se interpola al cambiar la medida</td></tr>
+          <tr><td>Cajetín</td><td>Rótulo de lámina: lámina, título, medidas o público, fecha. Solo en el hero, en el encabezado de cada sección y en la ficha.</td><td>4 celdas en fila; 2 × 2 en celular</td></tr>
+          <tr><td>Foto de lámina</td><td>Foto principal 260:183 con una foto secundaria al costado y su pie. Las fotos son las protagonistas; el dibujo técnico queda en cotas, rótulos y proceso.</td><td>En la portada: cerrada y abierta (apertura al entrar en pantalla)</td></tr>
+          <tr><td>Cota</td><td>Línea de medida dorada con trazos de extensión y marcas a 45°. Cifra en Plex Mono 13. Se usa en la comparación de plazos.</td><td>Estática</td></tr>
           <tr><td>Opción (chip)</td><td>Radio con etiqueta visible; manija y terminación llevan su mini dibujo.</td><td>Normal, elegido (borde 1,5 azul + fondo), foco, deshabilitado (borde de trazos + rayado de corte)</td></tr>
           <tr><td>Muestra de color</td><td>Chip con muestra. “Solo recta” debajo de los colores sin curva.</td><td>Deshabilitada cuando la terminación es curva, con el motivo escrito</td></tr>
           <tr><td>Tu pedido</td><td>Resumen fijo a la derecha con nombre opcional, WhatsApp y mail. En celular, barra fija abajo.</td><td>Se actualiza con cada opción</td></tr>
@@ -92,35 +92,32 @@
 
     <section class="lamina" aria-labelledby="h-mov">
       <h2 id="h-mov">Movimiento</h2>
-      <p class="measure small muted">Un solo momento largo: el plano se construye y la máquina “corta” hasta la foto. Todo lo demás es respuesta inmediata a lo que hace la persona.</p>
+      <p class="measure small muted">Un solo gesto, en la portada: cada foto se abre desde un recorte con las puntas R mientras la imagen se asienta, como cuando se acomoda un mueble terminado frente a la cámara. El texto no se mueve. Todo lo demás es respuesta inmediata a lo que hace la persona.</p>
       <div class="tbl-wrap"><table class="tbl" style="margin-top:12px">
         <thead><tr><th scope="col">Animación</th><th scope="col">Cuándo</th><th scope="col">Propiedad</th><th scope="col">Duración</th><th scope="col">Curva</th></tr></thead>
         <tbody>
-          <tr><td>Construcción del plano</td><td>Al cargar la portada</td><td><code>stroke-dashoffset</code> de cada línea</td><td>900 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
-          <tr><td>Aparición de cotas y rótulos</td><td>Con el plano, desde 760 ms</td><td><code>opacity</code></td><td>240 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
-          <tr><td>Relleno de color de frentes</td><td>Con el plano, desde 700 ms</td><td><code>opacity</code></td><td>300 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
-          <tr><td>Corte a foto</td><td>A los 1500 ms</td><td><code>clip-path: inset()</code> de izquierda a derecha</td><td>700 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
-          <tr><td>Línea de corte dorada</td><td>Junto con el corte</td><td><code>transform: translateX</code></td><td>700 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
-          <tr><td>Cambio Plano / Foto</td><td>Al tocar el selector</td><td><code>clip-path</code></td><td>360 ms</td><td><code>cubic-bezier(0.77, 0, 0.175, 1)</code></td></tr>
-          <tr><td>Cota que se actualiza</td><td>Al elegir otra medida</td><td>Ancho del mueble y cifra (redibujo)</td><td>240 ms</td><td><code>cubic-bezier(0.33, 1, 0.68, 1)</code></td></tr>
+          <tr><td>Apertura de la foto</td><td>Al cargar (portada) y al entrar en pantalla (láminas)</td><td><code>clip-path: inset(7% 6% round 18px)</code> → <code>inset(0)</code>, con <code>opacity</code> en los primeros 500 ms</td><td>1100 ms</td><td><code>cubic-bezier(0.22, 1, 0.36, 1)</code></td></tr>
+          <tr><td>La imagen se asienta</td><td>Junto con la apertura</td><td><code>scale</code> 1,12 → 1 de la imagen dentro del marco</td><td>1600 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Foto secundaria</td><td>140 ms después de la principal</td><td>La misma apertura</td><td>1100 ms</td><td><code>cubic-bezier(0.22, 1, 0.36, 1)</code></td></tr>
+          <tr><td>Rótulo de la portada</td><td>Desde 650 ms</td><td><code>opacity</code></td><td>400 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+          <tr><td>Foto de tarjeta, hover</td><td>Puntero sobre la tarjeta del catálogo</td><td><code>scale</code> 1 → 1,035</td><td>600 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
           <tr><td>Botón presionado</td><td><code>:active</code></td><td><code>transform: scale(0.97)</code></td><td>140 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
           <tr><td>Índice en celular, abre</td><td>Botón “Láminas”</td><td><code>transform: translateY</code></td><td>320 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
           <tr><td>Índice en celular, cierra</td><td>Cerrar, Esc o fondo</td><td><code>transform: translateY</code></td><td>200 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
           <tr><td>Hover y selección</td><td>Opciones, enlaces, tarjetas</td><td><code>background-color</code>, <code>border-color</code></td><td>150 ms</td><td><code>ease</code></td></tr>
         </tbody></table></div>
-      <p class="small" style="margin-top:12px">Con <code>prefers-reduced-motion</code>: sin construcción ni corte. La portada muestra la foto y el plano está a un toque; la cota cambia al instante; el índice aparece sin deslizar.</p>
+      <p class="small" style="margin-top:12px">Con <code>prefers-reduced-motion</code>: las fotos aparecen enteras desde el principio, sin apertura ni zoom de tarjeta; el índice aparece sin deslizar.</p>
     </section>
 
     <section class="lamina" aria-labelledby="h-dec">
       <h2 id="h-dec">Decisiones</h2>
       <ul class="list-plain measure">
         <li><b>Se navega como un juego de láminas,</b> no como un catálogo: el índice numerado es el orden real de las secciones, y Massone Obra va segunda, después de la portada, por ser la prioridad comercial.</li>
-        <li><b>Las cotas son funcionales:</b> todo plano está a escala real dentro de su escenario, así un rack de 60 se ve chico al lado del de 180.</li>
+        <li><b>La foto es la protagonista:</b> cada lámina y cada ficha muestra el mueble terminado. El lenguaje de plano queda en el rótulo, las cotas de plazo y el proceso.</li>
         <li><b>El proceso es la única secuencia numerada,</b> y los 15 días se comparan con los 2 a 3 meses de una mueblería en la misma escala.</li>
         <li><b>Los colores sin curva</b> se deshabilitan con el motivo escrito, en las dos direcciones: si elegís curva se apagan Roble y Nogal; si elegís Roble, se apaga Curva.</li>
-        <li><b>El cajón interno</b> se dibuja con línea de trazos, como se dibuja lo oculto en un plano.</li>
-        <li><b>Nada se cobra:</b> la ficha arma el mensaje de WhatsApp o el mail con mueble, opciones, detalles y nombre.</li>
-        <li><b>Fotos:</b> todas son lugares reservados con rayado de corte y una etiqueta de qué foto va. La del proceso es la CNC cortando.</li>
+                <li><b>Nada se cobra:</b> la ficha arma el mensaje de WhatsApp o el mail con mueble, opciones, detalles y nombre.</li>
+        <li><b>Fotos:</b> por ahora son fotos de ejemplo (ver <code>assets/img/ejemplos/CREDITOS.md</code>); cada una guarda en <code>data-foto</code> qué foto propia va. La del proceso es la CNC cortando.</li>
         <li><b>Descartado:</b> despiece de placa en el hero (lo usa la propuesta 1), etiquetas en mayúsculas, fondo azul.</li>
       </ul>
     </section>
@@ -141,9 +138,9 @@
         <thead><tr><th scope="col"></th><th scope="col">Propuesta 1 · “Cota”</th><th scope="col">Propuesta 2 · “Del plano al mueble”</th></tr></thead>
         <tbody>
           <tr><th scope="row">Navegación</th><td>Barra superior clásica</td><td>Índice de láminas lateral; en celular, hoja desde abajo</td></tr>
-          <tr><th scope="row">Portada</th><td>Despiece de placa y fotos grandes con puntas curvas asimétricas</td><td>Un mueble que se dibuja y se corta a foto; cada sección es una lámina con foto y su plano</td></tr>
+          <tr><th scope="row">Portada</th><td>Despiece de placa y fotos grandes con puntas curvas asimétricas</td><td>Foto grande del mueble terminado que se abre al cargar; cada sección es una lámina con foto principal y foto de detalle</td></tr>
           <tr><th scope="row">Tipografía</th><td>Archivo, ancha</td><td>IBM Plex Condensed, Sans y Mono</td></tr>
-          <tr><th scope="row">Ficha</th><td>Estilo marketplace: imagen a la izquierda, opciones a la derecha</td><td>Plano a escala con vista frontal y lateral, especificación tipo tabla y pedido fijo al costado</td></tr>
+          <tr><th scope="row">Ficha</th><td>Estilo marketplace: imagen a la izquierda, opciones a la derecha</td><td>Foto del mueble con rótulo de medidas, especificación tipo tabla y pedido fijo al costado</td></tr>
           <tr><th scope="row">Funciona mejor para</th><td>Particulares que comparan muebles como en un e-commerce; lectura rápida</td><td>Constructoras, estudios y empresas que leen planos y valoran la precisión; deja claro el diferencial de fabricar desde el dibujo</td></tr>
         </tbody></table></div>
     </section>

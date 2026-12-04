@@ -149,9 +149,9 @@
 │   FOTO 5:4 (fija)       │ Precio por cons.│
 │                         │ Medida 60 90 …  │
 │ [amb][curva][manija]    │ Frente  Cajón   │
-│ ┌ vista esquemática ┐   │ Manija  Termin. │
-│ │ ▭▭▭  se actualiza │   │ Color (nombres) │
-│ └───────────────────┘   │ Detalles ≤30 p. │
+│                         │ Manija  Termin. │
+│                         │ Color (nombres) │
+│                         │ Detalles ≤30 p. │
 │                         │ ┌ Tu elección ┐ │
 │                         │ │ resumen     │ │
 │                         │ │ Tu nombre   │ │
@@ -295,7 +295,7 @@
         <tr><td>Menú del celular abre / cierra</td><td>Botón «Menú» / «Cerrar menú», toque en el fondo, Esc</td><td><code>translateY(100% → 0)</code>, fondo <code>opacity</code></td><td>320 ms / 220 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
         <tr><td>Botón apretado</td><td><code>:active</code></td><td><code>scale(0.97)</code></td><td>160 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
         <tr><td>Punta de la tarjeta se abre</td><td>Mouse encima (solo puntero fino)</td><td><code>border-radius</code> 44 → 79 px</td><td>260 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
-        <tr><td>Cambio de variante</td><td>Elegir medida, color, etc.</td><td>Borde y fondo de la opción; color de la vista esquemática</td><td>200 / 260 ms</td><td><code>ease</code></td></tr>
+        <tr><td>Cambio de variante</td><td>Elegir medida, color, etc.</td><td>Borde y fondo de la opción; el valor elegido en la leyenda y en “Tu elección”</td><td>200 / 260 ms</td><td><code>ease</code></td></tr>
         <tr><td>Pedido enviado</td><td>Envío correcto</td><td><code>opacity</code> + <code>translateY(10px)</code></td><td>360 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
         <tr><td>Barra fija de la ficha (celular)</td><td>El resumen entra o sale de pantalla</td><td><code>translateY(110%)</code></td><td>240 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
         <tr><td>Enviando (spinner) / cargando (esqueleto)</td><td>Envío en curso / catálogo cargando</td><td><code>rotate</code> / <code>opacity</code></td><td>700 ms / 1,4 s en bucle</td><td><code>linear</code> / <code>ease-in-out</code></td></tr>
@@ -345,7 +345,7 @@
         <tr><td>RF-10</td><td>Detalles con límite de palabras</td><td>Ficha</td><td>Campo opcional con contador «n de 30 palabras». Si se pasa, muestra un error y bloquea la consulta hasta corregirlo.</td><td class="ok">Cumple</td></tr>
         <tr><td>RF-11</td><td>WhatsApp con mensaje precargado de quién consulta y qué eligió</td><td>Ficha, menú, encabezado, Contacto</td><td>Enlace <code>wa.me</code> con «Hola, soy [nombre]…», el mueble, cada variante, los detalles y el enlace a la ficha. Pide el nombre antes de abrir. No usa automatización paga.</td><td class="ok">Cumple</td></tr>
         <tr><td>RF-12</td><td>Envío por mail con formato personalizado y adjuntos</td><td>Formulario + esta hoja</td><td>El formulario envía a una función serverless que arma el mail de la sección «Mail de cotización». La ficha ofrece además «Prefiero consultar por mail», con un mailto armado.</td><td class="ok">Cumple (diseñado; se programa en desarrollo)</td></tr>
-        <tr><td>RF-13</td><td>Explicar la diferencia entre modulares y placares</td><td>Modulares y placares</td><td>Comparación lado a lado con dibujo: el placar dentro de un vano con ancho, alto y profundidad, contra módulos de 60, 90 y 120 cm. La ficha del placar pide la medida del vano.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RF-13</td><td>Explicar la diferencia entre modulares y placares</td><td>Modulares y placares</td><td>Comparación lado a lado con foto: un placar de pared a pared, hecho para el vano, contra módulos de medida estándar combinados en línea. La ficha del placar pide la medida del vano.</td><td class="ok">Cumple</td></tr>
         <tr><td>RF-14</td><td>Sin pagos ni datos bancarios</td><td>Todo el sitio</td><td>No hay carrito, QR, alias ni CBU. Se aclara «El sitio no cobra» en la ficha, en el pie y en Home.</td><td class="ok">Cumple</td></tr>
         <tr><td>RF-15</td><td>Sin publicar, con enlace privado</td><td>Todas</td><td>Lleva <code>noindex, nofollow</code> en cada página y se publica como deploy de vista previa con contraseña hasta que Massone lo apruebe.</td><td class="ok">Cumple (se activa en el hosting)</td></tr>
         <tr><td>RF-16</td><td>Pausar y reactivar sin perder contenido</td><td>Pausa</td><td>La página <a class="link" href="pausa.html">pausa.html</a> reemplaza al sitio mientras está pausado. El contenido queda en el repositorio y se reactiva sin cambios.</td><td class="ok">Cumple</td></tr>
@@ -358,7 +358,7 @@
         <tr><td>RNF-07</td><td>Hosting con uso comercial</td><td>Publicación</td><td>El sitio es estático con una función, compatible con cualquier plan comercial. <span class="tbd">[proveedor a definir por el equipo]</span></td><td class="ok">Cumple (en publicación)</td></tr>
         <tr><td>RNF-08</td><td>Plan gratuito del backend, con pase a USD 5</td><td>Formulario</td><td>El backend solo hace el envío del formulario. El resto del sitio es estático y no consume backend.</td><td class="ok">Cumple</td></tr>
         <tr><td>RNF-09</td><td>Sin base de datos ni cuentas, con estructura para sumarlas</td><td>Todas</td><td>No hay registro ni guardado. El formulario y la ficha están aislados en componentes, así que sumar cuentas después no obliga a rehacerlos.</td><td class="ok">Cumple</td></tr>
-        <tr><td>RNF-10</td><td>Imágenes propias o con derechos</td><td>Todas</td><td>No hay fotos de stock. Cada imagen es un marcador que dice qué foto de Massone va.</td><td class="ok">Cumple</td></tr>
+        <tr><td>RNF-10</td><td>Imágenes propias o con derechos</td><td>Todas</td><td>Fotos de ejemplo con licencia libre (Unsplash y dominio público), listadas con su fuente en <code>assets/img/ejemplos/CREDITOS.md</code>. Cada una guarda en <code>data-foto</code> qué foto de Massone va ahí, para reemplazarla.</td><td class="ok">Cumple</td></tr>
         <tr><td>RNF-11</td><td>Control técnico del equipo</td><td>Código</td><td>Proyecto en un repositorio del equipo, sin constructores de sitios de terceros.</td><td class="ok">Cumple</td></tr>
       </tbody>
     </table></div>
@@ -370,10 +370,10 @@
     <div class="tbl-wrap"><table>
       <thead><tr><th></th><th>1 · Premium técnica</th><th>2 · Del plano al mueble</th><th>3 · Gran formato</th></tr></thead>
       <tbody>
-        <tr><td>Idea</td><td>Carta de presentación sobria y técnica, con bloques en azul.</td><td>El dibujo técnico como identidad: cotas, láminas y paso del plano a la foto.</td><td>La foto y la tipografía en gran formato, con cuatro paneles a pantalla completa.</td></tr>
+        <tr><td>Idea</td><td>Carta de presentación sobria y técnica, con bloques en azul.</td><td>El lenguaje de taller como identidad: cotas y láminas, con la foto como protagonista.</td><td>La foto y la tipografía en gran formato, con cuatro paneles a pantalla completa.</td></tr>
         <tr><td>Tipografía</td><td>Archivo</td><td>IBM Plex Sans, Condensed y Mono</td><td>Instrument Serif + Geist</td></tr>
         <tr><td>Navegación</td><td>Menú superior</td><td>Índice lateral de láminas</td><td>Menú superior, WhatsApp en el encabezado y paneles en la portada</td></tr>
-        <tr><td>Momento principal</td><td>El plano de corte de la placa</td><td>El plano que se convierte en foto</td><td>El panel que se abre y se convierte en el encabezado de la sección</td></tr>
+        <tr><td>Momento principal</td><td>La foto de portada que se abre como un corte de CNC</td><td>Las fotos que se abren con un recorte suave al entrar en pantalla</td><td>El panel que se abre y se convierte en el encabezado de la sección</td></tr>
         <tr><td>Edificios</td><td>Primera de cuatro tarjetas grandes</td><td>Primera lámina</td><td>Panel más ancho con la marca «Para constructoras» y la sección con más contenido</td></tr>
         <tr><td>Le conviene a Massone si…</td><td>Quiere algo seguro y corporativo.</td><td>Quiere que el proceso y la precisión sean el mensaje.</td><td>Quiere impactar a constructoras y empresas, y se compromete a conseguir buenas fotos. Sin buenas fotos, esta propuesta pierde buena parte de su fuerza.</td></tr>
       </tbody>

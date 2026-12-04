@@ -1,83 +1,111 @@
-<!doctype html>
-<html lang="es-AR" data-terminacion="curva">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Contacto · Carpintería Massone</title>
 <meta name="description" content="WhatsApp, mail y horario de Carpintería Massone.">
-<meta name="theme-color" content="#FAFAF8">
-<meta name="robots" content="noindex, nofollow"><!-- RF-15: sin publicar hasta que el cliente decida -->
-<script>try{var t=localStorage.getItem("massone-terminacion");if(t==="recta"||t==="curva")document.documentElement.dataset.terminacion=t}catch(e){}</script>
+<meta name="theme-color" content="#F2F1ED">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/piezas.css">
-<link rel="stylesheet" href="assets/css/estructura.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/sitio.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mov");</script>
 </head>
 <body data-seccion="contacto">
-<div data-encabezado></div>
-<main id="contenido" tabindex="-1">
-<div class="pared interior">
-  <section class="interior__casco" aria-labelledby="t-con">
-    <a class="interior__hoja" href="index.html" aria-hidden="true" tabindex="-1"></a>
-    <div class="interior__texto" style="grid-column: 1 / -1">
-      <h1 class="interior__titulo" id="t-con">Contacto</h1>
-      <p class="bajada">Respondemos por WhatsApp y por mail. Cada pedido se confirma con nosotros: el sitio no cobra.</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="tope">
+  <div class="envoltura tope__in">
+    <a class="marca" href="index.html"><img src="assets/img/isotipo.png" alt="" width="240" height="154"><span>Carpintería Massone</span></a>
+    <nav class="nav" aria-label="Secciones"><ul><li><a href="edificios.html" data-seccion="obra">Massone Obra</a></li><li><a href="empresarial.html" data-seccion="empresarial">Empresarial</a></li><li><a href="modulares.html" data-seccion="modulares">Modulares y placares</a></li><li><a href="home.html" data-seccion="home">Massone Home</a></li></ul></nav>
+    <a class="btn btn--grafito btn--chico" href="cotizacion.html">Pedir cotización</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icono" aria-hidden="true"></span><span class="menu-btn__texto">Menú</span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menú" hidden>
+  <a class="menu__plano" href="edificios.html" data-seccion="obra">Massone Obra<small>Para constructoras</small></a><a class="menu__plano" href="empresarial.html" data-seccion="empresarial">Empresarial<small>Para empresas</small></a><a class="menu__plano" href="modulares.html" data-seccion="modulares">Modulares y placares<small>Para particulares y mayoristas</small></a><a class="menu__plano" href="home.html" data-seccion="home">Massone Home<small>Para tu casa</small></a>
+  <div class="menu__pie">
+    <a class="btn btn--grafito btn--ancho" href="cotizacion.html">Pedir cotización de obra</a>
+    <a href="contacto.html" data-seccion="contacto">Contacto</a>
+  </div>
+</nav>
+<main id="contenido">
+<section class="seccion" style="padding-top: clamp(40px, 5vw, 72px)" aria-labelledby="contacto-titulo">
+  <div class="envoltura">
+    <div class="cabeza">
+      <h1 id="contacto-titulo" style="font-size: var(--t-1)">Contacto</h1>
+      <p>Respondemos por WhatsApp y por mail. Cada pedido se confirma con nosotros: el sitio no cobra.</p>
     </div>
-  </section>
-</div>
-<section class="tramo pared" aria-labelledby="t-vias">
-  <h2 id="t-vias" class="vh">Cómo comunicarte</h2>
-  <div class="contacto">
-    <div class="contacto__cajonera casco">
-      <ul class="cajonera" role="list" data-vias></ul>
+    <div class="canales">
+      <a class="canal canal--wa" href="#" data-wa>
+        <h2>WhatsApp</h2>
+        <p>Para consultas rápidas y para confirmar pedidos del catálogo.<br><span class="marcador" data-dato="whatsappVisible">[WhatsApp a confirmar]</span></p>
+      </a>
+      <a class="canal canal--mail" href="#" data-mail>
+        <h2>Mail</h2>
+        <p>Para mandar planos, renders o una consulta larga.<br><span class="marcador" data-dato="mailVisible">[mail a confirmar]</span></p>
+      </a>
+      <div class="canal canal--dato"><h2>Horario</h2><p><span class="marcador" data-dato="horario">[horario a confirmar]</span></p></div>
+      <div class="canal canal--dato"><h2>Taller</h2><p><span class="marcador" data-dato="taller">[dirección del taller a confirmar]</span></p></div>
+      <div class="canal canal--dato"><h2>Instagram</h2><p><span class="marcador" data-dato="instagram">[Instagram a confirmar]</span></p></div>
     </div>
-    <div class="contacto__lado">
-      <div class="placa" style="padding: 24px; display: grid; gap: 14px; border-radius: var(--r-casco)">
-        <h2 class="titulo-bloque">¿Es para una obra o una oficina?</h2>
-        <p class="nota">Usá el formulario de cotización: podés adjuntar planos y renders.</p>
-        <p class="acciones">
-          <a class="boton boton--azul" href="cotizacion.html?origen=edificios">Cotizar una obra</a>
-          <a class="boton boton--canto" href="cotizacion.html?origen=empresarial">Cotizar para empresa</a>
-        </p>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-arriba" aria-labelledby="obra-titulo">
+  <div class="envoltura dos">
+    <div>
+      <h2 id="obra-titulo">¿Es para una obra o una oficina?</h2>
+      <p class="texto-2" style="margin-top:18px; max-width:36ch">Usá el pedido de cotización: podés adjuntar planos y renders.</p>
+      <div class="hero__acciones" style="margin-top:28px">
+        <a class="btn" href="cotizacion.html?origen=edificios">Cotizar una obra</a>
+        <a class="btn btn--linea" href="cotizacion.html?origen=empresarial">Cotizar para empresa</a>
       </div>
-      <div class="cajonera">
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Se puede pagar en la web?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p>No. El sitio no cobra ni pide datos bancarios. Precio, pago y entrega se acuerdan por WhatsApp o mail.</p></div></div></div>
-        </div>
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Puedo visitar el taller?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p><span class="dato">[A confirmar con Massone]</span></p></div></div></div>
-        </div>
-      </div>
+    </div>
+    <div class="preguntas">
+      <details class="pregunta"><summary>¿Se puede pagar en la web?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp">No. El sitio no cobra ni pide datos bancarios. Precio, pago y entrega se acuerdan por WhatsApp o mail.</p></details>
+      <details class="pregunta"><summary>¿Puedo visitar el taller?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp"><span class="marcador">[A confirmar con Massone]</span></p></details>
     </div>
   </div>
 </section>
 </main>
-<div data-zocalo></div>
-<script src="assets/js/datos.js" defer></script>
-<script src="assets/js/nucleo.js" defer></script>
-<script src="assets/js/components/interruptor.js" defer></script>
-<script src="assets/js/components/cajon.js" defer></script>
-<script src="assets/js/components/puerta.js" defer></script>
-<script src="assets/js/components/mueble.js" defer></script>
-<script src="assets/js/components/ficha.js" defer></script>
-<script src="assets/js/components/formulario.js" defer></script>
-<script src="assets/js/components/encabezado.js" defer></script>
-<script src="assets/js/components/zocalo.js" defer></script>
-<script src="assets/js/paginas.js" defer></script>
-<script src="assets/js/arranque.js" defer></script>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__modulos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pie__grilla">
+      <div>
+        <p class="pie__marca">Carpintería Massone</p>
+        <p>Muebles dibujados a medida y cortados en CNC a partir de placa. Fabricamos por pedido.</p>
+      </div>
+      <div>
+        <h2>Líneas</h2>
+        <ul>
+          <li><a href="edificios.html">Massone Obra</a></li>
+          <li><a href="empresarial.html">Empresarial</a></li>
+          <li><a href="modulares.html">Modulares y placares</a></li>
+          <li><a href="home.html">Massone Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="#" data-wa><span class="marcador" data-dato="whatsappVisible">[WhatsApp a confirmar]</span></a></li>
+          <li><a href="#" data-mail><span class="marcador" data-dato="mailVisible">[mail a confirmar]</span></a></li>
+          <li><span class="marcador" data-dato="horario">[horario a confirmar]</span></li>
+          <li><a href="cotizacion.html">Pedir cotización</a></li>
+          <li><a href="contacto.html">Todos los canales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>El sitio no cobra: cada pedido se confirma por WhatsApp o mail.</span>
+      <span>Propuesta 4 · fotos de ejemplo · <a href="hoja.html">Hoja de diseño</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/sitio.js"></script>
 </body>
 </html>

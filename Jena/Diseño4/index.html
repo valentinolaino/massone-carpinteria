@@ -1,168 +1,266 @@
-<!doctype html>
-<html lang="es-AR" data-terminacion="curva">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carpintería Massone · Muebles a partir de placa, en unos 15 días</title>
-<meta name="description" content="Carpintería mecánica con taller propio. Muebles para obra nueva, empresas y casas, cortados en CNC a partir de placa y entregados en unos 15 días.">
-<meta name="theme-color" content="#FAFAF8">
-<meta name="robots" content="noindex, nofollow"><!-- RF-15: sin publicar hasta que el cliente decida -->
-<script>try{var t=localStorage.getItem("massone-terminacion");if(t==="recta"||t==="curva")document.documentElement.dataset.terminacion=t}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow">
+<title>Carpintería Massone · Muebles en serie, cortados de la misma placa</title>
+<meta name="description" content="Carpintería mecánica con taller propio. Cocinas, placares y muebles para obra nueva, empresas y casas, cortados en CNC a partir de placa y entregados en unos 15 días.">
+<meta name="theme-color" content="#F2F1ED">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/piezas.css">
-<link rel="stylesheet" href="assets/css/estructura.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/sitio.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mov");</script>
 </head>
-<body data-seccion="portada">
-<div data-encabezado></div>
-<main id="contenido" tabindex="-1">
-<div class="pared">
-  <section class="portada-intro" aria-labelledby="portada-titulo">
-    <div class="portada-intro__texto">
-      <h1 id="portada-titulo">Muebles cortados en máquina a partir de placa, en unos 15 días.</h1>
-      <p>Carpintería mecánica con taller propio. Dibujamos cada mueble, lo cortamos en CNC y lo armamos para constructoras, empresas y casas. Abrí la puerta de lo que buscás.</p>
-    </div>
-    <div class="portada-intro__curva">
-      <div data-interruptor-lugar></div>
-      <p>La curva es nuestra: puntas redondeadas, cortadas a 45° con fresa para que no se vea la unión. Cambiala y mirá cómo queda el sitio.</p>
-    </div>
-  </section>
-
-  <section class="frente" aria-labelledby="frente-titulo">
-    <h2 id="frente-titulo" class="vh">Las cuatro secciones</h2>
-    <div class="casco">
-      <nav class="casco__frentes" aria-label="Secciones principales" data-frente></nav>
-    </div>
-    <div class="frente__zocalo" aria-hidden="true"></div>
-    <div class="frente__pie">
-      <p>Cada puerta mide lo que pesa su sección: 180, 120, 90 y 60 cm, las medidas estándar que salen de una placa de 183 × 260 cm.</p>
-    </div>
-  </section>
-</div>
-
-<section class="tramo pared" aria-labelledby="proceso-titulo">
-  <div class="proceso">
-    <div class="proceso__texto">
-      <h2 id="proceso-titulo" class="titulo-seccion">Unos 15 días, de la medida a la entrega.</h2>
-      <p class="bajada">Producimos en máquina y en volumen. Por eso tardamos unos 15 días desde el relevamiento, y no los 2 o 3 meses de una mueblería tradicional.</p>
-      <div class="proceso__plazo">
-        <div class="plazo"><span>Massone</span><span class="plazo__barra" aria-hidden="true"><span style="width:17%"></span></span></div>
-        <div class="plazo"><span>Mueblería tradicional</span><span class="plazo__barra plazo__barra--otro" aria-hidden="true"><span style="width:100%"></span></span></div>
-        <p class="nota">Unos 15 días contra 2 a 3 meses. <span class="dato">[plazo por tipo de pedido, a confirmar]</span></p>
+<body data-seccion="inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="tope">
+  <div class="envoltura tope__in">
+    <a class="marca" href="index.html"><img src="assets/img/isotipo.png" alt="" width="240" height="154"><span>Carpintería Massone</span></a>
+    <nav class="nav" aria-label="Secciones"><ul><li><a href="edificios.html" data-seccion="obra">Massone Obra</a></li><li><a href="empresarial.html" data-seccion="empresarial">Empresarial</a></li><li><a href="modulares.html" data-seccion="modulares">Modulares y placares</a></li><li><a href="home.html" data-seccion="home">Massone Home</a></li></ul></nav>
+    <a class="btn btn--grafito btn--chico" href="cotizacion.html">Pedir cotización</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icono" aria-hidden="true"></span><span class="menu-btn__texto">Menú</span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menú" hidden>
+  <a class="menu__plano" href="edificios.html" data-seccion="obra">Massone Obra<small>Para constructoras</small></a><a class="menu__plano" href="empresarial.html" data-seccion="empresarial">Empresarial<small>Para empresas</small></a><a class="menu__plano" href="modulares.html" data-seccion="modulares">Modulares y placares<small>Para particulares y mayoristas</small></a><a class="menu__plano" href="home.html" data-seccion="home">Massone Home<small>Para tu casa</small></a>
+  <div class="menu__pie">
+    <a class="btn btn--grafito btn--ancho" href="cotizacion.html">Pedir cotización de obra</a>
+    <a href="contacto.html" data-seccion="contacto">Contacto</a>
+  </div>
+</nav>
+<main id="contenido">
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="envoltura hero__grilla">
+    <div class="hero__texto">
+      <div>
+        <h1 id="hero-titulo">Muebles en serie, cortados de la misma placa.</h1>
+        <p class="bajada">Dibujamos cada mueble y lo cortamos en CNC. Equipamos todas las unidades de un edificio con la misma medida, en unos 15 días.</p>
+      </div>
+      <div class="hero__acciones">
+        <a class="btn" href="cotizacion.html?origen=edificios">Pedir cotización de obra</a>
+        <a class="enlace" href="#lineas">Ver las cuatro líneas</a>
       </div>
     </div>
-    <div class="proceso__cajonera casco">
-      <div class="cajonera" data-cajonera-unica>
-        <div class="cajon" data-cajon data-abierto="true">
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__num">1</span>
-            <span class="cajon__nombre">Relevamiento<span class="cajon__resumen">Medimos el lugar o partimos de tus planos.</span></span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Cerrar</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior">
-            <p>Vamos a la obra, a la oficina o a tu casa y tomamos las medidas. Si ya tenés planos o renders, arrancamos de ahí.</p>
-            <div class="foto foto--lugar tono-placar cajon__foto"><span class="foto__etiqueta">[Foto: relevamiento con cinta láser en un vano]</span></div>
-          </div></div></div>
-        </div>
-        <div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__num">2</span>
-            <span class="cajon__nombre">Dibujo<span class="cajon__resumen">Cada mueble, con sus medidas y sus piezas.</span></span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior">
-            <p>Dibujamos el mueble completo y lo despiezamos: de ese dibujo sale el programa que usa la máquina para cortar.</p>
-            <div class="foto foto--lugar tono-oficina cajon__foto"><span class="foto__etiqueta">[Foto: pantalla con el despiece de un vajillero]</span></div>
-          </div></div></div>
-        </div>
-        <div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__num">3</span>
-            <span class="cajon__nombre">Corte CNC<span class="cajon__resumen">La máquina corta las piezas de la placa.</span></span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior">
-            <p>La CNC corta cada pieza de una placa de 183 × 260 cm, con la medida exacta del dibujo. De esa placa salen las medidas estándar de 60, 90, 120 y 180 cm.</p>
-            <div class="foto foto--lugar tono-taller cajon__foto"><span class="foto__etiqueta">[Foto: CNC cortando una placa]</span></div>
-          </div></div></div>
-        </div>
-        <div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__num">4</span>
-            <span class="cajon__nombre">Armado<span class="cajon__resumen">Canteado y armado en el taller.</span></span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior">
-            <p>Pegamos los cantos y armamos. Los modulares y los placares se embalan desarmados, listos para armar con destornillador.</p>
-            <div class="foto foto--lugar tono-madera cajon__foto"><span class="foto__etiqueta">[Foto: piezas canteadas apiladas, listas para embalar]</span></div>
-          </div></div></div>
-        </div>
-        <div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__num">5</span>
-            <span class="cajon__nombre">Entrega<span class="cajon__resumen">O colocación en obra, si el pedido la lleva.</span></span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior">
-            <p>Entregamos el mueble terminado. En obra nueva y en proyectos de empresa, lo colocamos de forma definitiva. <span class="dato">[zona de entrega a confirmar]</span></p>
-            <div class="foto foto--lugar tono-cocina cajon__foto"><span class="foto__etiqueta">[Foto: cocina colocada en un departamento]</span></div>
-          </div></div></div>
+    <div>
+      <div class="compo">
+        <div class="compo__minio" aria-hidden="true"></div>
+        <figure class="foto compo__foto" data-foto="[Foto: cocina de unidad tipo colocada en un edificio, a confirmar]"><img src="assets/img/ejemplos/cocina-departamento.jpg" alt="Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)" width="1600" height="1067" fetchpriority="high" decoding="async"></figure>
+        <div class="compo__ocre" aria-hidden="true"></div>
+        <p class="compo__grafito"><strong>183 × 260 cm</strong><span>La placa de la que salen todas las piezas</span></p>
+        <div class="modulos" role="img" aria-label="Medidas estándar: 60, 90, 120 y 180 centímetros">
+          <span class="modulo">60<small>cm</small></span><span class="modulo">90<small>cm</small></span><span class="modulo">120<small>cm</small></span><span class="modulo">180<small>cm</small></span>
         </div>
       </div>
+      <p class="compo__nota">Los anchos de la base están a escala: las cuatro medidas estándar salen de la misma placa.</p>
     </div>
   </div>
 </section>
 
-<section class="tramo tramo--pegado pared" aria-labelledby="taller-titulo">
-  <div class="encabezado-tramo encabezado-tramo--lado">
-    <h2 id="taller-titulo" class="titulo-seccion">El taller.</h2>
-    <p class="bajada">El plazo lo hacen las máquinas: cada pieza sale cortada con la medida exacta del dibujo, y se puede repetir igual en todas las unidades de un edificio.</p>
-  </div>
-  <div class="casco">
-    <div class="taller__estantes">
-      <div class="taller__estante">
-        <div class="foto foto--lugar tono-taller taller__ancho" style="grid-column: span 9"><span class="foto__etiqueta">[Foto: CNC cortando una placa de 183 × 260 cm, plano general del taller]</span></div>
-        <div class="foto foto--lugar tono-taller" style="grid-column: span 6"><span class="foto__etiqueta">[Foto: cabezal de la CNC fresando una punta curva a 45°]</span></div>
-      </div>
-      <div class="taller__estante">
-        <div class="taller__texto taller__ancho" style="grid-column: span 6">
-          <h3>Lo que hay en el taller</h3>
-          <dl class="hechos">
-            <div><dt>Corte</dt><dd>CNC <span class="dato">[marca y modelo a confirmar]</span></dd></div>
-            <div><dt>Canteado</dt><dd><span class="dato">[canteadora, a confirmar]</span></dd></div>
-            <div><dt>Material</dt><dd>Placa de 183 × 260 cm <span class="dato">[tipo de placa a confirmar]</span></dd></div>
-            <div><dt>Producción</dt><dd>Por pedido. No trabajamos con stock.</dd></div>
-          </dl>
+<section class="seccion seccion--sin-arriba" id="lineas" aria-labelledby="lineas-titulo">
+  <div class="envoltura">
+    <div class="cabeza">
+      <h2 id="lineas-titulo">Cuatro líneas, un mismo taller.</h2>
+      <p>La obra nueva va primero. Las mismas máquinas fabrican para empresas, para mayoristas y para tu casa.</p>
+    </div>
+    <div class="lineas">
+      <a class="linea linea--obra" href="edificios.html">
+        <figure class="foto linea__foto" data-entra data-foto="[Foto: cocina de departamento terminada, edificio a confirmar]"><img src="assets/img/ejemplos/cocina-departamento.jpg" alt="Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+        <div class="linea__plano">
+          <span class="linea__para">Para constructoras</span>
+          <h3>Massone Obra</h3>
+          <p>Cocinas, placares y vestidores para todas las unidades de un edificio, colocados en obra.</p>
+          <span class="linea__ir">Ver Massone Obra <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-        <div class="foto foto--lugar tono-taller" style="grid-column: span 4"><span class="foto__etiqueta">[Foto: canteadora pegando el canto]</span></div>
-        <div class="foto foto--lugar tono-madera" style="grid-column: span 3"><span class="foto__etiqueta">[Foto: piezas recién cortadas sobre la placa]</span></div>
-        <div class="foto foto--lugar tono-taller" style="grid-column: span 2"><span class="foto__etiqueta">[Foto: la fresa de la curva]</span></div>
+      </a>
+      <a class="linea linea--empresa" href="empresarial.html">
+        <figure class="foto linea__foto" data-entra style="--d:80ms" data-foto="[Foto: recepción corporativa con mostrador]"><img src="assets/img/ejemplos/recepcion-corporativa.jpg" alt="Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+        <div class="linea__plano">
+          <span class="linea__para">Para empresas</span>
+          <h3>Empresarial</h3>
+          <p>Recepciones, puestos de trabajo, coffee point y phone booth, con instalación.</p>
+          <span class="linea__ir">Ver Empresarial <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </div>
+      </a>
+      <a class="linea linea--modulares" href="modulares.html">
+        <figure class="foto linea__foto" data-entra data-foto="[Foto: placar armado en dormitorio]"><img src="assets/img/ejemplos/placar-dormitorio.jpg" alt="Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)" width="1199" height="1600" loading="lazy" decoding="async"></figure>
+        <div class="linea__plano">
+          <span class="linea__para">Para particulares y mayoristas</span>
+          <h3>Modulares y placares</h3>
+          <p>Placares a la medida de tu vano y módulos de 60 a 180 cm. Llegan desarmados.</p>
+          <span class="linea__ir">Ver modulares <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </div>
+      </a>
+      <a class="linea linea--home" href="home.html">
+        <figure class="foto linea__foto" data-entra data-foto="[Foto: rack de TV en un living]"><img src="assets/img/ejemplos/rack-tv.jpg" alt="Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+        <div class="linea__plano">
+          <span class="linea__para">Para tu casa</span>
+          <h3>Massone Home</h3>
+          <p>Rack de TV, vajillero, cajonera, mesa de luz y pequeña recepción. Sin instalación.</p>
+          <span class="linea__ir">Ver Massone Home <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="serie" aria-labelledby="serie-titulo">
+  <div class="envoltura serie__escena">
+    <div class="serie__texto">
+      <h2 id="serie-titulo">Una unidad tipo, repetida igual en todo el edificio.</h2>
+      <p>Dibujamos la cocina de la unidad tipo una vez. La máquina corta las mismas piezas para cada departamento, sin diferencias entre el primer piso y el último.</p>
+      <p class="serie__cuenta" aria-hidden="true"><b>48</b><span>cocinas iguales, de la misma placa</span></p>
+    </div>
+    <div>
+      <div class="fachada" role="img" aria-label="Fachada esquemática de un edificio de 48 unidades: cada una lleva la misma cocina">
+        <span class="unidad" style="--i:0"></span><span class="unidad" style="--i:1"></span><span class="unidad" style="--i:2"></span><span class="unidad" style="--i:3"></span><span class="unidad" style="--i:4"></span><span class="unidad" style="--i:5"></span><span class="unidad" style="--i:6"></span><span class="unidad" style="--i:7"></span><span class="unidad" style="--i:8"></span><span class="unidad" style="--i:9"></span><span class="unidad" style="--i:10"></span><span class="unidad" style="--i:11"></span><span class="unidad" style="--i:12"></span><span class="unidad" style="--i:13"></span><span class="unidad" style="--i:14"></span><span class="unidad" style="--i:15"></span><span class="unidad" style="--i:16"></span><span class="unidad" style="--i:17"></span><span class="unidad" style="--i:18"></span><span class="unidad" style="--i:19"></span><span class="unidad" style="--i:20"></span><span class="unidad" style="--i:21"></span><span class="unidad" style="--i:22"></span><span class="unidad" style="--i:23"></span><span class="unidad" style="--i:24"></span><span class="unidad" style="--i:25"></span><span class="unidad" style="--i:26"></span><span class="unidad" style="--i:27"></span><span class="unidad" style="--i:28"></span><span class="unidad" style="--i:29"></span><span class="unidad" style="--i:30"></span><span class="unidad" style="--i:31"></span><span class="unidad" style="--i:32"></span><span class="unidad" style="--i:33"></span><span class="unidad" style="--i:34"></span><span class="unidad" style="--i:35"></span><span class="unidad" style="--i:36"></span><span class="unidad" style="--i:37"></span><span class="unidad" style="--i:38"></span><span class="unidad" style="--i:39"></span><span class="unidad" style="--i:40"></span><span class="unidad" style="--i:41"></span><span class="unidad" style="--i:42"></span><span class="unidad" style="--i:43"></span><span class="unidad" style="--i:44"></span><span class="unidad" style="--i:45"></span><span class="unidad" style="--i:46"></span><span class="unidad" style="--i:47"></span>
       </div>
+      <p class="serie__pie">Ejemplo: edificio de 12 pisos con 4 unidades por piso. <span class="marcador">[cantidad por obra a confirmar]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="plazo-titulo">
+  <div class="envoltura">
+    <div class="cabeza">
+      <h2 id="plazo-titulo">Unos 15 días, de la medida a la entrega.</h2>
+      <p>Producimos en máquina y en volumen. Por eso tardamos unos 15 días desde el relevamiento, y no los 2 o 3 meses de una mueblería tradicional.</p>
+    </div>
+    <div class="plazo__barras" data-progreso="self" data-var="--e">
+      <div class="barra barra--massone">
+        <p class="barra__nombre">Massone<small>unos 15 días</small></p>
+        <div class="barra__pista" aria-hidden="true"><span class="barra__relleno"></span></div>
+      </div>
+      <div class="barra barra--trad">
+        <p class="barra__nombre">Mueblería tradicional<small>2 a 3 meses</small></p>
+        <div class="barra__pista" aria-hidden="true"><span class="barra__relleno"></span></div>
+      </div>
+    </div>
+    <div class="plazo__escala" aria-hidden="true"><span></span><ol><li>15</li><li>30</li><li>45</li><li>60</li><li>75</li><li>90 días</li></ol></div>
+    <p class="catalogo__nota"><span class="marcador">[plazo por tipo de pedido, a confirmar]</span></p>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-arriba" aria-labelledby="proceso-titulo">
+  <div class="envoltura">
+    <div class="cabeza">
+      <h2 id="proceso-titulo">Cómo se hace un mueble Massone.</h2>
+      <p>Cinco pasos, siempre en el mismo orden. La regla de cada paso se completa a medida que bajás.</p>
+    </div>
+    <ol class="proceso" data-progreso="self">
+      <li class="paso" style="--i:0">
+        <span class="paso__regla" aria-hidden="true"></span>
+        <span class="paso__num">1</span>
+        <h3>Relevamiento</h3>
+        <p>Vamos a la obra, a la oficina o a tu casa y tomamos las medidas. Si ya tenés planos o renders, arrancamos de ahí.</p>
+        <figure class="foto" data-entra data-foto="[Foto: relevamiento de medidas en una obra]"><img src="assets/img/ejemplos/relevamiento.jpg" alt="Medición con nivel láser en una obra, con un trabajador al fondo (foto de ejemplo)" width="1066" height="1600" loading="lazy" decoding="async"></figure>
+      </li>
+      <li class="paso" style="--i:1">
+        <span class="paso__regla" aria-hidden="true"></span>
+        <span class="paso__num">2</span>
+        <h3>Dibujo</h3>
+        <p>Dibujamos el mueble completo y lo despiezamos: de ese dibujo sale el programa que usa la máquina para cortar.</p>
+        <figure class="foto" data-entra style="--d:60ms" data-foto="[Foto: el mueble dibujado en pantalla, en el taller]"><img src="assets/img/ejemplos/diseno-pantalla.jpg" alt="Estación de diseño con dos monitores sobre un escritorio de madera (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      </li>
+      <li class="paso" style="--i:2">
+        <span class="paso__regla" aria-hidden="true"></span>
+        <span class="paso__num">3</span>
+        <h3>Corte CNC</h3>
+        <p>La CNC corta cada pieza de una placa de 183 × 260 cm. De esa placa salen las medidas de 60, 90, 120 y 180 cm.</p>
+        <figure class="foto" data-entra style="--d:120ms" data-foto="[Foto: la CNC de Massone cortando una placa]"><img src="assets/img/ejemplos/cnc-placa.jpg" alt="Router CNC cortando una placa de madera en el taller (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      </li>
+      <li class="paso" style="--i:3">
+        <span class="paso__regla" aria-hidden="true"></span>
+        <span class="paso__num">4</span>
+        <h3>Armado</h3>
+        <p>Pegamos los cantos y armamos. Los modulares y los placares se embalan desarmados, listos para armar con destornillador.</p>
+        <figure class="foto" data-entra style="--d:180ms" data-foto="[Foto: piezas canteadas apiladas en el taller]"><img src="assets/img/ejemplos/piezas-apiladas.jpg" alt="Placas y piezas de madera apiladas, con el canto a la vista (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      </li>
+      <li class="paso" style="--i:4">
+        <span class="paso__regla" aria-hidden="true"></span>
+        <span class="paso__num">5</span>
+        <h3>Entrega</h3>
+        <p>Entregamos el mueble terminado. En obra nueva y en empresas, lo colocamos. <span class="marcador">[zona de entrega a confirmar]</span></p>
+        <figure class="foto" data-entra style="--d:240ms" data-foto="[Foto: cocina colocada en una obra de Massone]"><img src="assets/img/ejemplos/cocina-colocada.jpg" alt="Cocina en U recién colocada en un departamento, con bajo mesada gris oscuro y estantes (foto de ejemplo)" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-arriba" aria-labelledby="taller-titulo">
+  <div class="envoltura taller">
+    <figure class="foto taller__foto" data-entra data-foto="[Foto: plano general del taller de Massone]"><img src="assets/img/ejemplos/taller-general.jpg" alt="Taller de muebles: plano general con máquinas de corte y canto y mesas de armado (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+    <div class="taller__datos">
+      <div>
+        <h2 id="taller-titulo">El plazo lo hacen las máquinas.</h2>
+        <p>Cada pieza sale cortada con la medida exacta del dibujo, y se puede repetir igual en todas las unidades de un edificio.</p>
+      </div>
+      <dl>
+        <div><dt>Corte</dt><dd>CNC <span class="marcador">[modelo a confirmar]</span></dd></div>
+        <div><dt>Canteado</dt><dd>Canteadora automática <span class="marcador">[a confirmar]</span></dd></div>
+        <div><dt>Material</dt><dd>Placa de 183 × 260 cm</dd></div>
+        <div><dt>Producción</dt><dd>Por pedido, sin stock</dd></div>
+      </dl>
+    </div>
+    <div class="taller__tira">
+      <figure class="foto" data-entra data-foto="[Foto: cabezal de la CNC fresando]"><img src="assets/img/ejemplos/cnc-cabezal.jpg" alt="Cabezal de una CNC fresando una pieza de madera, en primer plano (foto de ejemplo)" width="1066" height="1600" loading="lazy" decoding="async"></figure>
+      <figure class="foto" data-entra style="--d:60ms" data-foto="[Foto: canteadora del taller]"><img src="assets/img/ejemplos/canteadora.jpg" alt="Pieza de madera avanzando sobre rodillos en una máquina de canto (foto de ejemplo)" width="1600" height="920" loading="lazy" decoding="async"></figure>
+      <figure class="foto" data-entra style="--d:120ms" data-foto="[Foto: fresas de la CNC, la de la punta curva]"><img src="assets/img/ejemplos/fresa.jpg" alt="Fresas para router de madera en un soporte (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      <figure class="foto" data-entra style="--d:180ms" data-foto="[Foto: piezas recién cortadas sobre la placa]"><img src="assets/img/ejemplos/piezas-cortadas.jpg" alt="Piezas recién cortadas apiladas sobre la placa en la mesa de la CNC (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="cierre-titulo">
+  <div class="envoltura cierre__in">
+    <div>
+      <h2 id="cierre-titulo">¿Tenés una obra en planos?</h2>
+      <p>Mandanos los planos o renders y la cantidad de unidades. Te respondemos con la cotización por mail.</p>
+    </div>
+    <div class="cierre__acciones">
+      <a class="btn btn--claro" href="cotizacion.html?origen=edificios">Pedir cotización de obra</a>
+      <a class="btn btn--linea-clara" href="#" data-wa data-ico>Escribir por WhatsApp</a>
     </div>
   </div>
 </section>
 </main>
-<div data-zocalo></div>
-<script src="assets/js/datos.js" defer></script>
-<script src="assets/js/nucleo.js" defer></script>
-<script src="assets/js/components/interruptor.js" defer></script>
-<script src="assets/js/components/cajon.js" defer></script>
-<script src="assets/js/components/puerta.js" defer></script>
-<script src="assets/js/components/mueble.js" defer></script>
-<script src="assets/js/components/ficha.js" defer></script>
-<script src="assets/js/components/formulario.js" defer></script>
-<script src="assets/js/components/encabezado.js" defer></script>
-<script src="assets/js/components/zocalo.js" defer></script>
-<script src="assets/js/paginas.js" defer></script>
-<script src="assets/js/arranque.js" defer></script>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__modulos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pie__grilla">
+      <div>
+        <p class="pie__marca">Carpintería Massone</p>
+        <p>Muebles dibujados a medida y cortados en CNC a partir de placa. Fabricamos por pedido.</p>
+      </div>
+      <div>
+        <h2>Líneas</h2>
+        <ul>
+          <li><a href="edificios.html">Massone Obra</a></li>
+          <li><a href="empresarial.html">Empresarial</a></li>
+          <li><a href="modulares.html">Modulares y placares</a></li>
+          <li><a href="home.html">Massone Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="#" data-wa><span class="marcador" data-dato="whatsappVisible">[WhatsApp a confirmar]</span></a></li>
+          <li><a href="#" data-mail><span class="marcador" data-dato="mailVisible">[mail a confirmar]</span></a></li>
+          <li><span class="marcador" data-dato="horario">[horario a confirmar]</span></li>
+          <li><a href="cotizacion.html">Pedir cotización</a></li>
+          <li><a href="contacto.html">Todos los canales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>El sitio no cobra: cada pedido se confirma por WhatsApp o mail.</span>
+      <span>Propuesta 4 · fotos de ejemplo · <a href="hoja.html">Hoja de diseño</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/sitio.js"></script>
 </body>
 </html>

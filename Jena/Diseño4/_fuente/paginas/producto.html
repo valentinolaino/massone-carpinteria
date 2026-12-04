@@ -1,0 +1,75 @@
+---
+titulo: Ficha de producto
+seccion: ficha
+descripcion: Elegí medida, frente, manija, terminación y color, y consultá por WhatsApp o mail. El sitio no cobra.
+scripts: ficha
+clase: con-barra
+---
+<div class="envoltura ficha-cabeza">
+  <nav class="migas" aria-label="Estás en"><ol>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a id="miga-seccion" href="home.html">Massone Home</a></li>
+    <li aria-current="page" id="miga-producto">Mueble</li>
+  </ol></nav>
+
+  <div class="ficha">
+    <div class="ficha__galeria">
+      <figure class="foto ficha__foto" id="foto-principal"></figure>
+      <ul class="ficha__vistas" id="vistas" aria-label="Fotos"></ul>
+      <p class="ficha__pie-foto">Fotos de ejemplo: se reemplazan por fotos propias de Massone.</p>
+    </div>
+
+    <div class="ficha__resumen" id="resumen">
+      <h1 id="nombre">Mueble</h1>
+      <p id="texto"></p>
+      <div class="muestra" id="muestra" aria-live="polite">
+        <span class="muestra__chip" aria-hidden="true"></span>
+        <p><b id="muestra-titulo"></b><span id="muestra-sub"></span></p>
+      </div>
+      <p class="precio">Precio: <span class="marcador">[precio a confirmar]</span></p>
+      <div class="ficha__ir">
+        <a class="btn" href="#pedido">Consultar por este mueble</a>
+        <a class="enlace" href="#armado">Cambiar variantes</a>
+      </div>
+    </div>
+  </div>
+
+  <form class="armado" id="armado" aria-labelledby="armado-titulo" novalidate>
+    <h2 id="armado-titulo" class="sr">Variantes</h2>
+  </form>
+
+  <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido__ticket">
+      <h2 id="pedido-titulo">Tu pedido</h2>
+      <dl id="ticket"></dl>
+      <p class="nota-cobro">El sitio no cobra: precio, pago y entrega se confirman por WhatsApp o mail.</p>
+    </div>
+    <div class="pedido__envio">
+      <h2>Consultar</h2>
+      <div class="campo">
+        <label for="nombre-cliente">Tu nombre</label>
+        <input class="entrada" id="nombre-cliente" name="nombre" autocomplete="name" aria-describedby="nombre-error" required>
+        <p class="campo__error" id="nombre-error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="detalles">Detalles <span class="texto-2">(opcional)</span></label>
+        <textarea class="area" id="detalles" name="detalles" rows="4" aria-describedby="detalles-ayuda detalles-contador detalles-error" placeholder="Por ejemplo: lo quiero para un living de 3 metros."></textarea>
+        <div class="form__fila-pie">
+          <span class="campo__ayuda" id="detalles-ayuda">Hasta 40 palabras.</span>
+          <span class="contador" id="detalles-contador" aria-live="polite"></span>
+        </div>
+        <p class="campo__error" id="detalles-error" hidden></p>
+      </div>
+      <a class="btn" id="enviar-wa" href="#" target="_blank" rel="noopener" data-ico-wa>Consultar por WhatsApp</a>
+      <p class="alt">¿Preferís mail? <a id="enviar-mail" href="#">Mandar la consulta por mail</a>.</p>
+    </div>
+  </section>
+</div>
+
+<div class="barra-pedido" id="barra-pedido" data-oculta="true">
+  <div class="envoltura barra-pedido__in">
+    <p id="barra-texto"></p>
+    <a class="btn btn--chico" href="#pedido">Consultar</a>
+  </div>
+</div>
+<div class="seccion seccion--sin-arriba"></div>

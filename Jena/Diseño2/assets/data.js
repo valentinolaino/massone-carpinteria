@@ -27,7 +27,8 @@ window.MASSONE = {
       h: 50, d: 40, sizes: [60, 90, 120, 180], def: 120, zocalo: 8,
       frente: ["puertas", "cajones"], interno: true,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "rack de TV terminado, en living"
+      photo: "rack de TV terminado, en living",
+      img: "rack-tv", imgAlt: "Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)"
     },
     vajillero: {
       name: "Vajillero", section: "home", kind: "mid",
@@ -35,7 +36,8 @@ window.MASSONE = {
       h: 85, d: 45, sizes: [90, 120, 180], def: 120, zocalo: 8,
       frente: ["puertas", "cajones"], interno: true,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "vajillero en comedor"
+      photo: "vajillero en comedor",
+      img: "vajillero", imgAlt: "Vajillero de madera con puertas, en un comedor (foto de ejemplo)"
     },
     cajonera: {
       name: "Cajonera", section: "home", kind: "mid",
@@ -43,7 +45,8 @@ window.MASSONE = {
       h: 75, d: 45, sizes: [60, 90, 120], def: 90, zocalo: 8,
       frente: ["cajones"], interno: false,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "cajonera en dormitorio"
+      photo: "cajonera en dormitorio",
+      img: "cajonera", imgAlt: "Cajonera baja de frente liso gris en un dormitorio (foto de ejemplo)"
     },
     mesaluz: {
       name: "Mesa de luz", section: "home", kind: "small",
@@ -51,7 +54,8 @@ window.MASSONE = {
       h: 55, d: 40, sizes: [60], def: 60, zocalo: 6,
       frente: ["cajones", "puertas"], interno: true,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "par de mesas de luz junto a la cama"
+      photo: "par de mesas de luz junto a la cama",
+      img: "mesa-de-luz", imgAlt: "Mesa de luz de madera con cajón junto a una cama, con luz cálida (foto de ejemplo)"
     },
     recepcion: {
       name: "Pequeña recepción", section: "home", kind: "desk",
@@ -59,7 +63,8 @@ window.MASSONE = {
       h: 110, d: 60, sizes: [120, 180], def: 120, zocalo: 0,
       frente: [], interno: false,
       manija: [], term: ["recta", "curva"],
-      photo: "recepción en consultorio"
+      photo: "recepción en consultorio",
+      img: "recepcion-mostrador", imgAlt: "Mostrador de recepción chico con frente de madera acanalada (foto de ejemplo)"
     },
     modbajo: {
       name: "Módulo bajo", section: "modulares", kind: "mid",
@@ -67,7 +72,8 @@ window.MASSONE = {
       h: 85, d: 55, sizes: [60, 90, 120], def: 90, zocalo: 8,
       frente: ["puertas", "cajones"], interno: true,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "módulos bajos armados en línea"
+      photo: "módulos bajos armados en línea",
+      img: "modulos-bajos", imgAlt: "Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)"
     },
     columna: {
       name: "Módulo columna", section: "modulares", kind: "tall",
@@ -75,7 +81,8 @@ window.MASSONE = {
       h: 200, d: 55, sizes: [60, 90], def: 60, zocalo: 8,
       frente: ["puertas"], interno: true,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "módulo columna en lavadero"
+      photo: "módulo columna en lavadero",
+      img: "modulo-columna", imgAlt: "Módulos columna altos en grafito y madera, de piso a techo (foto de ejemplo)"
     },
     aereo: {
       name: "Módulo aéreo", section: "modulares", kind: "wall",
@@ -83,7 +90,8 @@ window.MASSONE = {
       h: 70, d: 35, sizes: [60, 90, 120], def: 90, zocalo: 0,
       frente: ["puertas"], interno: false,
       manija: ["vista", "oculta", "gola"], term: ["recta", "curva"],
-      photo: "módulos aéreos en cocina"
+      photo: "módulos aéreos en cocina",
+      img: "modulos-aereos", imgAlt: "Módulos aéreos blancos sin manija colgados sobre la mesada de una cocina (foto de ejemplo)"
     }
   },
 
