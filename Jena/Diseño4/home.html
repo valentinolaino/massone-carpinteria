@@ -1,110 +1,139 @@
-<!doctype html>
-<html lang="es-AR" data-terminacion="curva">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Massone Home · Muebles sueltos sin instalación · Carpintería Massone</title>
 <meta name="description" content="Rack de TV, vajillero, cajonera, mesa de luz y pequeña recepción. Muebles sueltos, sin instalación, fabricados por pedido.">
-<meta name="theme-color" content="#FAFAF8">
-<meta name="robots" content="noindex, nofollow"><!-- RF-15: sin publicar hasta que el cliente decida -->
-<script>try{var t=localStorage.getItem("massone-terminacion");if(t==="recta"||t==="curva")document.documentElement.dataset.terminacion=t}catch(e){}</script>
+<meta name="theme-color" content="#F2F1ED">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/piezas.css">
-<link rel="stylesheet" href="assets/css/estructura.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/sitio.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mov");</script>
 </head>
 <body data-seccion="home">
-<div data-encabezado></div>
-<main id="contenido" tabindex="-1">
-<div class="pared interior">
-  <section class="interior__casco" aria-labelledby="t-home">
-    <a class="interior__hoja" href="index.html" aria-hidden="true" tabindex="-1"></a>
-    <div class="interior__texto">
-      <h1 class="interior__titulo" id="t-home">Massone Home</h1>
-      <p class="bajada">Muebles sueltos para tu casa. Llegan terminados y se apoyan: no hace falta instalación. Elegí medida, frente, manija, terminación y color, y consultanos.</p>
-      <p class="acciones"><a class="boton boton--azul" href="#catalogo">Ver los muebles</a></p>
-    </div>
-    <div class="foto foto--lugar tono-living interior__foto" role="img" aria-label="Foto pendiente: rack de TV curvo en un living">
-      <span class="foto__etiqueta">[Foto: rack de TV curvo en un living, frente gris]</span>
-    </div>
-    <dl class="interior__estante">
-      <div class="interior__dato"><dt>Instalación</dt><dd>No hace falta</dd></div>
-      <div class="interior__dato"><dt>Fabricación</dt><dd>Por pedido, sin stock</dd></div>
-      <div class="interior__dato"><dt>Compra</dt><dd>Por WhatsApp o mail. El sitio no cobra.</dd></div>
-    </dl>
-  </section>
-</div>
-
-<section class="tramo pared catalogo" id="catalogo" aria-labelledby="t-cat">
-  <div class="encabezado-tramo encabezado-tramo--lado">
-    <h2 id="t-cat" class="titulo-seccion">Los muebles.</h2>
-    <p class="bajada">Dibujados a la misma escala y apoyados en el mismo piso, para que compares tamaños de un vistazo.</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="tope">
+  <div class="envoltura tope__in">
+    <a class="marca" href="index.html"><img src="assets/img/isotipo.png" alt="" width="240" height="154"><span>Carpintería Massone</span></a>
+    <nav class="nav" aria-label="Secciones"><ul><li><a href="edificios.html" data-seccion="obra">Massone Obra</a></li><li><a href="empresarial.html" data-seccion="empresarial">Empresarial</a></li><li><a href="modulares.html" data-seccion="modulares">Modulares y placares</a></li><li><a href="home.html" data-seccion="home">Massone Home</a></li></ul></nav>
+    <a class="btn btn--grafito btn--chico" href="cotizacion.html">Pedir cotización</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icono" aria-hidden="true"></span><span class="menu-btn__texto">Menú</span></button>
   </div>
-  <div class="casco" data-catalogo="home">
-    <template><h3 class="titulo-bloque">Todos se fabrican por pedido.</h3><p class="nota">Medidas estándar de 60, 90, 120 y 180 cm, que salen de la placa. Si buscás algo que no está acá, escribinos antes: puede que lo hagamos.</p><p class="acciones"><a class="boton boton--canto" href="contacto.html">Consultar otro mueble</a></p></template>
+</header>
+<nav class="menu" id="menu" aria-label="Menú" hidden>
+  <a class="menu__plano" href="edificios.html" data-seccion="obra">Massone Obra<small>Para constructoras</small></a><a class="menu__plano" href="empresarial.html" data-seccion="empresarial">Empresarial<small>Para empresas</small></a><a class="menu__plano" href="modulares.html" data-seccion="modulares">Modulares y placares<small>Para particulares y mayoristas</small></a><a class="menu__plano" href="home.html" data-seccion="home">Massone Home<small>Para tu casa</small></a>
+  <div class="menu__pie">
+    <a class="btn btn--grafito btn--ancho" href="cotizacion.html">Pedir cotización de obra</a>
+    <a href="contacto.html" data-seccion="contacto">Contacto</a>
+  </div>
+</nav>
+<main id="contenido">
+<section class="portal" aria-labelledby="portal-titulo">
+  <div class="envoltura portal__grilla">
+    <div class="portal__texto">
+      <h1 id="portal-titulo">Massone Home</h1>
+      <p class="bajada">Muebles sueltos para tu casa. Llegan terminados y se apoyan: no hace falta instalación. Elegí medida, frente, manija, terminación y color, y consultanos.</p>
+      <div class="portal__acciones">
+        <a class="btn" href="#catalogo">Ver los muebles</a>
+        <a class="enlace" href="#preguntas">Cómo se compra</a>
+      </div>
+    </div>
+    <div class="portal__compo">
+      <figure class="foto portal__foto" data-foto="[Foto: rack de TV de Massone en un living]"><img src="assets/img/ejemplos/rack-tv.jpg" alt="Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" width="1600" height="1067" fetchpriority="high" decoding="async"></figure>
+      <div class="portal__plano plano--minio" aria-hidden="true" style="border-bottom-left-radius: var(--fresa)"></div>
+      <div class="portal__plano portal__plano--abajo plano--ocre" aria-hidden="true"></div>
+    </div>
+    <dl class="franja">
+      <div><dt>Instalación</dt><dd>No hace falta</dd></div>
+      <div><dt>Fabricación</dt><dd>Por pedido, sin stock</dd></div>
+      <div><dt>Compra</dt><dd>Por WhatsApp o mail. El sitio no cobra.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="tramo tramo--pegado pared" aria-labelledby="t-preg">
-  <div class="proceso">
-    <div class="proceso__texto">
-      <h2 id="t-preg" class="titulo-seccion">Antes de consultar.</h2>
+<section class="seccion seccion--sin-arriba" id="catalogo" aria-labelledby="catalogo-titulo">
+  <div class="envoltura">
+    <div class="cabeza">
+      <h2 id="catalogo-titulo">Los muebles.</h2>
+      <p>La silueta de cada uno está dibujada a la misma escala, sobre el mismo piso: así comparás anchos y altos de un vistazo.</p>
     </div>
-    <div class="proceso__cajonera casco">
-      <div class="cajonera">
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Cómo se compra?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p>Armás el mueble en su ficha y tocás «Consultar por WhatsApp». Se abre el chat con todo lo que elegiste. Confirmamos precio y entrega por ahí. El sitio no cobra.</p></div></div></div>
+    <div class="catalogo" data-catalogo="home" data-orden="rack,vajillero,cajonera,mesaluz,recepcion">
+      <template>
+        <div class="mueble--plano">
+          <h3>¿Buscás otro mueble?</h3>
+          <p>Escribinos antes: puede que lo hagamos.</p>
+          <a class="btn btn--grafito btn--chico" href="#" data-wa="Hola, quiero consultar por un mueble que no está en el catálogo.">Consultar otro mueble</a>
         </div>
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Hacen envíos?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p><span class="dato">[Zonas y costo de envío a confirmar]</span></p></div></div></div>
-        </div>
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Puedo pedir otra medida?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p>Trabajamos con 60, 90, 120 y 180 cm porque salen enteras de la placa. Para otra medida, consultanos.</p></div></div></div>
-        </div>
-<div class="cajon" data-cajon>
-          <h3 class="cajon__titulo-h"><button type="button" class="cajon__frente">
-            <span class="gola gola--h" aria-hidden="true"></span>
-            <span class="cajon__nombre">¿Cuánto tarda?</span>
-            <span class="cajon__accion"><span class="cajon__accion-texto">Abrir</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
-          </button></h3>
-          <div class="cajon__caja"><div><div class="cajon__interior"><p>Unos 15 días desde que confirmás el pedido. <span class="dato">[a confirmar por mueble]</span></p></div></div></div>
-        </div>
-      </div>
+      </template>
+    </div>
+    <p class="catalogo__nota">Todos se fabrican por pedido, en medidas de 60, 90, 120 y 180 cm, que salen enteras de la placa.</p>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-arriba" id="preguntas" aria-labelledby="preguntas-titulo">
+  <div class="envoltura dos">
+    <h2 id="preguntas-titulo">Antes de consultar.</h2>
+    <div class="preguntas">
+      <details class="pregunta"><summary>¿Cómo se compra?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp">Armás el mueble en su ficha y tocás «Consultar por WhatsApp». Se abre el chat con todo lo que elegiste. Confirmamos precio y entrega por ahí. El sitio no cobra.</p></details>
+      <details class="pregunta"><summary>¿Hacen envíos?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp"><span class="marcador">[Zonas y costo de envío a confirmar]</span></p></details>
+      <details class="pregunta"><summary>¿Puedo pedir otra medida?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp">Trabajamos con 60, 90, 120 y 180 cm porque salen enteras de la placa. Para otra medida, consultanos.</p></details>
+      <details class="pregunta"><summary>¿Cuánto tarda?<span class="pregunta__signo" aria-hidden="true"></span></summary><p class="pregunta__resp">Unos 15 días desde que confirmás el pedido. <span class="marcador">[a confirmar por mueble]</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="cierre-titulo">
+  <div class="envoltura cierre__in">
+    <div>
+      <h2 id="cierre-titulo">¿Dudas con un mueble?</h2>
+      <p>Escribinos y te ayudamos a elegir la medida y la terminación.</p>
+    </div>
+    <div class="cierre__acciones">
+      <a class="btn btn--claro" href="#" data-wa="Hola, tengo una consulta sobre Massone Home." data-ico>Escribir por WhatsApp</a>
+      <a class="btn btn--linea-clara" href="#" data-mail="Consulta por Massone Home">Mandar un mail</a>
     </div>
   </div>
 </section>
 </main>
-<div data-zocalo></div>
-<script src="assets/js/datos.js" defer></script>
-<script src="assets/js/nucleo.js" defer></script>
-<script src="assets/js/components/interruptor.js" defer></script>
-<script src="assets/js/components/cajon.js" defer></script>
-<script src="assets/js/components/puerta.js" defer></script>
-<script src="assets/js/components/mueble.js" defer></script>
-<script src="assets/js/components/ficha.js" defer></script>
-<script src="assets/js/components/formulario.js" defer></script>
-<script src="assets/js/components/encabezado.js" defer></script>
-<script src="assets/js/components/zocalo.js" defer></script>
-<script src="assets/js/paginas.js" defer></script>
-<script src="assets/js/arranque.js" defer></script>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__modulos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pie__grilla">
+      <div>
+        <p class="pie__marca">Carpintería Massone</p>
+        <p>Muebles dibujados a medida y cortados en CNC a partir de placa. Fabricamos por pedido.</p>
+      </div>
+      <div>
+        <h2>Líneas</h2>
+        <ul>
+          <li><a href="edificios.html">Massone Obra</a></li>
+          <li><a href="empresarial.html">Empresarial</a></li>
+          <li><a href="modulares.html">Modulares y placares</a></li>
+          <li><a href="home.html">Massone Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="#" data-wa><span class="marcador" data-dato="whatsappVisible">[WhatsApp a confirmar]</span></a></li>
+          <li><a href="#" data-mail><span class="marcador" data-dato="mailVisible">[mail a confirmar]</span></a></li>
+          <li><span class="marcador" data-dato="horario">[horario a confirmar]</span></li>
+          <li><a href="cotizacion.html">Pedir cotización</a></li>
+          <li><a href="contacto.html">Todos los canales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>El sitio no cobra: cada pedido se confirma por WhatsApp o mail.</span>
+      <span>Propuesta 4 · fotos de ejemplo · <a href="hoja.html">Hoja de diseño</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/sitio.js"></script>
 </body>
 </html>

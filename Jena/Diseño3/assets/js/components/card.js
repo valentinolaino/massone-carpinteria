@@ -5,7 +5,7 @@ MS.listMedidas = (arr) => arr.length === 1 ? arr[0] + ' cm' : arr.slice(0, -1).j
 MS.productCard = function (p, size) {
   return '<li class="card' + (size === 'ancha' ? ' card--wide' : '') + '">' +
     '<a class="card__link" href="producto.html?p=' + p.id + '">' +
-      MS.photo(p.foto, p.tono, 'card__photo tip', 'role="img" aria-label="' + MS.esc(p.foto) + '"') +
+      MS.photo(p.foto, p.tono, 'card__photo tip', p.img ? '' : 'role="img" aria-label="' + MS.esc(p.foto) + '"', p) +
       '<span class="card__txt">' +
         '<span class="card__name">' + p.nombre + '</span>' +
         '<span class="card__desc">' + p.bajada + '</span>' +

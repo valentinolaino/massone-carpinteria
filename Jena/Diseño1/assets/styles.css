@@ -210,6 +210,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border-radius: 10px 2px 10px 2px; font-size: var(--fs-0); font-weight: 500; color: var(--slate); max-width: calc(100% - 28px);
 }
 .ph svg.ph-draw { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Foto de ejemplo dentro del lugar de foto: mismo contenedor, misma curva. Reemplazar el src por la foto real. */
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ph-sm { border-radius: var(--shape-curve-sm); }
 
 /* ---------- Cotas (dimension lines) ---------- */
@@ -222,13 +224,18 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .hero h1 { max-width: 12ch; }
 .hero .lead { margin-top: var(--s-3); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-4); }
-.placa { width: 100%; height: auto; overflow: visible; }
-.placa .board { fill: var(--mdf); stroke: var(--mdf-2); }
-.placa .piece { fill: none; stroke: var(--navy); stroke-width: 1.6; }
-.placa .piece-fill { fill: var(--paper); }
-.placa .waste { fill: url(#hatch); }
-.placa .piece-label { fill: var(--navy); font-family: var(--font); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.placa .tool { fill: var(--gold); }
+.hero-foto { margin: 0; }
+.hero-ph { aspect-ratio: 7 / 5; width: 100%; }
+/* Corte de apertura: la foto se descubre de izquierda a derecha y el filo dorado (la fresa) recorre el borde */
+.corte-on [data-corte] { clip-path: inset(0 100% 0 0); }
+.corte-on [data-corte] > img { scale: 1.06; }
+.corte-on [data-corte]::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -2px; background: var(--gold); opacity: 0; pointer-events: none;
+}
+.corte-on [data-corte].is-in { clip-path: inset(0 0 0 0); transition: clip-path 1150ms var(--ease-in-out) 120ms; }
+.corte-on [data-corte].is-in > img { scale: 1; transition: scale 1700ms var(--ease-out) 120ms; }
+.corte-on [data-corte].is-in::after { left: 100%; opacity: 0; transition: left 1150ms var(--ease-in-out) 120ms; animation: filo 1150ms linear 120ms both; }
+@keyframes filo { 0% { opacity: 0; } 8% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 .placa-caption { margin-top: 12px; font-size: var(--fs-0); color: var(--slate); }
 
 @media (max-width: 900px) {
@@ -379,7 +386,7 @@ a.block:focus-visible { outline-offset: 8px; border-radius: var(--r-curve-sm); }
 .compare article:last-child dl div { border-color: var(--line); }
 .compare dt { font-weight: 600; font-size: var(--fs-1); }
 .compare dd { margin: 0; font-size: var(--fs-1); color: var(--slate); }
-.compare svg { width: 100%; height: auto; max-height: 240px; }
+.compare .compare-foto { aspect-ratio: 16 / 10; width: 100%; border-radius: var(--shape-curve-sm); }
 @media (max-width: 860px) { .compare { grid-template-columns: 1fr; } .compare dl div { grid-template-columns: 1fr; gap: 2px; } }
 
 .callout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: var(--s-4); border: 1.5px solid var(--navy); border-radius: var(--shape-curve-sm); margin-top: var(--s-4); }
@@ -392,19 +399,16 @@ a.block:focus-visible { outline-offset: 8px; border-radius: var(--r-curve-sm); }
 .catalog-group + .catalog-group { margin-top: var(--s-5); }
 .catalog-group > h3 { font-size: var(--fs-4); margin-bottom: var(--s-3); }
 .card { display: grid; gap: 14px; text-decoration: none; align-content: start; }
-.card .card-draw {
-  background: var(--mdf); aspect-ratio: 5 / 4; display: grid; place-items: center; padding: 12% 10% 10%;
-  border-radius: var(--shape-curve-sm); position: relative; overflow: hidden;
-}
-.catalog .card:nth-child(3n+2) .card-draw { border-radius: var(--r-tip) var(--r-curve-sm) var(--r-tip) var(--r-curve-sm); }
-.card .card-draw svg { width: 100%; height: 100%; overflow: visible; transition: transform 240ms var(--ease-out); }
+.card .card-photo { aspect-ratio: 5 / 4; border-radius: var(--shape-curve-sm); }
+.catalog li:nth-child(3n+2) .card-photo { border-radius: var(--r-tip) var(--r-curve-sm) var(--r-tip) var(--r-curve-sm); }
+.card .card-photo > img { transition: scale 600ms var(--ease-out); }
 .card .card-tag { position: absolute; left: 14px; top: 14px; font-size: var(--fs-0); background: var(--paper); padding: 3px 9px; border-radius: 9px 2px 9px 2px; color: var(--slate); }
 .card h3 { font-size: var(--fs-3); }
 .card .card-meta { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: var(--fs-1); color: var(--slate); }
 .card .card-meta span:last-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
 .card p { margin: 0; font-size: var(--fs-1); color: var(--slate); }
 @media (hover: hover) and (pointer: fine) {
-  a.card:hover .card-draw svg { transform: translateY(-4px); }
+  a.card:hover .card-photo > img { scale: 1.035; }
   a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 }
 a.card:focus-visible { outline-offset: 6px; border-radius: var(--r-curve-sm); }
@@ -415,18 +419,21 @@ a.card:focus-visible { outline-offset: 6px; border-radius: var(--r-curve-sm); }
 .pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-block: var(--s-3) var(--s-6); align-items: start; }
 .pdp-media { position: sticky; top: 100px; display: grid; gap: 12px; }
 .stage {
-  background: var(--mdf); border-radius: var(--shape-curve); aspect-ratio: 5 / 4; display: grid; place-items: center; padding: 8% 7% 6%; position: relative;
+  background: var(--mdf); border-radius: var(--shape-curve); aspect-ratio: 5 / 4; position: relative; overflow: hidden;
 }
-.stage svg { width: 100%; height: 100%; overflow: visible; }
-.stage .stage-svg { transition: opacity 160ms ease, transform 160ms var(--ease-out); }
-.stage .stage-svg[data-changing="true"] { opacity: 0.35; transform: scale(0.99); }
-.stage-note { position: absolute; left: 18px; bottom: 16px; font-size: var(--fs-0); color: var(--slate); background: var(--paper); padding: 4px 10px; border-radius: 10px 2px 10px 2px; }
+.stage-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 140ms ease; }
+.stage-photo[data-changing="true"] { opacity: 0; }
+.stage-note { z-index: 1; position: absolute; left: 18px; bottom: 16px; font-size: var(--fs-0); color: var(--slate); background: var(--paper); padding: 4px 10px; border-radius: 10px 2px 10px 2px; }
 .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .thumbs button {
   border: 1.5px solid transparent; background: var(--mdf); border-radius: 14px 3px 14px 3px; aspect-ratio: 4/3; padding: 8px; cursor: pointer;
   font-size: var(--fs-0); color: var(--slate); display: grid; place-items: end start; text-align: left; transition: transform 160ms var(--ease-out);
 }
 .thumbs button:active { transform: scale(0.97); }
+.thumbs button { position: relative; overflow: hidden; }
+.thumbs .thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumbs button span { position: relative; }
+.thumbs button:has(.thumb-img) span { background: var(--paper); padding: 2px 8px; border-radius: 8px 2px 8px 2px; }
 .thumbs button[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); font-weight: 600; }
 
 .pdp-info h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem); }
@@ -642,17 +649,17 @@ a.card:focus-visible { outline-offset: 6px; border-radius: var(--r-curve-sm); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .btn:active, .chip input:active + span, .thumbs button:active { transform: none; }
   .drawer, .drawer[data-open="true"] { transform: none; transition: opacity 160ms ease, visibility 0s; }
-  .stage .stage-svg[data-changing="true"] { transform: none; }
-  a.card:hover .card-draw svg, a.block:hover .block-link svg { transform: none; }
+  .corte-on [data-corte], .corte-on [data-corte] > img { clip-path: none; scale: 1; }
+  .corte-on [data-corte]::after { display: none; }
+  a.card:hover .card-photo > img { scale: 1; }
+  a.block:hover .block-link svg { transform: none; }
+  .stage-photo { transition: none; }
 }
 
 /* Contacto: tarjeta de obras */
 .contact-obra { border-radius: var(--r-curve-sm) var(--r-tip) var(--r-curve-sm) var(--r-tip); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Escenario del dibujo: el SVG se acomoda al área, sin empujar el contenedor */
-.stage { display: block; }
-.stage .stage-svg { position: absolute; inset: 7% 6% 13% 6%; width: auto !important; height: auto !important; }
 
 /* ==========================================================================
    Pasada Impeccable (crítica v1)
@@ -666,14 +673,9 @@ a.card:focus-visible { outline-offset: 6px; border-radius: var(--r-curve-sm); }
 /* Ficha: precio no compite con el título; miniaturas más bajas */
 .price strong { font-size: var(--fs-3); }
 .thumbs button { aspect-ratio: 5 / 2; }
-.stage[data-low="true"] { aspect-ratio: 16 / 10; }
-/* Tarjetas: el dibujo se acomoda al área sin desbordar (muebles altos) */
-.card .card-draw { display: block; }
-.card .card-draw svg { position: absolute; inset: 14% 8% 6% 8%; width: auto; height: auto; }
 /* Obras: los marcadores no se parten en bloques */
 .refs figcaption span { display: inline; }
 .refs figcaption > span { display: block; }
-.card .card-draw svg { inset: auto; left: 8%; top: 15%; width: 84%; height: 79%; }
 /* Contacto: sin bloque azul grande (al cliente no le gustan los fondos azules) */
 .contact-main { background: var(--mdf); color: var(--navy); }
 .contact-main h2, .contact-main .big { color: var(--navy); }

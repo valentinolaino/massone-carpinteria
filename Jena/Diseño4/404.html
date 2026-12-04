@@ -1,51 +1,86 @@
-<!doctype html>
-<html lang="es-AR" data-terminacion="curva">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Página no encontrada · Carpintería Massone</title>
-<meta name="description" content="Esta página no existe. Elegí una de las cuatro secciones.">
-<meta name="theme-color" content="#FAFAF8">
-<meta name="robots" content="noindex, nofollow"><!-- RF-15: sin publicar hasta que el cliente decida -->
-<script>try{var t=localStorage.getItem("massone-terminacion");if(t==="recta"||t==="curva")document.documentElement.dataset.terminacion=t}catch(e){}</script>
+<meta name="description" content="Esta página no existe. Elegí una de las cuatro líneas.">
+<meta name="theme-color" content="#F2F1ED">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/piezas.css">
-<link rel="stylesheet" href="assets/css/estructura.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/sitio.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mov");</script>
 </head>
 <body data-seccion="404">
-<div data-encabezado></div>
-<main id="contenido" tabindex="-1">
-<div class="pared">
-  <section class="falta" aria-labelledby="t-404">
-    <div class="falta__texto">
-      <h1 id="t-404" class="titulo-seccion">A este mueble le falta un módulo.</h1>
-      <p class="bajada">La página que buscás no está: puede que el enlace esté mal escrito o que la hayamos movido. Abrí una de las cuatro puertas.</p>
-      <p class="acciones"><a class="boton boton--canto" href="index.html">Ir a la portada</a> <a class="enlace" href="contacto.html">Contacto</a></p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="tope">
+  <div class="envoltura tope__in">
+    <a class="marca" href="index.html"><img src="assets/img/isotipo.png" alt="" width="240" height="154"><span>Carpintería Massone</span></a>
+    <nav class="nav" aria-label="Secciones"><ul><li><a href="edificios.html" data-seccion="obra">Massone Obra</a></li><li><a href="empresarial.html" data-seccion="empresarial">Empresarial</a></li><li><a href="modulares.html" data-seccion="modulares">Modulares y placares</a></li><li><a href="home.html" data-seccion="home">Massone Home</a></li></ul></nav>
+    <a class="btn btn--grafito btn--chico" href="cotizacion.html">Pedir cotización</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icono" aria-hidden="true"></span><span class="menu-btn__texto">Menú</span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menú" hidden>
+  <a class="menu__plano" href="edificios.html" data-seccion="obra">Massone Obra<small>Para constructoras</small></a><a class="menu__plano" href="empresarial.html" data-seccion="empresarial">Empresarial<small>Para empresas</small></a><a class="menu__plano" href="modulares.html" data-seccion="modulares">Modulares y placares<small>Para particulares y mayoristas</small></a><a class="menu__plano" href="home.html" data-seccion="home">Massone Home<small>Para tu casa</small></a>
+  <div class="menu__pie">
+    <a class="btn btn--grafito btn--ancho" href="cotizacion.html">Pedir cotización de obra</a>
+    <a href="contacto.html" data-seccion="contacto">Contacto</a>
+  </div>
+</nav>
+<main id="contenido">
+<section class="aviso-pagina" aria-labelledby="aviso-titulo">
+  <div class="envoltura aviso-pagina__grilla">
+    <div>
+      <h1 id="aviso-titulo">A este mueble le falta un módulo.</h1>
+      <p>La página que buscás no está: puede que el enlace esté mal escrito o que la hayamos movido. Elegí una de las cuatro líneas o volvé a la portada.</p>
+      <div class="hero__acciones">
+        <a class="btn" href="index.html">Ir a la portada</a>
+        <a class="enlace" href="contacto.html">Contacto</a>
+      </div>
     </div>
-    <div class="falta__mueble">
-      <div class="casco"><nav class="casco__frentes" aria-label="Secciones" data-falta></nav></div>
-      <div class="frente__zocalo" aria-hidden="true"></div>
-    </div>
-  </section>
-</div>
+    <div class="hueco-compo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
 </main>
-<div data-zocalo></div>
-<script src="assets/js/datos.js" defer></script>
-<script src="assets/js/nucleo.js" defer></script>
-<script src="assets/js/components/interruptor.js" defer></script>
-<script src="assets/js/components/cajon.js" defer></script>
-<script src="assets/js/components/puerta.js" defer></script>
-<script src="assets/js/components/mueble.js" defer></script>
-<script src="assets/js/components/ficha.js" defer></script>
-<script src="assets/js/components/formulario.js" defer></script>
-<script src="assets/js/components/encabezado.js" defer></script>
-<script src="assets/js/components/zocalo.js" defer></script>
-<script src="assets/js/paginas.js" defer></script>
-<script src="assets/js/arranque.js" defer></script>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__modulos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pie__grilla">
+      <div>
+        <p class="pie__marca">Carpintería Massone</p>
+        <p>Muebles dibujados a medida y cortados en CNC a partir de placa. Fabricamos por pedido.</p>
+      </div>
+      <div>
+        <h2>Líneas</h2>
+        <ul>
+          <li><a href="edificios.html">Massone Obra</a></li>
+          <li><a href="empresarial.html">Empresarial</a></li>
+          <li><a href="modulares.html">Modulares y placares</a></li>
+          <li><a href="home.html">Massone Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="#" data-wa><span class="marcador" data-dato="whatsappVisible">[WhatsApp a confirmar]</span></a></li>
+          <li><a href="#" data-mail><span class="marcador" data-dato="mailVisible">[mail a confirmar]</span></a></li>
+          <li><span class="marcador" data-dato="horario">[horario a confirmar]</span></li>
+          <li><a href="cotizacion.html">Pedir cotización</a></li>
+          <li><a href="contacto.html">Todos los canales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>El sitio no cobra: cada pedido se confirma por WhatsApp o mail.</span>
+      <span>Propuesta 4 · fotos de ejemplo · <a href="hoja.html">Hoja de diseño</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/sitio.js"></script>
 </body>
 </html>

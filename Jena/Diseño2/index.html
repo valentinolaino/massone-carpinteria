@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="icon" href="assets/isotipo.png">
+<script>/* Revelado de fotos: se prepara antes de pintar para que no parpadee */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("revela-on");</script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Ir al contenido</a>
@@ -28,20 +30,10 @@
             <a class="btn btn--line" href="home.html">Ver Massone Home</a>
           </div>
         </div>
-        <figure class="pf" data-autoplay="yes" data-view="plan">
-          <div class="pf-stage">
-            <div class="pf-plan" data-draw="product" data-product="rack" data-views="yes"
-                 data-opts='{"w":180,"frente":"puertas","manija":"gola","term":"curva","color":"lino"}'
-                 data-label="Plano de un rack de TV de 180 cm de ancho, 50 de alto y 40 de profundidad, con puertas, gola y terminación curva"></div>
-            <div class="pf-photo"><div class="ph" role="img" aria-label="Lugar para la foto del rack de TV terminado"><span>[Foto: el mismo rack de 180 cm, terminado]</span></div></div>
-            <div class="pf-cut" aria-hidden="true"></div>
-          </div>
-          <figcaption class="pf-caption">
-            <div class="pf-toggle" role="group" aria-label="Ver como">
-              <button type="button" data-view="plan" aria-pressed="true">Plano</button>
-              <button type="button" data-view="photo" aria-pressed="false">Foto</button>
-            </div>
-            <dl class="cajetin" aria-label="Rótulo del plano">
+        <figure class="hero-foto">
+          <div class="ph ph--block" data-revela data-foto="[Foto: rack de TV de 180 cm, terminado, en un living]" data-revela><img src="assets/img/ejemplos/rack-tv.jpg" alt="Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" width="1600" height="1067" decoding="async" fetchpriority="high"></div>
+          <figcaption class="hero-foto__pie">
+            <dl class="cajetin" aria-label="Rótulo del mueble">
               <div><dt>Lámina</dt><dd>01</dd></div>
               <div class="c-title"><dt>Mueble</dt><dd>Rack de TV</dd></div>
               <div><dt>Medidas (cm)</dt><dd>180 × 50 × 40</dd></div>
@@ -62,11 +54,8 @@
         <span class="num xsmall muted">Lámina 02</span>
       </div>
       <div class="lam-grid">
-        <div class="ph ph--block" role="img" aria-label="Lugar para la foto de una cocina de departamento terminada"><span>[Foto: cocina de departamento terminada · edificio o dirección a confirmar]</span></div>
-        <div class="lam-plan">
-          <div data-draw="kitchen" style="flex:1; min-height:220px" data-label="Plano de cocina de departamento: cuatro módulos bajos con mesada y cuatro aéreos"></div>
-          <p>Cocina tipo de departamento: bajo mesada y aéreos, repetidos en cada unidad.</p>
-        </div>
+        <div class="ph ph--block" data-revela data-foto="[Foto: cocina de departamento terminada · edificio o dirección a confirmar]"><img src="assets/img/ejemplos/cocina-departamento.jpg" alt="Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        <figure class="lam-side"><div class="ph ph--block" data-foto="[Foto: cocina tipo de departamento, bajo mesada y aéreos]" data-revela style="--d: 140ms"><img src="assets/img/ejemplos/cocina-unidad-tipo.jpg" alt="Cocina de unidad tipo con bajo mesada y alacenas blancas (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption>Cocina tipo de departamento: bajo mesada y aéreos, repetidos en cada unidad.</figcaption></figure>
       </div>
       <div class="lam-text">
         <p class="measure">Cocinas, placares y vestidores para todas las unidades de un edificio, con colocación definitiva en obra. Trabajamos con la constructora desde el plano.</p>
@@ -84,12 +73,8 @@
         <span class="num xsmall muted">Lámina 03</span>
       </div>
       <div class="lam-grid">
-        <div class="ph ph--block" role="img" aria-label="Lugar para la foto de una recepción corporativa"><span>[Foto: recepción corporativa terminada]</span></div>
-        <div class="lam-plan">
-          <div data-draw="product" data-product="recepcion" data-side="no" style="flex:1; min-height:200px"
-               data-opts='{"w":180,"term":"curva","color":"blanco"}' data-label="Plano de un mostrador de recepción de 180 cm de ancho y 110 de alto"></div>
-          <p>Mostrador de recepción de 180 cm, con terminación curva.</p>
-        </div>
+        <div class="ph ph--block" data-revela data-foto="[Foto: recepción corporativa terminada]"><img src="assets/img/ejemplos/recepcion-corporativa.jpg" alt="Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)" width="1600" height="1200" loading="lazy" decoding="async"></div>
+        <figure class="lam-side"><div class="ph ph--block" data-foto="[Foto: mostrador de recepción a medida]" data-revela style="--d: 140ms"><img src="assets/img/ejemplos/recepcion-mostrador.jpg" alt="Mostrador de recepción chico con frente de madera acanalada (foto de ejemplo)" width="1600" height="970" loading="lazy" decoding="async"></div><figcaption>Mostrador de recepción a medida del espacio.</figcaption></figure>
       </div>
       <div class="lam-text">
         <p class="measure">Recepciones, puestos de trabajo, coffee point y phone booth. Lo dibujamos con tu equipo y lo instalamos.</p>
@@ -107,11 +92,8 @@
         <span class="num xsmall muted">Lámina 04</span>
       </div>
       <div class="lam-grid">
-        <div class="ph ph--block" role="img" aria-label="Lugar para la foto de un placar armado en un dormitorio"><span>[Foto: placar armado en dormitorio]</span></div>
-        <div class="lam-plan">
-          <div data-draw="placar" style="flex:1; min-height:240px"></div>
-          <p>El placar se hace a la medida del vano. El modular se arma con módulos estándar.</p>
-        </div>
+        <div class="ph ph--block" data-revela data-foto="[Foto: placar armado en dormitorio]"><img src="assets/img/ejemplos/placar-dormitorio.jpg" alt="Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)" width="1199" height="1600" loading="lazy" decoding="async"></div>
+        <figure class="lam-side"><div class="ph ph--block" data-foto="[Foto: módulos estándar combinados en línea]" data-revela style="--d: 140ms"><img src="assets/img/ejemplos/modulos-bajos.jpg" alt="Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption>El placar se hace a la medida del vano. El modular se arma con módulos estándar.</figcaption></figure>
       </div>
       <div class="lam-text">
         <p class="measure">Módulos de 60, 90 y 120 cm, y placares a la medida de tu vano. Te llegan desarmados y se arman con destornillador.</p>
@@ -129,12 +111,8 @@
         <span class="num xsmall muted">Lámina 05</span>
       </div>
       <div class="lam-grid">
-        <div class="ph ph--block" role="img" aria-label="Lugar para la foto de un vajillero en un comedor"><span>[Foto: vajillero en comedor]</span></div>
-        <div class="lam-plan">
-          <div data-draw="product" data-product="vajillero" data-side="no" style="flex:1; min-height:200px"
-               data-opts='{"w":120,"frente":"cajones","manija":"oculta","term":"recta","color":"roble"}' data-label="Plano de un vajillero de 120 cm con cajones y manija oculta"></div>
-          <p>Vajillero de 120 cm, cajones con manija oculta.</p>
-        </div>
+        <div class="ph ph--block" data-revela data-foto="[Foto: vajillero en comedor]"><img src="assets/img/ejemplos/vajillero.jpg" alt="Vajillero de madera con puertas, en un comedor (foto de ejemplo)" width="1280" height="1600" loading="lazy" decoding="async"></div>
+        <figure class="lam-side"><div class="ph ph--block" data-foto="[Foto: mesa de luz junto a la cama]" data-revela style="--d: 140ms"><img src="assets/img/ejemplos/mesa-de-luz.jpg" alt="Mesa de luz de madera con cajón junto a una cama, con luz cálida (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption>Mesa de luz con cajón, otro mueble del catálogo.</figcaption></figure>
       </div>
       <div class="lam-text">
         <p class="measure">Rack de TV, vajillero, cajonera, mesa de luz y pequeña recepción. Elegís medida, frente, manija, terminación y color, y lo consultás por WhatsApp.</p>
@@ -179,7 +157,7 @@
         </div>
         <p class="xsmall muted">Misma escala para las dos líneas. El plazo de Massone corre desde el relevamiento. <span class="tbd">[confirmar plazo por tipo de pedido]</span></p>
       </div>
-      <div class="ph ph--block" role="img" aria-label="Lugar para la foto de la máquina CNC cortando una placa"><span>[Foto: CNC cortando placa en el taller]</span></div>
+      <div class="ph ph--block" data-revela data-foto="[Foto: CNC cortando placa en el taller]"><img src="assets/img/ejemplos/cnc-placa.jpg" alt="Router CNC cortando una placa de madera en el taller (foto de ejemplo)" width="1600" height="1067" loading="lazy" decoding="async"></div>
       </div>
     </section>
 

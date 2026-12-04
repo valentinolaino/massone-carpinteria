@@ -1,59 +1,55 @@
-/* Datos del prototipo. Solo lo que figura en el plan de trabajo.
-   Lo demás va como [dato a confirmar]. En Astro esto pasa a content collections. */
+/* Datos del prototipo. Lo que no está confirmado va como [dato a confirmar]. */
 window.M = window.M || {};
 
 M.contacto = {
-  // Teléfono, mail e Instagram nuevos: los crea el cliente. NO usar los del logo.
-  whatsapp: "5490000000000",           // [WhatsApp a confirmar]
+  // Teléfono, mail e Instagram nuevos: los crea el cliente. No usar los del logo viejo.
+  whatsapp: "5490000000000",
   whatsappVisible: "[WhatsApp a confirmar]",
-  mail: "consultas@dominio-a-confirmar.com.ar", // [mail a confirmar]
+  mail: "consultas@dominio-a-confirmar.com.ar",
   mailVisible: "[mail a confirmar]",
   horario: "[horario a confirmar]",
   instagram: "[Instagram a confirmar]",
   taller: "[dirección del taller a confirmar]",
 };
 
-/* Las cuatro secciones = las cuatro puertas del frente.
-   Ancho en cm = peso comercial. Suman 450 cm = 15 unidades de grilla. */
+/* Las cuatro líneas. `modulos` = ancho del plano en la grilla de 30 cm de la portada. */
 M.secciones = [
-  {
-    id: "edificios", nombre: "Obra nueva", href: "edificios.html", ancho: 180, bisagra: "izq",
-    texto: "Muebles para las unidades de un edificio, colocados en obra.",
-    hueco: ["Cocinas", "Placares", "Vestidores"],
-    foto: "[Foto: cocina de departamento terminada, edificio a confirmar]", tono: "tono-cocina",
-  },
-  {
-    id: "modulares", nombre: "Modulares y placares", href: "modulares.html", ancho: 120, bisagra: "der",
-    texto: "Módulos estándar y placares a la medida de tu vano. Llegan desarmados.",
-    hueco: ["Placar a medida", "Módulos de 60 a 180 cm"],
-    foto: "[Foto: placar armado en dormitorio]", tono: "tono-placar",
-  },
-  {
-    id: "home", nombre: "Massone Home", href: "home.html", ancho: 90, bisagra: "izq",
-    texto: "Muebles sueltos para tu casa, sin instalación.",
-    hueco: ["Rack de TV", "Vajillero", "Cajonera"],
-    foto: "[Foto: rack de TV curvo en un living]", tono: "tono-living",
-  },
-  {
-    id: "empresarial", nombre: "Empre­sarial", href: "empresarial.html", ancho: 60, bisagra: "der",
-    texto: "Oficinas y recepciones, con instalación.",
-    hueco: ["Recepción", "Coffee point"],
-    foto: "[Foto: recepción corporativa]", tono: "tono-oficina",
-  },
+  { id: "obra", nombre: "Massone Obra", href: "edificios.html", para: "Para constructoras",
+    texto: "Cocinas, placares y vestidores para todas las unidades de un edificio, colocados en obra.",
+    img: "cocina-departamento", foto: "[Foto: cocina de departamento terminada, edificio a confirmar]",
+    imgAlt: "Cocina de departamento terminada, con muebles blancos en L y ventana con luz natural (foto de ejemplo)" },
+  { id: "empresarial", nombre: "Empresarial", href: "empresarial.html", para: "Para empresas",
+    texto: "Recepciones, puestos de trabajo, coffee point y phone booth, con instalación.",
+    img: "recepcion-corporativa", foto: "[Foto: recepción corporativa con mostrador]",
+    imgAlt: "Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)" },
+  { id: "modulares", nombre: "Modulares y placares", href: "modulares.html", para: "Para particulares y mayoristas",
+    texto: "Placares a la medida de tu vano y módulos de 60 a 180 cm. Llegan desarmados.",
+    img: "placar-dormitorio", foto: "[Foto: placar armado en dormitorio]",
+    imgAlt: "Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)" },
+  { id: "home", nombre: "Massone Home", href: "home.html", para: "Para tu casa",
+    texto: "Rack de TV, vajillero, cajonera, mesa de luz y pequeña recepción. Sin instalación.",
+    img: "rack-tv", foto: "[Foto: rack de TV en un living]",
+    imgAlt: "Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)" },
 ];
 
-/* Colores de melamina. [colores reales a confirmar]
-   `curva: false` = no admite terminación curva. */
+/* Colores de placa. [colores reales a confirmar]. `curva: false` = no admite la punta curva. */
 M.colores = {
-  blanco:  { nombre: "Blanco",    hex: "#FAFAF8", canto: "#D3D6D2", curva: true },
-  gris:    { nombre: "Gris humo", hex: "#C8CBCB", canto: "#B2B6B6", curva: true },
-  grafito: { nombre: "Grafito",   hex: "#4E5257", canto: "#3E4247", curva: true },
-  roble:   { nombre: "Roble",     hex: "#C6A273", canto: "#B08C5E", curva: false, veta: true },
+  blanco:  { nombre: "Blanco",    hex: "#F7F7F4", curva: true },
+  gris:    { nombre: "Gris humo", hex: "#BFC2C1", curva: true },
+  grafito: { nombre: "Grafito",   hex: "#4A4E53", curva: true },
+  roble:   { nombre: "Roble",     hex: "#C29A6A", curva: false, veta: true },
 };
-M.motivoSinCurva = "La melamina con veta no admite la punta curva: al fresar la esquina a 45° la veta se corta y la unión se nota.";
+M.motivoSinCurva = "La placa con veta no admite la punta curva: al fresar la esquina a 45° la veta se corta y la unión se nota.";
 
-/* Catálogo. Variantes por mueble: el cliente define cuáles aplican (RF-09).
-   Alturas y profundidades: [especificaciones técnicas a confirmar]. */
+M.frentes = { puertas: "Puertas", cajones: "Cajones" };
+M.manijas = {
+  vista:  { nombre: "Vista", texto: "Tirador a la vista" },
+  oculta: { nombre: "Oculta", texto: "Calado en el canto" },
+  gola:   { nombre: "Gola", texto: "Perfil corrido, frente liso" },
+};
+M.medidasEstandar = [60, 90, 120, 180];
+
+/* Catálogo. Cada mueble define qué variantes aplica. Alturas y profundidades: [a confirmar]. */
 M.productos = {
   rack: {
     nombre: "Rack de TV", seccion: "home", alto: 50, prof: 40,
@@ -64,6 +60,7 @@ M.productos = {
     cajonInterno: false,
     texto: "Mueble bajo para el living. Va apoyado, sin instalación.",
     foto: "[Foto: rack de TV de 180 cm, frente gris, terminación curva]",
+    img: "rack-tv", imgAlt: "Rack de TV bajo y blanco con puertas lisas en un living luminoso (foto de ejemplo)",
   },
   vajillero: {
     nombre: "Vajillero", seccion: "home", alto: 180, prof: 40,
@@ -74,6 +71,7 @@ M.productos = {
     cajonInterno: true,
     texto: "Mueble alto con estantes. Va apoyado, sin instalación.",
     foto: "[Foto: vajillero curvo, frente gris]",
+    img: "vajillero", imgAlt: "Vajillero de madera con puertas, en un comedor (foto de ejemplo)",
   },
   cajonera: {
     nombre: "Cajonera", seccion: "home", alto: 80, prof: 45,
@@ -84,6 +82,7 @@ M.productos = {
     cajonInterno: false,
     texto: "Cajones con corredera de cierre suave [herrajes a confirmar].",
     foto: "[Foto: cajonera de 90 cm, frente grafito]",
+    img: "cajonera", imgAlt: "Cajonera baja de frente liso gris en un dormitorio (foto de ejemplo)",
   },
   mesaluz: {
     nombre: "Mesa de luz", seccion: "home", alto: 55, prof: 40,
@@ -94,6 +93,7 @@ M.productos = {
     cajonInterno: true,
     texto: "Mesa de luz de 60 cm con cajones o puerta.",
     foto: "[Foto: mesa de luz junto a la cama, frente blanco]",
+    img: "mesa-de-luz", imgAlt: "Mesa de luz de madera con cajón junto a una cama, con luz cálida (foto de ejemplo)",
   },
   recepcion: {
     nombre: "Pequeña recepción", seccion: "home", alto: 110, prof: 60,
@@ -104,6 +104,7 @@ M.productos = {
     cajonInterno: true,
     texto: "Mostrador chico para consultorios, estudios y locales. Va apoyado.",
     foto: "[Foto: pequeña recepción con frente curvo]",
+    img: "recepcion-mostrador", imgAlt: "Mostrador de recepción chico con frente de madera acanalada (foto de ejemplo)",
   },
   bajo: {
     nombre: "Módulo bajo", seccion: "modulares", alto: 85, prof: 55,
@@ -114,6 +115,7 @@ M.productos = {
     cajonInterno: true,
     texto: "Módulo estándar bajo. Se combina con otros módulos y llega desarmado.",
     foto: "[Foto: módulos bajos combinados en una pared]",
+    img: "modulos-bajos", imgAlt: "Módulos bajos combinados en línea, con puertas, cajones y mesada de madera (foto de ejemplo)",
   },
   alto: {
     nombre: "Módulo alto", seccion: "modulares", alto: 200, prof: 55,
@@ -124,19 +126,29 @@ M.productos = {
     cajonInterno: true,
     texto: "Módulo estándar alto con estantes y barral. Llega desarmado.",
     foto: "[Foto: módulos altos en dormitorio]",
+    img: "modulos-dormitorio", imgAlt: "Módulos altos de guardado en gris claro en un dormitorio, con banco tapizado (foto de ejemplo)",
   },
   placar: {
     nombre: "Placar a medida", seccion: "modulares", alto: 240, prof: 60,
     aMedida: true, vano: { ancho: 210, alto: 240, prof: 60 },
     limites: { ancho: [60, 400], alto: [180, 280], prof: [40, 70] }, // [a confirmar]
-    frentes: ["puertas"], frente: "puertas",
+    frentes: ["puertas"], frente: "puertas", sinFrente: { cajones: "El placar lleva puertas: los cajones van adentro, como cajón interno." },
     manijas: ["vista", "oculta", "gola"], manija: "gola",
     colores: ["blanco", "gris", "grafito", "roble"], color: "blanco",
     cajonInterno: true,
     texto: "Se fabrica a la medida de tu vano y llega desarmado, para armar con destornillador.",
     foto: "[Foto: placar a medida dentro de un vano, puertas cerradas]",
+    img: "placar-dormitorio", imgAlt: "Placar empotrado blanco de piso a techo en un dormitorio, con puertas cerradas (foto de ejemplo)",
   },
 };
 
-M.limitePalabras = 40;   // campo de detalles en la ficha (RF-10)
+/* Fotos de detalle de la ficha (comunes a todos los muebles). */
+M.detalles = [
+  { id: "curva", nombre: "Punta curva", img: "canto-curvo", foto: "[Foto: detalle de la punta curva fresada]",
+    imgAlt: "Detalle de la terminación curva en la esquina de un mueble de madera oscura (foto de ejemplo)" },
+  { id: "gola", nombre: "Manija gola", img: "frente-gola", foto: "[Foto: frente con manija gola]",
+    imgAlt: "Frentes de cocina lisos sin manijas, abiertos con gola (foto de ejemplo)" },
+];
+
+M.limitePalabras = 40;     // detalles de la ficha (RF-10)
 M.limiteCaracteres = 1200; // descripción del formulario (RF-05)
