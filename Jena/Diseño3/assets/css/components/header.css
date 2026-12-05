@@ -8,7 +8,8 @@
 .hdr__in { height: 100%; width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-height: 44px; }
 .brand img { width: 34px; height: auto; }
-.brand__name { white-space: nowrap; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.brand__name { white-space: nowrap; font-family: var(--f-display); font-weight: 700; font-variation-settings: "wdth" var(--wd-mid); font-size: 1.125rem; letter-spacing: -0.02em; }
+.brand__pre { font-weight: 450; }
 .hdr__nav ul { display: flex; gap: clamp(4px, 1vw, 12px); margin: 0; }
 .hdr__nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none;
@@ -60,7 +61,7 @@
 .sheet__list { margin: 0; }
 .sheet__list a { display: grid; gap: 2px; padding: 14px 4px; text-decoration: none; border-bottom: 1px solid var(--rule); min-height: 56px; }
 .sheet__list li:last-child a { border-bottom: 0; }
-.sheet__t { font-family: var(--f-display); font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
+.sheet__t { font-family: var(--f-display); font-weight: var(--w-title); font-variation-settings: "wdth" var(--wd-mid); font-size: 1.875rem; line-height: 1.05; letter-spacing: -0.024em; }
 .sheet__s { font-size: var(--fs-small); color: var(--ink-soft); }
 .sheet__list a[aria-current="page"] .sheet__t { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .sheet__foot { display: grid; gap: 10px; padding-top: 16px; }

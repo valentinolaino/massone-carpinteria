@@ -29,17 +29,22 @@
 .panel__flag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 
 .panel__body { position: relative; z-index: 2; display: grid; padding: 28px clamp(20px, 1.8vw, 32px) 32px; }
-.panel__pub { font-size: var(--fs-small); font-weight: 500; opacity: 0.92; margin-bottom: 8px; }
+.panel__pub { font-size: var(--fs-small); font-weight: 500; opacity: 0.92; margin-bottom: 10px; letter-spacing: 0.005em; }
 .panel__title {
-  font-family: var(--f-display); font-weight: 400; color: #FFF;
-  font-size: clamp(2.5rem, 3.3vw, 3.25rem); line-height: 0.95; letter-spacing: -0.025em;
+  font-family: var(--f-display); font-weight: var(--w-display); color: #FFF;
+  font-size: clamp(2.375rem, 3.1vw, 3.125rem); line-height: 0.94; letter-spacing: -0.032em;
+  font-variation-settings: "wdth" 80;
   text-wrap: balance; max-width: 9ch;
 }
-.panel__title { transition: font-size var(--d-panel) var(--ease-drawer); }
-.panel--lead .panel__title { font-size: clamp(3rem, 5.6vw, 5.75rem); max-width: none; }
+/* El título "respira" con el panel: angosto cuando el panel se cierra, ancho cuando se abre.
+   El eje de ancho de la fuente acompaña al flex-grow, así la palabra ocupa el lugar en vez de saltar de línea. */
+.panel__title { transition: font-size var(--d-panel) var(--ease-drawer), font-variation-settings var(--d-panel) var(--ease-drawer); }
+.panels__item.is-open .panel__title { font-variation-settings: "wdth" 100; }
+.panels.has-open .panels__item:not(.is-open) .panel__title { font-variation-settings: "wdth" 75; }
+.panel--lead .panel__title { font-size: clamp(3rem, 5.4vw, 5.5rem); max-width: none; font-variation-settings: "wdth" 88; }
 /* Abierto: el título crece a gran formato. El destacado se achica al nivel del resto si se abre otro panel */
-.panels__item.is-open .panel__title { font-size: clamp(3.5rem, 6.4vw, 6.5rem); max-width: 11ch; }
-.panels.has-open .panel--lead:not(.is-open) .panel__title { font-size: clamp(2.5rem, 3.3vw, 3.25rem); max-width: 9ch; }
+.panels__item.is-open .panel__title { font-size: clamp(3.5rem, 6vw, 6rem); max-width: 11ch; }
+.panels.has-open .panel--lead:not(.is-open) .panel__title { font-size: clamp(2.375rem, 3.1vw, 3.125rem); max-width: 9ch; }
 
 /* Lo que aparece al abrir: entra 120 ms después de que el panel empieza a crecer */
 .panel__more { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(8px);

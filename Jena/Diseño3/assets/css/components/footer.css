@@ -29,3 +29,6 @@
   .ftr__ways a, .ftr__ways div { padding: 18px 0; }
   .ftr { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
+/* En Contacto el título ya está arriba: el pie no lo repite */
+body[data-page="contacto"] .ftr__top { display: none; }
+body[data-page="contacto"] .ftr { padding-top: clamp(40px, 5vw, 64px); }

@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Schibsted+Grotesk:wght@400..700&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components/header.css">
@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="assets/css/components/quote-form.css">
 <link rel="stylesheet" href="assets/css/components/footer.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<script src="assets/js/components/motion.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/components/icons.js"></script>
 <script src="assets/js/components/header.js"></script>
@@ -43,7 +45,7 @@
   <div class="wrap proc__grid">
     <div class="proc__big">
       <h2 class="d-2" id="t-proc">Del relevamiento a la entrega.</h2>
-      <p class="proc__num" aria-label="Unos 15 días">15<span>días</span></p>
+      <p class="proc__num" role="img" aria-label="Unos 15 días"><span class="proc__n" data-count="15" aria-hidden="true">15</span><span class="proc__u" aria-hidden="true">días</span></p>
       <p class="lead">Es lo que tardamos, más o menos, desde que medimos hasta que entregamos. Producimos en máquina a partir de placa, por eso podemos hacerlo rápido y en volumen.</p>
       <div class="proc__cmp" aria-label="Comparación de plazos">
         <div class="bar"><div class="bar__l"><strong>Massone</strong><span>unos 15 días</span></div><div class="bar__track"><span class="bar__fill" style="--w: 17%"></span></div></div>
