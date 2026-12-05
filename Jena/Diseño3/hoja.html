@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Schibsted+Grotesk:wght@400..700&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components/header.css">
@@ -185,16 +185,16 @@
 
   <section id="tipo" aria-labelledby="t-tipo">
     <h2 id="t-tipo">Tipografía</h2>
-    <p class="measure"><strong>Instrument Serif</strong> para títulos: un serif de revista, angosto y de alto contraste, que funciona entre 120 y 210 px sin ocupar media pantalla. <strong>Geist</strong> para el texto: un sans neutro y muy legible a 17 px. Las tres propuestas no comparten tipografías: la 1 usa Archivo, la 2 IBM Plex y la anterior 3 usaba Literata con Hanken Grotesk. Las dos fuentes son de Google Fonts, con licencia OFL.</p>
+    <p class="measure"><strong>Bricolage Grotesque</strong> para títulos: una grotesca de taller, firme y con cortes un poco irregulares, que se lee como un rótulo pintado y no como una revista. Es variable en peso, ancho y tamaño óptico, y eso se usa: los títulos grandes van más angostos y apretados, los chicos más abiertos, y en la portada el ancho de la letra acompaña al panel (angosta cuando el panel se cierra, ancha cuando se abre). <strong>Schibsted Grotesk</strong> para el texto: una grotesca de diario, sobria y muy legible a 17 px, con cifras tabulares para medidas y plazos. La jerarquía la dan juntos el tamaño, el peso y el ancho, no solo la escala. Ninguna de las dos se usa en las otras propuestas (1: Archivo, 2: IBM Plex, la anterior 3: Literata con Hanken Grotesk). Ambas son de Google Fonts, con licencia OFL.</p>
     <div style="margin-top:16px">
-      <div class="type-row"><small>Mega · 64→168 px · 0,86 · −0,035em</small><span class="d-mega" style="font-size:clamp(3rem,7vw,7rem)">Desarrollos</span></div>
-      <div class="type-row"><small>Título 1 · 48→104 px · 0,92</small><span class="d-1" style="font-size:clamp(2.5rem,5vw,5rem)">Pedí cotización.</span></div>
-      <div class="type-row"><small>Título 2 · 36→64 px · 1,0</small><span class="d-2">Qué lleva cada unidad.</span></div>
-      <div class="type-row"><small>Título 3 · 28→36 px · 1,08</small><span class="d-3">Placares</span></div>
-      <div class="type-row"><small>Entrada · 18→21 px Geist 400 · 1,5</small><span class="lead">Fabricamos en serie los muebles de todas las unidades.</span></div>
-      <div class="type-row"><small>Texto · 17 px Geist 400 · 1,55</small><span>Medimos el espacio o partimos de tus planos.</span></div>
-      <div class="type-row"><small>Etiqueta · 15–16 px Geist 600</small><span style="font-weight:600">Mail o WhatsApp para responderte</span></div>
-      <div class="type-row"><small>Chico · 14 px Geist 400</small><span class="small muted">Te llega una copia por mail.</span></div>
+      <div class="type-row"><small>Mega · 60→152 px · peso 680 · ancho 84 · 0,88 · −0,03em</small><span class="d-mega" style="font-size:clamp(3rem,7vw,7rem)">Desarrollos</span></div>
+      <div class="type-row"><small>Título 1 · 46→92 px · peso 680 · ancho 84 · 0,92</small><span class="d-1" style="font-size:clamp(2.5rem,5vw,5rem)">Pedí cotización.</span></div>
+      <div class="type-row"><small>Título 2 · 34→56 px · peso 620 · ancho 92 · 1,0</small><span class="d-2">Qué lleva cada unidad.</span></div>
+      <div class="type-row"><small>Título 3 · 24→30 px · peso 560 · ancho 100 · 1,08</small><span class="d-3">Placares</span></div>
+      <div class="type-row"><small>Entrada · 18→20 px Schibsted 400 · 1,5</small><span class="lead">Fabricamos en serie los muebles de todas las unidades.</span></div>
+      <div class="type-row"><small>Texto · 17 px Schibsted 400 · 1,58</small><span>Medimos el espacio o partimos de tus planos.</span></div>
+      <div class="type-row"><small>Etiqueta · 15–16 px Schibsted 600</small><span style="font-weight:600">Mail o WhatsApp para responderte</span></div>
+      <div class="type-row"><small>Chico · 14 px Schibsted 400</small><span class="small muted">Te llega una copia por mail.</span></div>
     </div>
   </section>
 
@@ -281,11 +281,25 @@
 
   <section id="movimiento" aria-labelledby="t-mov">
     <h2 id="t-mov">Movimiento</h2>
-    <p class="measure">Un solo momento protagonista, el de los paneles. Todo lo demás es corto y responde a una acción. Las transiciones son CSS y se pueden interrumpir (si el mouse cambia de panel a mitad de camino, el ancho se redirige sin volver a cero). Con <code>prefers-reduced-motion: reduce</code>, todas las duraciones bajan a 0,01 ms y la View Transition se desactiva: el cambio es directo.</p>
+    <p class="measure">El sitio se «fabrica» delante de quien lo mira, con el lenguaje del taller. Tres gestos, siempre los mismos: el <strong>corte</strong> (los títulos grandes se descubren de izquierda a derecha detrás de una línea dorada, como la fresa sobre la placa), la <strong>placa</strong> (las fotos suben recortadas y se asientan) y el <strong>trazo</strong> (las listas con reglas se dibujan fila por fila). Cada elemento se anima una sola vez si se lo vio completo. Las animaciones siguen el ritmo de quien lee y nunca tocan el scroll: toman la velocidad del scroll al dispararse y se comprimen si se baja rápido; si varias se disparan juntas, se encadenan en orden de lectura; y si algo sale de pantalla antes de terminar, se rearma sin que se note y se anima entero cuando vuelve. El momento largo sigue siendo la portada. Lo que responde a una acción es corto. Las transiciones son CSS y se pueden interrumpir (si el mouse cambia de panel a mitad de camino, el ancho se redirige sin volver a cero). Con <code>prefers-reduced-motion: reduce</code>, todas las duraciones bajan a 0,01 ms y la View Transition se desactiva: el cambio es directo.</p>
     <div class="tbl-wrap" style="margin-top:20px"><table>
       <thead><tr><th>Animación</th><th>Disparador</th><th>Propiedad</th><th>Duración</th><th>Curva</th></tr></thead>
       <tbody>
         <tr><td><strong>Panel se abre / los otros se angostan</strong></td><td>Mouse encima 70 ms (intención) o foco con teclado</td><td><code>flex-grow</code> 1 → 2,5 / 0,78</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td><strong>Entrada de la portada</strong></td><td>Carga de la página</td><td>Palabras de la presentación: <code>translateY(105% → 0)</code> con 38 ms entre palabras. Paneles: <code>clip-path</code> desde abajo con 95 ms entre paneles, foto <code>scale(1.14 → 1)</code>, texto con 620 ms de retraso</td><td>900 / 1150 / 1900 ms</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
+        <tr><td><strong>Corte de títulos</strong></td><td>El título entra en pantalla (una vez)</td><td><code>clip-path</code> izquierda → derecha + línea dorada de 2 px que recorre el ancho</td><td>900 ms</td><td><code>cubic-bezier(0.65, 0, 0.35, 1)</code></td></tr>
+        <tr><td>Fotos de contenido (placa)</td><td>La foto entra en pantalla (una vez)</td><td><code>clip-path</code> desde abajo (respeta la punta curva) + <code>scale(1.14 → 1)</code> de la imagen</td><td>1100 / 1600 ms</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
+        <tr><td>Filas con reglas (trazo)</td><td>La lista entra en pantalla</td><td><code>clip-path</code> izquierda → derecha, 70 ms entre filas (tope 420 ms)</td><td>820 ms</td><td><code>cubic-bezier(0.65, 0, 0.35, 1)</code></td></tr>
+        <tr><td>15 días</td><td>La comparación entra en pantalla</td><td>El número cuenta 00 → 15 mientras la barra de Massone se llena; la de la mueblería tradicional tarda 3,5 veces más</td><td>900 / 3200 ms</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
+        <tr><td>Título del panel cambia de ancho</td><td>Panel abierto / cerrado</td><td>Eje <code>wdth</code> de la fuente 75 → 100</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
+        <tr><td><strong>Tempo según la velocidad</strong></td><td>Al dispararse cada animación de scroll</td><td>Duraciones y escalonados × <code>--m-t</code>: 1 hasta 0,6 px/ms (lectura); más rápido baja hasta un piso por peso (títulos 0,5; filas 0,55; 15 días 0,5; fotos 0,42; textos 0,45). La velocidad se lee con un oyente de scroll pasivo</td><td>Escala la propia</td><td>La propia</td></tr>
+        <tr><td>Orden de lectura</td><td>Varias animaciones disparadas a la vez (scroll rápido, PageDown, Fin)</td><td>Se encadenan arriba → abajo, izquierda → derecha: +55 ms × tempo cada una (tope 260 ms)</td><td>—</td><td>—</td></tr>
+        <tr><td>Revancha</td><td>El elemento sale de pantalla antes de terminar</td><td>Vuelve a su estado inicial fuera de la vista y se anima entero al reaparecer. Lo que se vio completo no se repite</td><td>—</td><td>—</td></tr>
+        <tr><td>Momento de disparo por peso</td><td>Entrada en pantalla</td><td>General: 12 % visible. Comparación de 15 días: 35 % visible. Fotos: si se baja rápido, 15 % de pantalla antes de asomar (se descubren de abajo hacia arriba y entran por arriba); leyendo con calma, ya a la vista</td><td>—</td><td>—</td></tr>
+        <tr><td>Avance de lectura</td><td>Scroll (CSS, sin script)</td><td>Línea dorada bajo el encabezado, <code>scaleX</code> con <code>animation-timeline: scroll()</code></td><td>Atada al scroll</td><td><code>linear</code></td></tr>
+        <tr><td>Profundidad de la foto del taller y de los encabezados</td><td>Scroll (CSS, sin script)</td><td><code>translateY</code> ±5 % con <code>animation-timeline: view()</code></td><td>Atada al scroll</td><td><code>linear</code></td></tr>
+        <tr><td>Hover de menú, tarjetas y rutas</td><td>Mouse encima (solo puntero fino)</td><td>Línea dorada <code>scaleX</code> desde la izquierda; foto de la tarjeta <code>scale(1.045)</code> dentro del marco; título de la ruta <code>translateX(6px)</code></td><td>320 / 900 / 320 ms</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
+        <tr><td>Ítems del menú del celular</td><td>Se abre la hoja</td><td><code>opacity</code> + <code>translateY(14px)</code>, 30–40 ms entre ítems</td><td>360 / 420 ms</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
         <tr><td>Título del panel crece</td><td>Igual que arriba</td><td><code>font-size</code> 52 → 104 px</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
         <tr><td>Texto y botón del panel aparecen</td><td>Panel abierto (+120 ms de retraso)</td><td><code>grid-template-rows</code> 0fr → 1fr, <code>opacity</code>, <code>translateY(8px)</code></td><td>640 / 220 / 260 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code> / <code>cubic-bezier(0.23, 1, 0.32, 1)</code></td></tr>
         <tr><td>Paneles vuelven al reposo</td><td>El mouse sale del grupo (120 ms de gracia)</td><td>Las mismas, sin retraso</td><td>640 ms</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code></td></tr>
@@ -371,7 +385,7 @@
       <thead><tr><th></th><th>1 · Premium técnica</th><th>2 · Del plano al mueble</th><th>3 · Gran formato</th></tr></thead>
       <tbody>
         <tr><td>Idea</td><td>Carta de presentación sobria y técnica, con bloques en azul.</td><td>El lenguaje de taller como identidad: cotas y láminas, con la foto como protagonista.</td><td>La foto y la tipografía en gran formato, con cuatro paneles a pantalla completa.</td></tr>
-        <tr><td>Tipografía</td><td>Archivo</td><td>IBM Plex Sans, Condensed y Mono</td><td>Instrument Serif + Geist</td></tr>
+        <tr><td>Tipografía</td><td>Archivo</td><td>IBM Plex Sans, Condensed y Mono</td><td>Bricolage Grotesque + Schibsted Grotesk</td></tr>
         <tr><td>Navegación</td><td>Menú superior</td><td>Índice lateral de láminas</td><td>Menú superior, WhatsApp en el encabezado y paneles en la portada</td></tr>
         <tr><td>Momento principal</td><td>La foto de portada que se abre como un corte de CNC</td><td>Las fotos que se abren con un recorte suave al entrar en pantalla</td><td>El panel que se abre y se convierte en el encabezado de la sección</td></tr>
         <tr><td>Edificios</td><td>Primera de cuatro tarjetas grandes</td><td>Primera lámina</td><td>Panel más ancho con la marca «Para constructoras» y la sección con más contenido</td></tr>

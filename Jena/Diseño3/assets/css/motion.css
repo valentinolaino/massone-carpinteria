@@ -1,0 +1,163 @@
+/* Gran formato · movimiento.
+   Idea: el sitio se "fabrica" delante de quien lo mira, con el lenguaje del taller.
+   - Corte:  los títulos grandes se descubren de izquierda a derecha detrás de una línea dorada,
+             como la fresa recorriendo la placa.
+   - Placa:  las fotos suben desde abajo, recortadas, y se asientan (la imagen llega un poco más grande).
+   - Trazo:  las listas con reglas (pasos, datos, contacto) se trazan fila por fila, en orden.
+   - Portada: los cuatro paneles salen de la placa en secuencia; es el único momento largo.
+   Todo es una sola vez por elemento, con transform / opacity / clip-path, y nada oculta contenido
+   si el script no corre: el estado oculto solo existe bajo html.m-on (lo pone motion.js). */
+
+/* ---------- Seguro: si algo falla, a los 2,4 s todo está visible igual ---------- */
+@keyframes m-failsafe { to { opacity: 1; clip-path: inset(-20% -20% -20% -20%); transform: none; } }
+
+/* ---------- Corte: títulos ---------- */
+/* Antes de que motion.js prepare el título, no se ve; si nunca lo prepara, aparece solo */
+.m-on :is(.d-mega, .d-1, .d-2):not(.m-cut):not(.shero *, .panel *) { opacity: 0; animation: m-failsafe 1ms 2.4s forwards; }
+.m-cut { position: relative; }
+.m-cut__ink { display: inline; }
+.m-on .m-cut__ink { display: inline-block; }
+.m-on .m-cut:not(.is-in) .m-cut__ink { clip-path: inset(-0.2em 100% -0.25em -0.1em); }
+.m-on .m-cut::after {
+  content: ""; position: absolute; top: 0.02em; bottom: 0.04em; left: 0; width: 2px;
+  background: var(--gold); opacity: 0; pointer-events: none;
+  transform: translateX(0);
+}
+.m-on .m-cut.is-in .m-cut__ink { animation: m-ink calc(var(--d-cut) * var(--m-t, 1)) var(--ease-cut) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+.m-on .m-cut.is-in::after { animation: m-bit calc(var(--d-cut) * var(--m-t, 1)) var(--ease-cut) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+@keyframes m-ink {
+  from { clip-path: inset(-0.2em 100% -0.25em -0.1em); }
+  to   { clip-path: inset(-0.2em -0.1em -0.25em -0.1em); }
+}
+/* La fresa: recorre el ancho del título (--m-w lo mide motion.js) y se apaga al final */
+@keyframes m-bit {
+  0%   { opacity: 1; transform: translateX(0); }
+  82%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--m-w, 100%)); }
+}
+.on-photo .m-cut::after, .shero .m-cut::after { background: #E9D9A6; }
+
+/* ---------- Placa: fotos de contenido ---------- */
+.m-on .m-ph:not(.is-in) { clip-path: inset(100% 0 0 0); }
+.m-on .m-ph.is-in { animation: m-plate calc(var(--d-reveal) * var(--m-t, 1)) var(--ease-settle) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+.m-on .m-ph.is-in > img { animation: m-settle calc(1400ms * var(--m-t, 1)) var(--ease-settle) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+@keyframes m-plate { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes m-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+/* Las fotos con punta curva conservan su esquina durante el recorte */
+.m-on .m-ph.tip.is-in { animation-name: m-plate-tip; }
+@keyframes m-plate-tip {
+  from { clip-path: inset(100% 0 0 0 round var(--tip) var(--r-s) var(--r-s) var(--r-s)); }
+  to   { clip-path: inset(0 0 0 0 round var(--tip) var(--r-s) var(--r-s) var(--r-s)); }
+}
+
+/* ---------- Trazo: filas de listas con reglas ---------- */
+.m-on .m-row:not(.is-in) { opacity: 0; clip-path: inset(0 100% 0 0); }
+.m-on .m-row.is-in { animation: m-row calc(820ms * var(--m-t, 1)) var(--ease-cut) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+@keyframes m-row {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+  20%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- Bloques de texto que acompañan (bajadas, párrafos de apertura) ---------- */
+.m-on .m-fade:not(.is-in) { opacity: 0; }
+.m-on .m-fade.is-in { animation: m-fade calc(700ms * var(--m-t, 1)) var(--ease-out) calc(var(--m-delay, 0ms) * var(--m-t, 1) + var(--m-lead, 0ms)) backwards; }
+@keyframes m-fade { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+
+/* ---------- Portada: los paneles salen de la placa ---------- */
+.m-on .panels:not(.panels--compact):not(.is-in) .panels__item { clip-path: inset(100% 0 0 0); }
+.m-on .panels.is-in:not(.panels--compact) .panels__item {
+  animation: m-plate 1150ms var(--ease-settle) calc(180ms + var(--i, 0) * 95ms) backwards;
+}
+.m-on .panels.is-in:not(.panels--compact) .panel > img {
+  animation: m-settle 1900ms var(--ease-settle) calc(180ms + var(--i, 0) * 95ms) backwards;
+}
+.m-on .panels.is-in:not(.panels--compact) .panel__body,
+.m-on .panels.is-in:not(.panels--compact) .panel__flag {
+  animation: m-fade 760ms var(--ease-out) calc(620ms + var(--i, 0) * 95ms) backwards;
+}
+/* Después de la entrada, la foto vuelve a responder al hover sin pelear con la animación */
+.m-on .panels.is-done .panels__item,
+.m-on .panels.is-done .panel > img,
+.m-on .panels.is-done .panel__body,
+.m-on .panels.is-done .panel__flag { animation: none; clip-path: none; }
+.m-on .panels:not(.panels--compact):not(.m-panels) .panels__item { animation: m-failsafe 1ms 2.4s forwards; }
+
+/* Presentación de la portada: las palabras suben desde su renglón */
+.m-words .m-w { display: inline-block; overflow: clip; overflow-clip-margin: 0.2em; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.m-words .m-w > span { display: inline-block; }
+.m-on .m-words:not(.is-in) .m-w > span { transform: translateY(105%); }
+.m-on .m-words.is-in .m-w > span { animation: m-word 900ms var(--ease-settle) calc(var(--wi, 0) * 38ms) backwards; }
+@keyframes m-word { from { transform: translateY(105%); } to { transform: none; } }
+
+/* ---------- 15 días: las barras comparan plazos de verdad ---------- */
+.m-on .proc__cmp:not(.is-in) .bar__fill { transform: scaleX(0); }
+.bar__fill { transform-origin: left center; }
+.m-on .proc__cmp.is-in .bar:first-child .bar__fill { animation: m-bar calc(900ms * var(--m-t, 1)) var(--ease-settle) calc(200ms * var(--m-t, 1)) both; }
+/* La tradicional tarda siempre 3,5 veces más que la de Massone, a cualquier tempo */
+.m-on .proc__cmp.is-in .bar--muted .bar__fill { animation: m-bar calc(3200ms * var(--m-t, 1)) cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(200ms * var(--m-t, 1)) both; }
+@keyframes m-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.m-on .proc__cmp:not(.m-cmp) .bar__fill { animation: m-failsafe 1ms 2.4s forwards; }
+/* Cuando la barra de Massone termina, su rótulo se marca */
+.bar__l strong { transition: color 300ms ease; }
+.proc__cmp.is-massone-done .bar:first-child .bar__l span { color: var(--ink); font-weight: 600; }
+
+/* ---------- Encabezado: avance de lectura, una línea dorada que se traza con el scroll ---------- */
+@supports (animation-timeline: scroll()) {
+  .hdr::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--gold); transform-origin: left center; transform: scaleX(0);
+    animation: m-progress linear both; animation-timeline: scroll(root block);
+  }
+  @keyframes m-progress { to { transform: scaleX(1); } }
+
+  /* Taller: la foto grande se desplaza apenas más lento que la página (profundidad, sin marearse) */
+  .taller__photo > img, .shero > img {
+    animation: m-parallax linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
+  }
+  @keyframes m-parallax { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+  .shero > img { animation-range: exit 0% exit 100%; animation-name: m-parallax-out; }
+  @keyframes m-parallax-out { from { transform: translateY(0) scale(1); } to { transform: translateY(12%) scale(1.06); } }
+}
+/* Llegada por View Transition: lo que ya está en pantalla se queda quieto */
+.m-on .m-still, .m-on .m-still * { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
+.m-on .m-still::after { display: none; }
+
+/* ---------- Interacciones ---------- */
+/* Menú principal: la línea se traza desde la izquierda al pasar el mouse */
+@media (hover: hover) and (pointer: fine) {
+  .hdr__nav li:not(:last-child) a::after {
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: right center; transition: transform 320ms var(--ease-out);
+  }
+  .hdr__nav li:not(:last-child) a:hover::after { transform: scaleX(1); transform-origin: left center; }
+  .hdr__nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Tarjetas: la foto se acerca adentro del marco; el marco no se mueve */
+  .card__photo > img { transition: transform 900ms var(--ease-settle); }
+  .card__link:hover .card__photo > img { transform: scale(1.045); }
+
+  /* Botones con flecha: la flecha avanza */
+  .btn svg, .panel__cta svg { transition: transform 260ms var(--ease-out); }
+  .btn:hover svg:last-child:not(:first-child) { transform: translateX(3px); }
+
+  /* Rutas de contacto: el título se corre como un cajón que se abre */
+  .route strong { transition: transform 320ms var(--ease-out); }
+  .route:hover strong { transform: translateX(6px); }
+}
+
+/* Menú del celular: los ítems llegan en orden detrás de la hoja */
+@starting-style {
+  .sheet[open] .sheet__list li { opacity: 0; transform: translateY(14px); }
+}
+.sheet .sheet__list li { transition: opacity 360ms var(--ease-out), transform 420ms var(--ease-settle); }
+.sheet .sheet__list li:nth-child(2) { transition-delay: 40ms; }
+.sheet .sheet__list li:nth-child(3) { transition-delay: 75ms; }
+.sheet .sheet__list li:nth-child(4) { transition-delay: 105ms; }
+.sheet .sheet__list li:nth-child(5) { transition-delay: 130ms; }
+
+/* ---------- Movimiento reducido: sin desplazamientos; quedan los cambios de color ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hdr::after { display: none; }
+  .taller__photo > img, .shero > img { animation: none !important; transform: none !important; }
+}

@@ -9,7 +9,7 @@ MS.renderPanels = function (mount) {
     return '<li class="panels__item' + lead + '">' +
       '<a class="panel ph scrim on-photo" data-tono="' + s.tono + '" data-sec="' + s.id + '" href="' + s.href + '"' +
         ' aria-labelledby="pt-' + s.id + '" aria-describedby="pd-' + s.id + '" data-foto="' + MS.esc(s.foto) + '">' +
-        (s.img ? '<img src="assets/img/ejemplos/' + s.img + '.jpg" alt="' + MS.esc(s.imgAlt) + '"' + (i === 0 && !compact ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' : '<span class="ph__label" aria-hidden="true">' + MS.esc(s.foto) + '</span>') +
+        (s.img ? '<img src="assets/img/ejemplos/' + s.img + '.jpg" alt="' + MS.esc(s.imgAlt) + '"' + (compact ? ' loading="lazy"' : i === 0 ? ' fetchpriority="high"' : '') + ' decoding="async">' : '<span class="ph__label" aria-hidden="true">' + MS.esc(s.foto) + '</span>') +
         (s.destacada && !compact ? '<span class="panel__flag">Para constructoras</span>' : '') +
         '<span class="panel__body">' +
           (s.destacada && !compact ? '' : '<span class="panel__pub">' + s.publico + '</span>') +

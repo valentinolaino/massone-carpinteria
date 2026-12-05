@@ -5,7 +5,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--f-text); font-size: var(--fs-body); line-height: 1.55;
+  font-family: var(--f-text); font-size: var(--fs-body); line-height: 1.58; letter-spacing: -0.003em;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: clip; touch-action: manipulation; -webkit-tap-highlight-color: rgba(30,49,82,0.08);
 }
@@ -19,16 +19,23 @@ button, input, textarea, select { font: inherit; color: inherit; }
 a { color: inherit; }
 [hidden] { display: none !important; }
 
-/* Títulos: Instrument Serif es de una sola variante; la jerarquía la da la escala. */
-.d-mega, .d-1, .d-2, .d-3 { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
-.d-mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.035em; }
-.d-1 { font-size: var(--fs-1); line-height: 0.92; letter-spacing: -0.03em; }
-.d-2 { font-size: var(--fs-2); line-height: 1; }
-.d-3 { font-size: var(--fs-3); line-height: 1.08; }
-.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 38ch; text-wrap: pretty; }
+/* Títulos: Bricolage Grotesque variable. La jerarquía la dan juntos el tamaño, el peso y el ancho:
+   cuanto más grande, más angosto y más apretado; cuanto más chico, más abierto. */
+.d-mega, .d-1, .d-2, .d-3 {
+  font-family: var(--f-display); font-optical-sizing: auto; text-wrap: balance;
+  font-kerning: normal; font-feature-settings: "kern", "liga";
+}
+.d-mega { font-size: var(--fs-mega); line-height: 0.88; letter-spacing: -0.03em; font-weight: var(--w-display); font-variation-settings: "wdth" var(--wd-tight); }
+.d-1    { font-size: var(--fs-1);    line-height: 0.92; letter-spacing: -0.028em; font-weight: var(--w-display); font-variation-settings: "wdth" var(--wd-tight); }
+.d-2    { font-size: var(--fs-2);    line-height: 1;    letter-spacing: -0.026em; font-weight: var(--w-title);   font-variation-settings: "wdth" var(--wd-mid); }
+.d-3    { font-size: var(--fs-3);    line-height: 1.08; letter-spacing: -0.014em; font-weight: var(--w-sub);     font-variation-settings: "wdth" var(--wd-full); }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 40ch; text-wrap: pretty; letter-spacing: -0.006em; }
 .muted { color: var(--ink-soft); }
 .small { font-size: var(--fs-small); line-height: 1.5; }
-.kicker { font-size: var(--fs-small); font-weight: 500; color: var(--gold-ink); letter-spacing: 0.01em; }
+.kicker { font-size: var(--fs-small); font-weight: 600; color: var(--gold-ink); }
+/* Cifras de medida y plazo: siempre tabulares y alineadas */
+/* (No en texto corrido: en Schibsted, tnum también ensancha comas y puntos) */
+.num, .bar__l span, .steps li::before { font-variant-numeric: tabular-nums lining-nums; }
 p { text-wrap: pretty; }
 .measure { max-width: 62ch; }
 

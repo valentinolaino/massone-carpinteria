@@ -8,7 +8,7 @@
 .card__photo { aspect-ratio: 4 / 5; width: 100%; }
 .card__photo { transition: border-radius var(--d-ui) var(--ease-out); }
 .card__txt { display: grid; gap: 6px; }
-.card__name { font-family: var(--f-display); font-size: clamp(1.875rem, 2.4vw, 2.5rem); line-height: 1; letter-spacing: -0.02em; }
+.card__name { font-family: var(--f-display); font-weight: var(--w-sub); font-variation-settings: "wdth" var(--wd-mid); font-size: clamp(1.625rem, 2.1vw, 2.125rem); line-height: 1.02; letter-spacing: -0.02em; }
 .card__desc { color: var(--ink-soft); max-width: 40ch; }
 .card__meta { font-size: var(--fs-small); font-weight: 600; color: var(--ink); margin-top: 4px; }
 @media (hover: hover) and (pointer: fine) {

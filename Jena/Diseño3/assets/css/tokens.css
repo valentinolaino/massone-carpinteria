@@ -21,18 +21,30 @@
   --wa: #1F7A4D;           /* verde WhatsApp oscurecido para AA con texto blanco (5.3:1) */
 
 
-  /* Tipografía */
-  --f-display: "Instrument Serif", "Times New Roman", serif;
-  --f-text: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Tipografía: una grotesca de taller para títulos y una grotesca de diario para leer.
+     Bricolage Grotesque es variable en peso, ancho y tamaño óptico: los títulos se ajustan
+     al espacio (paneles angostos = letra angosta) en vez de achicarse. Schibsted Grotesk
+     es sobria, firme y con cifras tabulares para medidas y plazos. */
+  --f-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-text: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  --fs-mega: clamp(4rem, 10.5vw, 10.5rem);   /* 64 → 168 px: títulos de sección y paneles abiertos */
-  --fs-1: clamp(3rem, 6.4vw, 6.5rem);       /* 48 → 104 px */
-  --fs-2: clamp(2.25rem, 4vw, 4rem);        /* 36 → 64 px */
-  --fs-3: clamp(1.75rem, 2.4vw, 2.25rem);   /* 28 → 36 px */
-  --fs-lead: clamp(1.125rem, 1.4vw, 1.3125rem); /* 18 → 21 px */
+  /* Roles de título: peso + ancho + tracking. El tamaño no hace todo el trabajo. */
+  --w-display: 680;   /* títulos grandes: firmes, sin llegar a negro */
+  --w-title: 620;     /* títulos de bloque */
+  --w-sub: 560;       /* subtítulos, nombres de producto */
+  --wd-tight: 84;     /* ancho de los títulos gran formato */
+  --wd-mid: 92;
+  --wd-full: 100;
+
+  --fs-mega: clamp(3.75rem, 9.4vw, 9.5rem);  /* 60 → 152 px: títulos de sección */
+  --fs-1: clamp(2.875rem, 5.8vw, 5.75rem);  /* 46 → 92 px */
+  --fs-2: clamp(2.125rem, 3.6vw, 3.5rem);   /* 34 → 56 px */
+  --fs-3: clamp(1.5rem, 2vw, 1.875rem);     /* 24 → 30 px */
+  --fs-lead: clamp(1.125rem, 1.35vw, 1.25rem); /* 18 → 20 px */
   --fs-body: 1.0625rem;                     /* 17 px */
   --fs-small: 0.875rem;                     /* 14 px */
   --fs-micro: 0.8125rem;                    /* 13 px, solo etiquetas de foto */
+  --fs-label: 0.8125rem;                    /* 13 px, rótulos de dato (dt) */
 
   /* Espaciado (base 8) */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
@@ -50,6 +62,10 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-cut: cubic-bezier(0.65, 0, 0.35, 1);   /* avance de la fresa: arranca y frena parejo */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* llegada larga y suave (fotos, números) */
+  --d-cut: 900ms;
+  --d-reveal: 1100ms;
   --d-press: 160ms;
   --d-fast: 200ms;
   --d-ui: 260ms;
