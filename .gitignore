@@ -31,3 +31,12 @@ out/
 
 # Logs
 *.log
+
+# Datos privados: el plan de trabajo tiene contactos del equipo y condiciones
+# de pago. El repo es público: no se versiona en ninguna carpeta ni versión.
+**/Plan de trabajo*
+
+# impeccable: cachés y config local (se regeneran; tienen rutas de cada máquina)
+**/.impeccable/hook.cache*.json
+**/.impeccable/hook.pending.json
+**/.impeccable/config.local.json
