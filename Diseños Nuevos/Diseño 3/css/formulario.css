@@ -9,7 +9,7 @@
 }
 @media (min-width: 980px) {
   .cotizar { grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.6fr); gap: var(--e-7); }
-  .directo { position: sticky; top: calc(var(--cab-alto) + var(--cab-margen) * 2 + 16px); }
+  .directo { position: sticky; top: calc(var(--cab-flotante) + 16px); }
 }
 
 /* — Recuadro azul a un costado — */
@@ -26,12 +26,13 @@
 .directo__acciones { display: grid; gap: var(--e-3); margin-top: var(--e-2); }
 .directo__dato {
   display: grid;
+  justify-items: start;
   gap: 2px;
   padding-top: var(--e-4);
   border-top: 1px solid rgb(255 255 255 / 0.18);
   font-size: var(--fs-chico);
 }
-.directo__dato > span:first-child { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-invertido-suave); }
+.directo__dato > span:first-child { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0; color: var(--texto-invertido-suave); }
 
 /* — Tarjeta del formulario — */
 .form {
@@ -113,7 +114,7 @@ textarea.entrada { min-height: 140px; resize: vertical; }
   min-height: 48px;
   padding: 0 var(--e-4);
   border: 2px solid var(--linea-fuerte);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   background: var(--papel);
   font-weight: 500;
   font-size: var(--fs-chico);

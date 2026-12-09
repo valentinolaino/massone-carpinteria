@@ -2,7 +2,7 @@
    Ficha de producto · configurador compacto, medidas grandes, dibujo que
    acompaña la medida, fotos de detalle y «Tu elección» fijo a la derecha
    ========================================================================== */
-.ficha { padding: calc(var(--cab-alto) + var(--cab-margen) * 2 + 24px) 0 var(--seccion); }
+.ficha { padding: var(--e-6) 0 var(--seccion); }
 .ficha__ruta { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-5); font-size: var(--fs-chico); color: var(--texto-suave); }
 .ficha__ruta a { color: var(--azul); }
 
@@ -27,14 +27,14 @@
     grid-template-areas: "visual resumen" "config resumen";
     align-items: start;
   }
-  .ficha__resumen { position: sticky; top: calc(var(--cab-alto) + var(--cab-margen) * 2 + 16px); }
+  .ficha__resumen { position: sticky; top: calc(var(--cab-flotante) + 16px); }
 }
 @media (min-width: 1220px) {
   .ficha__grilla {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.82fr) 340px;
     grid-template-areas: "visual config resumen";
   }
-  .ficha__visual { position: sticky; top: calc(var(--cab-alto) + var(--cab-margen) * 2 + 16px); }
+  .ficha__visual { position: sticky; top: calc(var(--cab-flotante) + 16px); }
 }
 
 /* — Imagen principal y muestra de color — */
@@ -85,11 +85,12 @@
   color: #fff;
 }
 .medidas__item { display: grid; gap: 2px; text-align: center; }
-.medidas__rot { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-invertido-suave); }
+.medidas__rot { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0; color: var(--texto-invertido-suave); }
 .medidas__val {
   font-family: var(--f-titulo);
   font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -145,7 +146,7 @@
   gap: var(--e-2) var(--e-3);
   font-family: var(--f-titulo);
 }
-.precio-visible strong { font-size: var(--fs-2); color: var(--azul); font-weight: 600; }
+.precio-visible strong { font-size: var(--fs-2); color: var(--azul); font-weight: 700; letter-spacing: -0.02em; }
 
 /* — Pestañas de módulos: «Módulo 1, Módulo 2…» — */
 .modulos__lista { display: flex; flex-wrap: wrap; gap: var(--e-1); }
@@ -165,7 +166,7 @@
   background: transparent;
   font-family: var(--f-titulo);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--texto-suave);
 }
 .modulos__tab[aria-selected="true"] { background: var(--papel); color: var(--azul); font-weight: 600; box-shadow: var(--sombra-1); }
@@ -253,7 +254,7 @@ input.desplegable { padding-right: 12px; background-image: none; }
   box-shadow: var(--sombra-2);
 }
 .eleccion__cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3); }
-.eleccion__cabeza h2 { font-size: var(--fs-3); font-weight: 600; }
+.eleccion__cabeza h2 { font-size: var(--fs-3); font-weight: 700; }
 .eleccion__cuenta { font-size: var(--fs-mini); color: var(--texto-suave); }
 .eleccion__lista { list-style: none; display: grid; gap: var(--e-2); max-height: 42vh; overflow: auto; }
 .eleccion__item {
@@ -308,7 +309,7 @@ input.desplegable { padding-right: 12px; background-image: none; }
 .totales dt { color: var(--texto-suave); }
 .totales dd { font-variant-numeric: tabular-nums; text-align: right; }
 .totales__final { padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--linea); }
-.totales__final dt, .totales__final dd { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; color: var(--azul); }
+.totales__final dt, .totales__final dd { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 700; color: var(--azul); }
 .eleccion__moneda { font-size: var(--fs-mini); color: var(--texto-suave); }
 
 .eleccion__contacto { display: grid; gap: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--linea); }
@@ -334,7 +335,7 @@ input.desplegable { padding-right: 12px; background-image: none; }
     gap: var(--e-3);
     padding: 10px 10px 10px 16px;
     border-radius: var(--r-3);
-    background: rgb(18 30 52 / 0.94);
+    background: rgb(16 28 48 / 0.94);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: #fff;

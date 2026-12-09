@@ -1,4 +1,4 @@
-# Diseño 3 · «Tablero de obra»
+# Diseño 3 · «Plano de corte»
 
 Prototipo navegable del sitio de Carpintería Massone para la reunión del jueves 17 de diciembre. Sigue la dirección de [`../DISEÑO.md`](../DISEÑO.md) y el contexto de [`../CONTEXTO.md`](../CONTEXTO.md).
 
@@ -16,12 +16,24 @@ Es HTML, CSS y JavaScript nativo, sin build ni dependencias. Lo único externo s
 - **Edificios** es el panel **vertical grande** a la izquierda, porque es la prioridad comercial.
 - Empresarial, Modulares y placares, y Massone Home son **franjas horizontales** a la derecha. Cada una se agranda al pasar el mouse o con el foco del teclado, y Edificios también. Es la idea de Ale de «uno vertical y se hace más grande el otro horizontal».
 - Cada foto lleva una etiqueta del tipo «Para constructoras» y **cambia al recargar** la página.
-- El menú flota arriba como un **vidrio claro traslúcido** sobre las fotos. No es una barra cerrada.
+- Las cuatro fotos son **piezas de una placa**: entre ellas queda solo la línea fina del corte de sierra.
 
-**En qué varía dentro de la dirección:**
-- el tablero vertical + franjas;
-- el azul usado como bloque (presentación, portada de cada sección, «Tu elección» y el recuadro del formulario), nunca como fondo del sitio;
+**Identidad «Plano de corte».** El sitio se lee como el plano de corte de un taller CNC:
+- fondo blanco como una placa de melamina; el azul del logo en bloques con foto (portadas, presentación, «Tu elección»), nunca como fondo de todo el sitio;
+- el dorado del logo solo para **medir** (cotas, la regla del plazo, la línea del proceso) y para la **acción principal** («Realizar cotización» es dorado en todo el sitio);
+- esquinas casi rectas (3–6 px), como una pieza recién cortada; etiquetas blancas sobre las fotos, como las etiquetas que llevan las piezas;
+- la marca va en una **chapa blanca**, como la chapa del fabricante en un mueble: el logo se ve con sus colores sobre fondo oscuro y claro, sin modificarlo;
+- títulos sin rótulos encima ni palabras sueltas en otro color: el título se sostiene solo;
 - un **dibujo técnico vivo** en la ficha, que acompaña medida, frente, manija, color y curva.
+
+**Cabecera.** Arriba de todo, el menú va en su lugar, con letras claras directo sobre la franja azul con foto (no es una barra cerrada) y la página le reserva el espacio: no tapa ninguna opción. Recién cuando se baja más allá de la portada (o del tablero del inicio) vuelve como una **barra de vidrio claro traslúcido**, más baja, que deja ver lo que pasa debajo. Al subir otra vez hasta la portada, se va. En las fichas, que no tienen portada, la cabecera va sobre blanco.
+
+**Movimiento: «cierre suave».** Todo entra como un cajón con cierre suave: arranca rápido y frena al final, sin rebotes; las salidas son más cortas que las entradas.
+- Un solo momento armado: al entrar al inicio, las cuatro piezas se terminan de abrir una tras otra, en menos de un segundo, partiendo de una pieza ya visible.
+- Al bajar, las fotos asoman (se abre la franja de abajo y la imagen se asienta). El texto no se anima.
+- La línea dorada del proceso avanza **con el scroll**, atada a la posición de lectura (en Chrome, Edge y Safari recientes; en los demás se completa paso a paso).
+- Las piezas del inicio se agrandan al pasar el mouse con 60 ms de intención, para que no salten al cruzar la pantalla.
+- Con `prefers-reduced-motion` se quitan desplazamientos, recortes y cambios de tamaño; quedan los cambios de color y opacidad que explican estados.
 
 ## Páginas
 
@@ -45,9 +57,10 @@ Las fichas se abren con `?tipo=`, por ejemplo `ficha-modulares.html?tipo=curvo` 
 css/   tokens · base · cabecera · inicio · secciones · formulario · ficha · movimiento
 js/    activar      marca que hay JS (sin JS no se oculta nada)
        contacto     teléfono / mail [a confirmar] y enlaces wa.me / mailto
+       cabecera     la barra traslúcida que aparece después de la portada
        menu         menú del celular
        foto-azar    foto del inicio que cambia al recargar
-       aparecer     imágenes que aparecen al bajar y proceso que avanza con el scroll
+       aparecer     fotos que asoman al bajar, pasos del proceso y regla del plazo
        pestanas     pestañas con foto de Massone Home
        filtro       filtro con imágenes del catálogo de Modulares
        formulario   validación, estados y envío simulado (Edificios, Empresarial, Personalizada)
@@ -64,7 +77,7 @@ Todo esto está marcado en las páginas con un borde punteado dorado («propuest
 
 | Punto | Propuesta | Dónde se ve |
 |---|---|---|
-| Tipografía | **Jost** 500–600 en títulos: geométrica, prolija, ni recta ni con firulete. **Public Sans** en el texto, legible en tamaño grande. Una palabra clave de cada título va en dorado. | Todo el sitio (`css/tokens.css`) |
+| Tipografía | **Red Hat Display** 600–800 en títulos: geométrica pero con curvas blandas, prolija, «no tan recta, tampoco firulete». **Red Hat Text** en el texto: el mismo dibujo, pensado para leer en tamaño grande. Una sola familia. | Todo el sitio (`css/tokens.css`) |
 | Nombre de Edificios | **Massone Edificios**, marcado «nombre tentativo». El menú dice solo «Edificios». | Inicio y portada de Edificios |
 | Plazo promedio | **20 días**, marcado «cifra tentativa · a confirmar». Va con la aclaración de que en edificios no hay plazo fijo. | Inicio y preguntas frecuentes |
 | Moneda | **Pesos (ARS)**, marcado «moneda a confirmar». | Fichas, Home y mensaje de WhatsApp |
@@ -86,7 +99,7 @@ Ningún dato del negocio está inventado. Los que faltan aparecen como `[… a c
 
 ## Cómo se cumplen los requisitos
 
-- **Menú:** horizontal y arriba; grande (18 px, 48 px de alto por ítem); vidrio traslúcido sobre la foto; botón «Realizar cotización». En celular abre una lista grande.
+- **Menú:** horizontal y arriba; grande (18 px, 48 px de alto por ítem); letras sobre la foto arriba de todo y vidrio traslúcido al bajar, sin tapar contenido; botón «Realizar cotización». En celular abre una hoja con una lista grande.
 - **Inicio:** las 4 pestañas con foto entran en la primera pantalla, también a 360 × 740. La quinta entrada va debajo, más discreta. La presentación va después: carpintería mecánica, luego el plazo y luego el proceso de 7 pasos (plano, cotización, relevamiento, programado, corte, armado y entrega), cada paso con su foto.
 - **Catálogo:** se cambia de sección y de mueble solo con clic, mediante enlaces, pestañas o filtro. Las tarjetas son chicas y llevan a la ficha con un clic.
 - **Ficha:**
@@ -105,7 +118,7 @@ Ningún dato del negocio está inventado. Los que faltan aparecen como `[… a c
 - **Colocación:** siempre se ofrece «con» y «sin» colocar.
 - **Fuera del catálogo:** mesas ratonas, sillas y madera maciza. Los laqueados y lustrados se tratan como una línea aparte.
 - **Accesibilidad:**
-  - contraste AA (dorado de texto chico `#7A5F1C`, dorado sobre azul `#D4B04A`);
+  - contraste AA (dorado de texto chico `#7A5F1C`, dorado sobre azul y botón de acción `#D9B656` con texto azul (8.8:1));
   - foco visible y navegación con teclado (pestañas con flechas);
   - HTML semántico y textos alternativos;
   - respeta `prefers-reduced-motion`;

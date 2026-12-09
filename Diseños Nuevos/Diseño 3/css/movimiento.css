@@ -1,37 +1,100 @@
 /* ==========================================================================
-   Movimiento · imágenes que aparecen al bajar y respeto por prefers-reduced-motion.
-   Sin JS no se oculta nada: el estado inicial oculto solo existe con html.js.
+   Movimiento · «cierre suave»
+
+   Un solo momento armado: al entrar al inicio, las cuatro fotos del tablero se
+   abren como piezas que salen de la máquina, una detrás de otra (menos de 1 s).
+   El resto acompaña la lectura sin pedir atención:
+   - Las fotos asoman al bajar (pedido del cliente). El texto no se anima:
+     está siempre ahí para leerlo.
+   - La línea del proceso avanza con el scroll, atada a la posición de lectura.
+   - La regla del plazo se llena una vez, cuando aparece.
+   Todo parte de un estado ya visible. Sin JS no se oculta nada.
    ========================================================================== */
-.js [data-aparece] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity var(--t-aparece) var(--ease-salida), transform var(--t-aparece) var(--ease-salida);
+
+/* — 1. Entrada del inicio: las piezas del tablero se abren una tras otra — */
+@media (prefers-reduced-motion: no-preference) {
+  .tablero .panel {
+    animation: pieza-abre 720ms var(--ease-cajon) both;
+  }
+  .tablero__columna .panel:nth-child(1) { animation-delay: 90ms; }
+  .tablero__columna .panel:nth-child(2) { animation-delay: 150ms; }
+  .tablero__columna .panel:nth-child(3) { animation-delay: 200ms; }
+  .tablero :is(.panel__etiqueta, .panel__fila) {
+    animation: texto-asoma 480ms var(--ease-salida) both;
+  }
+  .tablero .panel--edificios :is(.panel__etiqueta, .panel__fila) { animation-delay: 260ms; }
+  .tablero__columna .panel:nth-child(1) :is(.panel__etiqueta, .panel__fila) { animation-delay: 340ms; }
+  .tablero__columna .panel:nth-child(2) :is(.panel__etiqueta, .panel__fila) { animation-delay: 400ms; }
+  .tablero__columna .panel:nth-child(3) :is(.panel__etiqueta, .panel__fila) { animation-delay: 450ms; }
 }
+/* Parte de una pieza ya visible (más de la mitad): nunca hay una pantalla vacía. */
+@keyframes pieza-abre {
+  from { clip-path: inset(0 42% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes texto-asoma {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* — 2. Fotos que asoman al bajar —
+   La foto ya se ve; le falta una franja de abajo que se abre como un cajón,
+   mientras la imagen se asienta. En las tarjetas con foto de fondo solo se
+   asienta la imagen (recortarla dejaría ver el fondo de la tarjeta). */
+.js [data-aparece] .foto,
 .js [data-aparece="foto"] {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 100% 0 round var(--r-3));
-  transition: clip-path 1000ms var(--ease-salida);
+  clip-path: inset(0 0 12% 0);
+  transition: clip-path var(--t-aparece) var(--ease-cajon);
 }
-.js [data-aparece].visible { opacity: 1; transform: none; }
-.js [data-aparece="foto"].visible { clip-path: inset(0 0 0 0 round var(--r-3)); }
+.js [data-aparece] img {
+  transform: scale(1.05);
+  transform-origin: 50% 0;
+  transition: transform 1000ms var(--ease-cajon);
+}
+.js [data-aparece].visible .foto,
+.js [data-aparece="foto"].visible { clip-path: inset(0 0 0 0); }
+.js [data-aparece].visible img { transform: none; }
 
-/* Escalonado dentro de grillas: los hijos aparecen uno tras otro */
-.js [data-aparece].visible:nth-child(2) { transition-delay: 80ms; }
-.js [data-aparece].visible:nth-child(3) { transition-delay: 160ms; }
-.js [data-aparece].visible:nth-child(4) { transition-delay: 240ms; }
-.js [data-aparece].visible:nth-child(5) { transition-delay: 320ms; }
+/* En grillas, las fotos de una misma fila entran escalonadas, con poco tiempo. */
+.js [data-aparece].visible:nth-child(4n + 2) :is(img, .foto) { transition-delay: 60ms; }
+.js [data-aparece].visible:nth-child(4n + 3) :is(img, .foto) { transition-delay: 110ms; }
+.js [data-aparece].visible:nth-child(4n + 4) :is(img, .foto) { transition-delay: 150ms; }
 
+/* — 3. Proceso: la línea dorada avanza con la lectura —
+   Donde el navegador lo permite, la línea de cada paso se llena según la
+   posición del scroll (del centro de la pantalla al paso siguiente). En los
+   demás, se completa cuando el paso llega a la mitad de la pantalla. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paso { view-timeline-name: --paso; }
+    .paso::after {
+      transition: none;
+      animation: linea-avanza linear both;
+      animation-timeline: --paso;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+  }
+}
+@keyframes linea-avanza {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* — 4. Accesibilidad: movimiento reducido —
+   Se quitan los desplazamientos, recortes y cambios de tamaño. Quedan los cambios
+   de color y opacidad, que explican estados (activo, abierto, enviado). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    transition-property: color, background-color, border-color, opacity, text-decoration-color, box-shadow !important;
+    transition-duration: 160ms !important;
     transition-delay: 0ms !important;
   }
-  .js [data-aparece], .js [data-aparece="foto"] { opacity: 1; transform: none; clip-path: none; }
+  *:not(.girando), *::before, *::after { animation: none !important; }
+  .girando { animation-duration: 1600ms !important; }
+
+  .js [data-aparece] img, .js [data-aparece] .foto, .js [data-aparece="foto"], .js .paso__foto { clip-path: none; transform: none; }
   .paso::after { transform: scaleY(1); }
   .plazo__relleno { transform: scaleX(1); }
-  .paso__foto img { transform: none; }
-  .form[data-estado="enviando"] .boton .girando { animation: none; }
+  .paso__foto img, .panel__foto { transform: none !important; }
+  .cab[data-estado="flotante"] { transform: none; }
+  .cab[data-estado="flotante"][data-oculta] { opacity: 0; visibility: hidden; }
 }
