@@ -202,11 +202,16 @@
 }
 .presenta h2 { max-width: 16ch; }
 .presenta .bajada { margin-top: var(--e-5); }
+.presenta__lema::before {
+  content: "";
+  width: 48px;
+  height: 2px;
+  background: var(--dorado-claro);
+}
 .presenta__lema {
-  display: inline-block;
+  display: grid;
+  gap: var(--e-3);
   margin-top: var(--e-6);
-  padding-left: var(--e-4);
-  border-left: 3px solid var(--dorado-claro);
   font-family: var(--f-titulo);
   font-size: var(--fs-3);
   font-weight: 500;
@@ -272,9 +277,9 @@
 .plazo__texto .bajada { color: var(--texto); }
 .plazo__obras {
   padding: var(--e-4) var(--e-5);
-  border-left: 3px solid var(--azul);
+  border: 1px solid var(--linea);
   background: var(--papel);
-  border-radius: 0 var(--r-1) var(--r-1) 0;
+  border-radius: var(--r-2);
   font-size: var(--fs-chico);
 }
 

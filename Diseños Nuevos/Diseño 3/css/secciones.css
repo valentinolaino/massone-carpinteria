@@ -331,16 +331,16 @@ a.tarjeta:focus-visible { outline-offset: 4px; border-radius: var(--r-3); }
   display: grid;
   gap: var(--e-2);
   padding: var(--e-5);
-  border-top: 3px solid var(--dorado);
+  border: 1px solid var(--linea);
   background: var(--papel);
-  border-radius: 0 0 var(--r-2) var(--r-2);
+  border-radius: var(--r-2);
 }
 .pasos-obra li::before {
   content: "0" counter(po);
   font-family: var(--f-titulo);
   font-size: var(--fs-2);
   font-weight: 600;
-  color: var(--azul);
+  color: var(--dorado-titulo);
 }
 .pasos-obra h3 { font-size: var(--fs-4); }
 .pasos-obra p { font-size: var(--fs-chico); color: var(--texto-suave); }

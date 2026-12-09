@@ -175,8 +175,8 @@ textarea.entrada { min-height: 140px; resize: vertical; }
 .resumen-errores {
   display: none;
   padding: var(--e-4) var(--e-5);
-  border-left: 4px solid var(--error);
-  border-radius: 0 var(--r-1) var(--r-1) 0;
+  border: 1px solid #E2B5AE;
+  border-radius: var(--r-2);
   background: var(--error-fondo);
   color: var(--error);
   font-weight: 600;
