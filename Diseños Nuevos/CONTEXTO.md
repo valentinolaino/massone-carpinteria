@@ -4,7 +4,7 @@ Este archivo es para cualquier persona o IA que vaya a trabajar en los **diseño
 
 **Fuentes:**
 - El plan de trabajo (requerimientos de las reuniones 1 y 2). **No está en el repo** porque tiene datos personales: pedíselo al equipo (ver §4).
-- [`analisis-reunion-muebleria.md`](analisis-reunion-muebleria.md): análisis y transcripción de la reunión 3, del 6 y 7 de diciembre de 2026, en la que el cliente revisó 10 diseños.
+- `analisis-reunion-muebleria.md` (**archivo local, no está en el repo**; ver §4): análisis y transcripción de la reunión 3, del 6 y 7 de diciembre de 2026, en la que el cliente revisó 10 diseños.
 - `Diseños antiguos/Jena/PRODUCT.md`.
 - Los README, briefs y código de `Diseños antiguos/`.
 
@@ -117,7 +117,7 @@ massone-carpinteria/
 ├── Diseños Nuevos/                ← ACÁ se trabaja ahora
 │   ├── CONTEXTO.md                (este archivo)
 │   ├── DISEÑO.md                  (dirección visual y de experiencia)
-│   ├── analisis-reunion-muebleria.md
+│   ├── (analisis-reunion-muebleria.md: solo copia local; git lo ignora)
 │   ├── Diseño 1/  Diseño 2/  Diseño 3/   (cada una con un README.md; acá van las propuestas)
 ├── Diseños antiguos/              ← propuestas de la reunión 3 (referencia)
 │   ├── Axel/    modelo-1, modelo-2, modelo-3
@@ -151,11 +151,11 @@ massone-carpinteria/
 ### Qué está fuera de git y por qué
 - **El plan de trabajo nunca se versiona.** Tiene **mails y teléfonos personales** del equipo y condiciones de pago, y el repo es público. El `.gitignore` ignora cualquier archivo cuyo nombre empiece por `Plan de trabajo`, en cualquier carpeta y versión. Cada integrante guarda su copia local (por ejemplo, en `Recursos/`). No lo fuerces con `git add -f` ni lo subas con otro nombre.
 - **Cachés de impeccable** (`hook.cache*.json`, `hook.pending.json`, `config.local.json`): ignorados por el `.gitignore`; se regeneran solos. `.impeccable/config.json` sí se versiona.
-- ⚠️ **`analisis-reunion-muebleria.md`** reproduce una conversación privada con el cliente (opiniones, fechas de pago). Decidan si corresponde subirlo a un repo público.
+- **`analisis-reunion-muebleria.md` tampoco se versiona.** Reproduce una conversación privada con el cliente, con opiniones y fechas de pago. El `.gitignore` ignora `analisis-reunion-*.md` en cualquier carpeta. Se comparte por fuera del repo, y quien lo tenga lo deja en `Diseños Nuevos/`. Las citas de `DISEÑO.md` alcanzan para trabajar sin él.
 
 ## 5. Cómo trabajar en el repo
 
-1. **Leé** este archivo, `DISEÑO.md` y, para detalles o citas textuales, `analisis-reunion-muebleria.md`. El plan de trabajo no está en el repo: pedíselo al equipo.
+1. **Leé** este archivo, `DISEÑO.md` y, para detalles o citas textuales, `analisis-reunion-muebleria.md` si tenés la copia local (no está en el repo). El plan de trabajo no está en el repo: pedíselo al equipo.
 2. **Cada diseño nuevo va en su carpeta:** `Diseños Nuevos/Diseño 1`, `Diseño 2`, `Diseño 3`. Las tres siguen la misma dirección de `DISEÑO.md` y **varían dentro de ella**: no son tres conceptos opuestos.
 3. **`Diseños antiguos/` es referencia: no se modifica.** Si querés reutilizar algo (un componente, el configurador, un formulario), **copialo** a la carpeta nueva y adaptalo.
 4. **Tecnología:** ⚠️ no hay una decisión para esta ronda.

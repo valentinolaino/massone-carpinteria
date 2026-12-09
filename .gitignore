@@ -40,3 +40,7 @@ out/
 **/.impeccable/hook.cache*.json
 **/.impeccable/hook.pending.json
 **/.impeccable/config.local.json
+
+# Transcripción y análisis de reuniones con el cliente: conversación privada.
+# Se comparte por fuera del repo.
+**/analisis-reunion-*.md

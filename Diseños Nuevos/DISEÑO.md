@@ -1,6 +1,6 @@
 # Dirección de diseño · Diseños Nuevos
 
-Qué tienen que hacer los diseños nuevos de Carpintería Massone, según lo que el cliente (Ale) eligió y descartó en la reunión del 6 y 7 de diciembre de 2026, más los requerimientos del plan de trabajo. El contexto del negocio y del repo está en [`CONTEXTO.md`](CONTEXTO.md). Las citas textuales y su ubicación en el video están en [`analisis-reunion-muebleria.md`](analisis-reunion-muebleria.md).
+Qué tienen que hacer los diseños nuevos de Carpintería Massone, según lo que el cliente (Ale) eligió y descartó en la reunión del 6 y 7 de diciembre de 2026, más los requerimientos del plan de trabajo. El contexto del negocio y del repo está en [`CONTEXTO.md`](CONTEXTO.md). Las citas textuales completas y su ubicación en el video están en `analisis-reunion-muebleria.md`: es un **archivo local, no está en el repo** (ver `CONTEXTO.md` §4).
 
 > **Convención**
 > - ✅ **Lo pidió el cliente** (cita entre comillas cuando la hay).
@@ -192,4 +192,4 @@ Base del plan: ficha estilo Mercado Libre con todas las variantes en la misma p�
 | Resumen «Tu elección» + fotos de detalle | `Jena/Diseño1/producto.html`, `Jena/Diseño3/producto.html` |
 | Proceso con foto por paso, animaciones con scroll, preguntas frecuentes | `Jena/Diseño4/` |
 | Obras grandes / medianas / chicas | `Jena/Diseño3/edificios.html`, `Jena/Diseño4/edificios.html` |
-| Opiniones textuales del cliente sobre cada uno | `../Diseños Nuevos/analisis-reunion-muebleria.md`, §2 |
+| Opiniones textuales del cliente sobre cada uno | `analisis-reunion-muebleria.md`, §2 (copia local, fuera del repo) |
