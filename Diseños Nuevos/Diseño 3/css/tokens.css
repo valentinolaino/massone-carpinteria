@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Tokens · Diseño 3 «Tablero de obra»
+   Una sola fuente de verdad para color, tipografía, espacios, forma y movimiento.
+   Paleta del logo (Recursos/Logo.png). El Pantone oficial está pendiente:
+   estos valores son de referencia, no oficiales.
+   ========================================================================== */
+:root {
+  /* — Marca — */
+  --azul: #1E3152;            /* azul del logo: texto fuerte, botón principal, bloques */
+  --azul-900: #121E34;        /* fondo de los bloques azules con foto */
+  --azul-700: #2D3E5B;        /* hover del botón principal */
+  --azul-200: #C9D0DD;
+  --azul-100: #E7EBF2;        /* superficies suaves (estado activo) */
+  --dorado: #AE8C37;          /* dorado del logo: líneas, marcas, gráficos (no texto chico) */
+  --dorado-claro: #D4B04A;    /* dorado sobre azul (6.2:1) */
+  --dorado-titulo: #9A7A2A;   /* palabra clave en títulos grandes sobre crema (3.7:1, texto grande) */
+  --dorado-texto: #7A5F1C;    /* dorado para texto chico sobre claro (5.5:1) */
+  --dorado-100: #F3EBD6;
+
+  /* — Superficies — */
+  --fondo: #F7F5F0;           /* crema de fondo, del logo sobre papel */
+  --papel: #FFFFFF;
+  --piedra: #EDEAE2;          /* superficie secundaria */
+  --linea: #DCD6C9;
+  --linea-fuerte: #B5AE9E;
+
+  /* — Texto — */
+  --texto: #1A2233;
+  --texto-suave: #4D5566;     /* 6.9:1 sobre crema */
+  --texto-invertido: #FFFFFF;
+  --texto-invertido-suave: #C3CBDA; /* sobre azul-900 */
+
+  /* — Estados — */
+  --error: #A3362A;
+  --error-fondo: #FBEDEA;
+  --ok: #2E5E46;
+  --ok-fondo: #E8F1EC;
+  --wa: #1F7A4D;              /* verde WhatsApp oscurecido para AA con blanco (5.3:1) */
+  --wa-hover: #17633E;
+  --foco: #1E3152;
+  --foco-invertido: #D4B04A;
+
+  /* — Muestras de color de placa (ejemplo: la paleta real de placas está a confirmar) — */
+  --placa-blanco: #F4F3EF;
+  --placa-gris: #B9B8B2;
+  --placa-grafito: #4A4C50;
+  --placa-roble: #C9A57A;
+  --placa-nogal: #7A5236;
+  --placa-azul: #2D3E5B;
+
+  /* — Tipografía (propuesta, a confirmar con el cliente) —
+     Jost: sans geométrica prolija, «no tan recta, tampoco firulete», en 500–600.
+     Public Sans: texto sobrio y muy legible a tamaños grandes. */
+  --f-titulo: "Jost", "Avenir Next", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --f-texto: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-mega: clamp(2.75rem, 6.2vw, 5.5rem);    /* 44 → 88 */
+  --fs-1: clamp(2.25rem, 4.4vw, 3.75rem);      /* 36 → 60 */
+  --fs-2: clamp(1.75rem, 3vw, 2.625rem);       /* 28 → 42 */
+  --fs-3: clamp(1.375rem, 1.9vw, 1.75rem);     /* 22 → 28 */
+  --fs-4: 1.25rem;                              /* 20 */
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.3125rem);/* 18 → 21 */
+  --fs-base: 1.125rem;                          /* 18: público mayor, todo grande y claro */
+  --fs-chico: 1rem;                             /* 16 */
+  --fs-mini: 0.875rem;                          /* 14: solo rótulos */
+
+  --lh-titulo: 1.08;
+  --lh-texto: 1.6;
+  --peso-titulo: 600;
+  --peso-sub: 500;
+
+  /* — Espacios (base 4) — */
+  --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px; --e-5: 24px;
+  --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px; --e-10: 128px;
+  --margen: clamp(20px, 4vw, 56px);
+  --ancho: 1320px;
+  --ancho-texto: 64ch;
+  --seccion: clamp(64px, 9vw, 128px);
+
+  /* — Forma — */
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 16px;
+  --r-pill: 999px;
+  --sombra-1: 0 1px 2px rgb(18 30 52 / 0.06), 0 2px 8px rgb(18 30 52 / 0.06);
+  --sombra-2: 0 4px 12px rgb(18 30 52 / 0.08), 0 16px 40px rgb(18 30 52 / 0.10);
+
+  /* — Cabecera — */
+  --cab-alto: 72px;
+  --cab-margen: 12px;
+  --cab-vidrio: rgb(247 245 240 / 0.74);
+
+  /* — Movimiento — */
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-rapido: 180ms;
+  --t-ui: 260ms;
+  --t-panel: 560ms;
+  --t-aparece: 800ms;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --cab-alto: 60px;
+    --cab-margen: 8px;
+    --fs-base: 1.0625rem;
+  }
+}
