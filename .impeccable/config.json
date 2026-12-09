@@ -1,0 +1,461 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño2/*.html"
+        ],
+        "createdAt": "2026-11-25T22:25:00.303Z",
+        "reason": "agent verified in screenshots: .lamina padding is clamp(20px,3vw,44px); detector does not resolve clamp()"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño2/*.html"
+        ],
+        "createdAt": "2026-11-25T22:25:00.317Z",
+        "reason": "agent decision per brief: 45° hatch is the section hatching of technical drawing (concept 'Del plano al mueble'), used for photo placeholders and disabled options"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño2/*.html"
+        ],
+        "createdAt": "2026-11-25T22:25:00.330Z",
+        "reason": "agent decision per brief: graph-paper grid only inside the plan-upload dropzone, where drawings are dropped"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño2/index.html"
+        ],
+        "createdAt": "2026-11-25T22:25:00.343Z",
+        "reason": "agent verified: div.pf-cut is the animated CNC cut line of the plan-to-photo transition, not a card accent"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño2/producto.html"
+        ],
+        "createdAt": "2026-11-25T22:32:49.618Z",
+        "reason": "agent verified: div.pf-cut is the animated CNC cut line of the plan-to-photo transition (same element as index.html), not a card accent"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "Diseno3/*.html"
+        ],
+        "createdAt": "2026-11-25T23:15:01.620Z",
+        "reason": "brief del cliente (Diseno3/brief.md): 'Tema claro: fondo claro y cálido, como la mesa donde se apoyan las muestras'"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Diseno3/*.html"
+        ],
+        "createdAt": "2026-11-25T23:15:01.634Z",
+        "reason": "agent decision per brief: wood grain (veta) of Roble/Nogal board samples, product content not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseno3/*.html"
+        ],
+        "createdAt": "2026-11-25T23:15:01.648Z",
+        "reason": "agent verified in screenshots: sections/strip/quote use clamp() padding (20–52px); detector does not resolve clamp()"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-30T06:55:43.343Z",
+        "reason": "Agent decision: display face chosen to differ from proposals 1 (Archivo) and 2 (IBM Plex) per the brief"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-30T06:55:43.356Z",
+        "reason": "Agent decision: neutral text face paired with Instrument Serif; brief asks for impeccable reading text and fonts not used by the other proposals"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/index.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.369Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/edificios.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.382Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/contacto.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.396Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/hoja.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.408Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/home.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.420Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/modulares.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.433Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/empresarial.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.446Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/404.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.459Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/pausa.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.473Z",
+        "reason": "Agent decision: flagged containers are full-bleed sections or hairline-ruled lists/tables whose cells carry their own 12–36px padding (verified in screenshots)"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/index.html"
+        ],
+        "createdAt": "2026-11-30T06:55:43.485Z",
+        "reason": "Agent decision: 'días' is 0.3em of a clamp(9rem,22vw,20rem) numeral, ≥43px rendered at 390–1440px; detector measured without layout"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/*.html"
+        ],
+        "createdAt": "2026-11-30T06:55:54.158Z",
+        "reason": "Agent decision: the only repeating-gradient is .sw__chip--veta, the wood-grain swatch for Roble/Nogal (material from the subject's world, not decoration)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "Diseños antiguos/Jena/Diseño3/hoja.html"
+        ],
+        "createdAt": "2026-11-30T06:55:54.174Z",
+        "reason": "Agent decision: radial light falloff inside .ph photo placeholders that stand in for real photography, not a page glow"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "diseno4/edificios.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.837Z",
+        "reason": "Agent decision: inset 3px gold lip on the gola (hidden-handle slot) is the brief's interaction indicator, not a side-tab accent"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "diseno4/hoja.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.851Z",
+        "reason": "Agent decision: inset 3px gold lip on the gola (hidden-handle slot) is the brief's interaction indicator, not a side-tab accent"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/modulares.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.864Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/modulares.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.876Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/index.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.889Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/index.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.902Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/home.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.915Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/home.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.927Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/hoja.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.940Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/hoja.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.953Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/empresarial.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.966Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/empresarial.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.979Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/edificios.html"
+        ],
+        "createdAt": "2026-11-30T23:16:22.992Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/edificios.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.004Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/cotizacion.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.018Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/cotizacion.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.031Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/contacto.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.043Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/contacto.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.056Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/404.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.069Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/404.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.082Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/piezas.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.095Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/piezas.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.109Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/pausa.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.122Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/pausa.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.134Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "diseno4/producto.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.148Z",
+        "reason": "Agent decision: fronts sit flush with 4px gaps on purpose (the 3 mm reveal between furniture doors, brief concept); cells carry their own padding, verified in screenshots"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "diseno4/producto.html"
+        ],
+        "createdAt": "2026-11-30T23:16:23.161Z",
+        "reason": "Agent decision: wood grain of the Roble melamine swatch/drawing, product material not decoration"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "diseno4/assets/css/estructura.css"
+        ],
+        "createdAt": "2026-11-30T23:16:29.671Z",
+        "reason": "Agent decision: only hit is .interior__dato border-left, the 2 mm division between shelf compartments in the section interior (concept 'El sitio es un mueble'), not a card accent"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "diseno4/assets/css/estructura.css"
+        ],
+        "createdAt": "2026-11-30T23:16:29.687Z",
+        "reason": "Agent decision: hits are the shelf edge (estante) and the floor line under furniture drawn to scale, literal furniture parts per brief"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "diseno4/assets/css/hoja.css"
+        ],
+        "createdAt": "2026-11-30T23:16:29.702Z",
+        "reason": "Agent decision: floor line under the furniture bench in the design sheet"
+      }
+    ]
+  }
+}
