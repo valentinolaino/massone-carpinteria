@@ -3,7 +3,7 @@
 Este archivo es para cualquier persona o IA que vaya a trabajar en los **diseños nuevos** del sitio de Carpintería Massone. Junta lo que hay que saber sin depender de conversaciones anteriores. Lo visual y de experiencia está en [`DISEÑO.md`](DISEÑO.md).
 
 **Fuentes:**
-- `Recursos/Plan de trabajo · Carpintería Massone.md` (requerimientos de las reuniones 1 y 2).
+- El plan de trabajo (requerimientos de las reuniones 1 y 2). **No está en el repo** porque tiene datos personales: pedíselo al equipo (ver §4).
 - [`analisis-reunion-muebleria.md`](analisis-reunion-muebleria.md): análisis y transcripción de la reunión 3, del 6 y 7 de diciembre de 2026, en la que el cliente revisó 10 diseños.
 - `Diseños antiguos/Jena/PRODUCT.md`.
 - Los README, briefs y código de `Diseños antiguos/`.
@@ -110,7 +110,7 @@ Los requerimientos **RF-01 a RF-16** y **RNF-01 a RNF-11** están en el plan de 
 
 ## 4. Estructura del repo
 
-Repo git `massone-carpinteria` (GitHub `valentinolaino/massone-carpinteria`, **público**). Rama principal `main`; existe además `Correcion-de-diseños`.
+Repo git `massone-carpinteria` (GitHub `valentinolaino/massone-carpinteria`, **público**). Rama única: `main`.
 
 ```
 massone-carpinteria/
@@ -118,14 +118,14 @@ massone-carpinteria/
 │   ├── CONTEXTO.md                (este archivo)
 │   ├── DISEÑO.md                  (dirección visual y de experiencia)
 │   ├── analisis-reunion-muebleria.md
-│   ├── Diseño 1/  Diseño 2/  Diseño 3/   (vacías, con .gitkeep)
+│   ├── Diseño 1/  Diseño 2/  Diseño 3/   (cada una con un README.md; acá van las propuestas)
 ├── Diseños antiguos/              ← propuestas de la reunión 3 (referencia)
 │   ├── Axel/    modelo-1, modelo-2, modelo-3
 │   ├── Valen/   Diseño 1, Diseño 2, Diseño 3
 │   └── Jena/    Diseño1 … Diseño4, PRODUCT.md
 ├── Recursos/
 │   ├── Logo.png                   (logo del cliente: fuente de la paleta)
-│   └── Plan de trabajo · Carpintería Massone.md   (no versionado, ver abajo)
+│   └── (Plan de trabajo: solo en copias locales; git lo ignora, ver abajo)
 ├── .claude/ .agents/ skills-lock.json   (skill «web-design-guidelines» para agentes)
 ├── .impeccable/config.json        (reglas de la herramienta impeccable)
 ├── README.md  LICENSE  .gitignore
@@ -149,13 +149,13 @@ massone-carpinteria/
 `node_modules/` de Axel están instalados localmente pero ignorados por git. La autoría de cada carpeta se confirma por la ruta y por el orden de presentación en la reunión.
 
 ### Qué está fuera de git y por qué
-- **`Recursos/Plan de trabajo · Carpintería Massone.md`** está excluido **solo en esta copia local** (`.git/info/exclude`), porque el repo es público y el plan tiene **mails y teléfonos personales** del equipo y condiciones comerciales. **No lo subas** sin quitar esos datos.
-- **`.impeccable/hook.cache*.json`** son cachés de la herramienta; están excluidos localmente.
+- **El plan de trabajo nunca se versiona.** Tiene **mails y teléfonos personales** del equipo y condiciones de pago, y el repo es público. El `.gitignore` ignora cualquier archivo cuyo nombre empiece por `Plan de trabajo`, en cualquier carpeta y versión. Cada integrante guarda su copia local (por ejemplo, en `Recursos/`). No lo fuerces con `git add -f` ni lo subas con otro nombre.
+- **Cachés de impeccable** (`hook.cache*.json`, `hook.pending.json`, `config.local.json`): ignorados por el `.gitignore`; se regeneran solos. `.impeccable/config.json` sí se versiona.
 - ⚠️ **`analisis-reunion-muebleria.md`** reproduce una conversación privada con el cliente (opiniones, fechas de pago). Decidan si corresponde subirlo a un repo público.
 
 ## 5. Cómo trabajar en el repo
 
-1. **Leé** este archivo, `DISEÑO.md` y, para detalles o citas textuales, `analisis-reunion-muebleria.md`. El plan está en `Recursos/`.
+1. **Leé** este archivo, `DISEÑO.md` y, para detalles o citas textuales, `analisis-reunion-muebleria.md`. El plan de trabajo no está en el repo: pedíselo al equipo.
 2. **Cada diseño nuevo va en su carpeta:** `Diseños Nuevos/Diseño 1`, `Diseño 2`, `Diseño 3`. Las tres siguen la misma dirección de `DISEÑO.md` y **varían dentro de ella**: no son tres conceptos opuestos.
 3. **`Diseños antiguos/` es referencia: no se modifica.** Si querés reutilizar algo (un componente, el configurador, un formulario), **copialo** a la carpeta nueva y adaptalo.
 4. **Tecnología:** ⚠️ no hay una decisión para esta ronda.
