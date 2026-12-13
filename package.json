@@ -1,0 +1,24 @@
+{
+  "name": "massone-carpinteria",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valentinolaino/massone-carpinteria.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/valentinolaino/massone-carpinteria/issues"
+  },
+  "homepage": "https://github.com/valentinolaino/massone-carpinteria#readme",
+  "dependencies": {
+    "@google/gemini-cli": "^0.73.0"
+  }
+}

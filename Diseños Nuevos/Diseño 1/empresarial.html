@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16294E">
+  <title>Empresarial · Carpintería Massone</title>
+  <meta name="description" content="Recepción corporativa, estaciones de trabajo, coffee point, phone booth, lockers y trabajos específicos a requerimiento.">
+  <link rel="icon" href="assets/img/isotipo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="container-wide header-main">
+      <a class="brand-link" href="index.html" aria-label="Carpintería Massone, inicio">
+        <span class="brand-emblem">
+          <img src="assets/img/isotipo.png" alt="Isotipo Carpintería Massone" class="brand-logo-img" width="48" height="34">
+        </span>
+        <span class="brand-text-block">
+          <span class="brand-name">Carpintería Massone</span>
+          <span class="brand-sub">Carpintería mecánica · CNC</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="edificios.html">Edificios</a>
+        <a class="nav-link active" href="empresarial.html" aria-current="page">Empresarial</a>
+        <a class="nav-link" href="modulares.html">Modulares y placares</a>
+        <a class="nav-link" href="home.html">Massone Home</a>
+        <a class="nav-link nav-link-custom" href="personalizada.html">Cotización personalizada</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-cart-link" href="producto.html#pedido-general" aria-label="Ver pedido general armado">
+          <span class="header-cart-label">Mi pedido</span>
+          <span class="header-cart-count" id="header-cart-count">0</span>
+        </a>
+        <a class="btn btn-primary btn-sm btn-quote-desktop" href="#cotizar-empresarial">Realizar cotización</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="edificios.html"><span>Edificios</span><span class="mobile-nav-tag">Constructoras</span></a></li>
+      <li><a class="mobile-nav-link active" href="empresarial.html"><span>Empresarial</span><span class="mobile-nav-tag">Empresas</span></a></li>
+      <li><a class="mobile-nav-link" href="modulares.html"><span>Modulares y placares</span><span class="mobile-nav-tag">Serie y vano</span></a></li>
+      <li><a class="mobile-nav-link" href="home.html"><span>Massone Home</span><span class="mobile-nav-tag">Hogar</span></a></li>
+      <li><a class="mobile-nav-link" href="personalizada.html"><span>Cotización personalizada</span><span class="mobile-nav-tag">A medida</span></a></li>
+      <li><a class="mobile-nav-link" href="producto.html"><span>Configurador de muebles</span><span class="mobile-nav-tag">Modulares y Home</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a class="btn btn-primary btn-lg" href="#cotizar-empresarial">Realizar cotización</a>
+      <a class="btn btn-outline-light" href="index.html">Volver al inicio</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="empresarial-titulo">
+      <img class="page-hero-bg" src="assets/img/oficina-corporativa.jpg" data-foto="[Foto: oficina corporativa con muebles de madera]" alt="Oficina corporativa equipada (foto de ejemplo)" width="1600" height="1067" fetchpriority="high">
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+            <ol class="breadcrumb-list">
+              <li><a href="index.html">Inicio</a></li>
+              <li aria-hidden="true">/</li>
+              <li>Empresarial</li>
+            </ol>
+          </nav>
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Para empresas y estudios</span>
+          <h1 id="empresarial-titulo">Mobiliario corporativo en <em>mosaico y a medida.</em></h1>
+          <p class="page-hero-lead">
+            Fabricamos recepciones, estaciones de trabajo, coffee points, phone booths, lockers y equipamiento específico según el plano de tu estudio u oficina. Entrega con instalación o sin colocar.
+          </p>
+          <div class="page-hero-actions">
+            <a class="btn btn-primary" href="#cotizar-empresarial">Realizar cotización empresarial</a>
+            <a class="btn btn-outline-light" href="#espacios-empresarial">Ver espacios corporativos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primero: opciones grandes con foto + pestañas por clic -->
+    <section class="section" id="espacios-empresarial" aria-labelledby="espacios-titulo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Soluciones corporativas</span>
+          <h2 class="section-title" id="espacios-titulo">Espacios que <em>equipamos.</em></h2>
+          <p class="section-desc">Seleccioná una categoría haciendo clic para filtrar los espacios o recorré el mosaico completo.</p>
+        </div>
+
+        <div class="photo-tabs-grid" role="group" aria-label="Filtrar soluciones empresariales" data-tab-group="empresarial" data-tab-target=".empresarial-card-item">
+          <button class="photo-tab-btn active" type="button" data-filter="all" aria-pressed="true">
+            <img src="assets/img/oficina-corporativa.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">Ver todas</span>
+            <span class="photo-tab-sub">5 categorías</span>
+          </button>
+          <button class="photo-tab-btn" type="button" data-filter="recepcion" aria-pressed="false">
+            <img src="assets/img/recepcion-corporativa.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">Recepción corporativa</span>
+            <span class="photo-tab-sub">Ingresos</span>
+          </button>
+          <button class="photo-tab-btn" type="button" data-filter="estaciones" aria-pressed="false">
+            <img src="assets/img/puestos-trabajo.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">Estaciones y coffee point</span>
+            <span class="photo-tab-sub">Open space</span>
+          </button>
+          <button class="photo-tab-btn" type="button" data-filter="booth" aria-pressed="false">
+            <img src="assets/img/phone-booth.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">Phone booth</span>
+            <span class="photo-tab-sub">Cabinas</span>
+          </button>
+          <button class="photo-tab-btn" type="button" data-filter="lockers" aria-pressed="false">
+            <img src="assets/img/lockers.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">Lockers</span>
+            <span class="photo-tab-sub">Guardado</span>
+          </button>
+          <button class="photo-tab-btn" type="button" data-filter="requerimiento" aria-pressed="false">
+            <img src="assets/img/sala-reuniones.jpg" alt="" loading="lazy">
+            <div class="photo-tab-overlay" aria-hidden="true"></div>
+            <span class="photo-tab-label">A requerimiento</span>
+            <span class="photo-tab-sub">Específicos</span>
+          </button>
+        </div>
+
+        <div class="options-mosaic-grid">
+          <article class="option-photo-card is-featured empresarial-card-item" data-category="recepcion">
+            <div class="option-photo-visual">
+              <img src="assets/img/recepcion-corporativa.jpg" data-foto="[Foto: recepción corporativa]" alt="Mostrador de recepción corporativa (foto de ejemplo)" loading="lazy" width="1600" height="1200">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">01 · Ingreso y atención</span>
+              <h3 class="option-photo-title">Recepción corporativa</h3>
+              <p class="option-photo-desc">Mostradores a medida con frentes lisos, acanalados o curvos, pasacables internos y guardado operativo para el equipo de recepción.</p>
+            </div>
+          </article>
+
+          <article class="option-photo-card empresarial-card-item" data-category="estaciones">
+            <div class="option-photo-visual">
+              <img src="assets/img/puestos-trabajo.jpg" data-foto="[Foto: estaciones de trabajo]" alt="Escritorios en línea y puestos de trabajo (foto de ejemplo)" loading="lazy" width="1600" height="1065">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">02 · Operación diaria</span>
+              <h3 class="option-photo-title">Estaciones de trabajo</h3>
+              <p class="option-photo-desc">Islas y escritorios en línea para equipos, con cajoneras rodantes o fijas y canalización técnica.</p>
+            </div>
+          </article>
+
+          <article class="option-photo-card empresarial-card-item" data-category="estaciones">
+            <div class="option-photo-visual">
+              <img src="assets/img/coffee-point.jpg" data-foto="[Foto: coffee point de oficina]" alt="Coffee point con bajo mesada y alacenas (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">03 · Áreas comunes</span>
+              <h3 class="option-photo-title">Coffee point</h3>
+              <p class="option-photo-desc">Módulos para cafeteras, dispenser, frigobar bajo mesada y cestos integrados en un solo bloque.</p>
+            </div>
+          </article>
+
+          <article class="option-photo-card empresarial-card-item" data-category="booth">
+            <div class="option-photo-visual">
+              <img src="assets/img/phone-booth.jpg" data-foto="[Foto: phone booth en oficina]" alt="Cabinas phone booth dentro de oficina (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">04 · Privacidad</span>
+              <h3 class="option-photo-title">Phone booth</h3>
+              <p class="option-photo-desc">Cabinas individuales para llamadas y videollamadas en plantas abiertas. <span class="tbd">[especificaciones acústicas a confirmar]</span></p>
+            </div>
+          </article>
+
+          <article class="option-photo-card empresarial-card-item" data-category="lockers">
+            <div class="option-photo-visual">
+              <img src="assets/img/lockers.jpg" data-foto="[Foto: lockers corporativos]" alt="Lockers numerados de melamina con cerradura (foto de ejemplo)" loading="lazy" width="1600" height="1128">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">05 · Guardado personal</span>
+              <h3 class="option-photo-title">Lockers</h3>
+              <p class="option-photo-desc">Baterías de lockers con cerradura o ranura buzón, cortadas en CNC para oficinas híbridas y vestuarios.</p>
+            </div>
+          </article>
+
+          <article class="option-photo-card is-featured empresarial-card-item" data-category="requerimiento">
+            <div class="option-photo-visual">
+              <img src="assets/img/sala-reuniones.jpg" data-foto="[Foto: trabajos específicos a requerimiento]" alt="Sala de reuniones con mobiliario corporativo a medida (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="option-photo-body">
+              <span class="option-photo-tag">06 · A medida del estudio</span>
+              <h3 class="option-photo-title">Trabajos específicos a requerimiento</h3>
+              <p class="option-photo-desc">Mesas de directorio, credenzas, revestimientos ranurados y archivos especiales desarrollados sobre el plano del estudio de arquitectura.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario Empresarial: mismo esquema completo que Edificios, con plano obligatorio -->
+    <section class="section section-alt" id="cotizar-empresarial" aria-labelledby="form-emp-titulo">
+      <div class="container">
+        <div class="quote-page-layout">
+          <aside class="direct-contact-sidebar">
+            <div class="direct-box-blue">
+              <div class="direct-box-kicker">Atención a empresas y estudios</div>
+              <h2 class="direct-box-title">¿Preferís escribir directo?</h2>
+              <p class="direct-box-desc">Mandanos los planos de tu oficina o estudio por WhatsApp y te respondemos con el presupuesto a medida.</p>
+              <div class="direct-box-actions">
+                <a class="btn btn-whatsapp" href="https://wa.me/5491100000000?text=Hola%20Carpinter%C3%ADa%20Massone.%20Quiero%20cotizar%20mobiliario%20Empresarial." target="_blank" rel="noopener noreferrer">
+                  Escribir por WhatsApp ↗
+                </a>
+                <a class="btn btn-outline-light" href="mailto:presupuestos@carpinteriamassone.com?subject=Cotizaci%C3%B3n%20Empresarial">
+                  Enviar mail directo
+                </a>
+              </div>
+              <p class="product-card-desc"><span class="tbd">WhatsApp y mail: [dato a confirmar]</span></p>
+            </div>
+
+            <div class="direct-help-card">
+              <h3 class="direct-help-title">Documentación admitida</h3>
+              <ul class="direct-help-list">
+                <li><strong>Planos:</strong> PDF obligatorio (podés subir hasta 15 o más archivos).</li>
+                <li><strong>Entrega:</strong> Con instalación en oficina o sin colocar.</li>
+                <li><strong>Cotización:</strong> 100% a medida del proyecto.</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="form-card">
+            <div class="form-header-meta">
+              <div>
+                <span class="form-meta-tag">Línea 02 · Empresarial</span>
+                <h2 id="form-emp-titulo">Realizar cotización empresarial</h2>
+              </div>
+              <span class="badge badge-navy">Plano obligatorio</span>
+            </div>
+
+            <form id="quote-form" class="form-grid" data-require-plan="true" data-linea-name="Empresarial" novalidate>
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="nombre">Nombre <span class="label-required">Obligatorio</span></label>
+                  <input class="form-input" id="nombre" name="nombre" type="text" autocomplete="given-name" required placeholder="Tu nombre">
+                  <span class="field-error-msg">Ingresá tu nombre.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="apellido">Apellido <span class="label-required">Obligatorio</span></label>
+                  <input class="form-input" id="apellido" name="apellido" type="text" autocomplete="family-name" required placeholder="Tu apellido">
+                  <span class="field-error-msg">Ingresá tu apellido.</span>
+                </div>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="empresa">Empresa o estudio <span class="label-required">Obligatorio</span></label>
+                  <input class="form-input" id="empresa" name="empresa" type="text" autocomplete="organization" required placeholder="Nombre de la empresa o estudio de arquitectura">
+                  <span class="field-error-msg">Indicá la empresa o estudio.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="colocacion">Modalidad de entrega <span class="label-optional">Opcional</span></label>
+                  <select class="form-select" id="colocacion" name="colocacion">
+                    <option value="Con instalación en oficina">Con instalación en oficina</option>
+                    <option value="Sin colocar (solo fabricación y envío)">Sin colocar (solo fabricación y envío)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="email">Mail <span class="label-required">Obligatorio</span></label>
+                  <input class="form-input" id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.com">
+                  <span class="field-error-msg">Ingresá un mail válido.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="telefono">WhatsApp <span class="label-required">Obligatorio</span></label>
+                  <input class="form-input" id="telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="+54 9 11 ...">
+                  <span class="field-error-msg">Ingresá un número de WhatsApp.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="quote-description">Descripción del equipamiento <span class="label-required">Obligatorio · máx. 600</span></label>
+                <textarea class="form-textarea" id="quote-description" name="descripcion" rows="4" maxlength="600" required placeholder="Detallá qué espacios equipás (recepción, puestos, coffee point, phone booth, lockers), cantidades y ubicación."></textarea>
+                <div class="char-counter-text" id="desc-char-counter">0 / 600 caracteres</div>
+                <span class="field-error-msg">Describí el equipamiento a cotizar.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="file-attachments">Planos o renders en PDF <span class="label-required">Obligatorio (permite múltiples)</span></label>
+                <div class="file-upload-zone" id="file-drop-zone" tabindex="0" role="button" aria-label="Adjuntar planos en PDF">
+                  <input class="file-input-hidden" id="file-attachments" name="planos" type="file" accept=".pdf,application/pdf" multiple>
+                  <svg class="file-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                  <div class="file-upload-title">Hacé clic o arrastrá tus archivos PDF</div>
+                  <div class="file-upload-hint">Podés subir múltiples planos PDF (hasta 25 MB cada uno).</div>
+                  <div class="uploaded-files-list" id="uploaded-files-list"></div>
+                </div>
+                <span class="field-error-msg" id="file-error-msg">Adjuntá al menos un plano en PDF.</span>
+              </div>
+
+              <div class="form-actions-row">
+                <button class="btn btn-primary btn-lg" id="form-submit-btn" type="submit">Preparar cotización empresarial</button>
+                <span class="product-card-desc">Genera un enlace directo a WhatsApp y correo con tu consulta.</span>
+              </div>
+
+              <div class="form-submit-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a class="footer-brand-logo" href="index.html">
+            <span class="brand-emblem">
+              <img src="assets/img/isotipo.png" alt="Logo Carpintería Massone" class="footer-logo-img" width="48" height="34">
+            </span>
+            <div>
+              <div class="footer-brand-title">Carpintería Massone</div>
+              <div class="footer-brand-sub">Carpintería mecánica · CNC</div>
+            </div>
+          </a>
+          <p class="footer-tagline">Equipamiento en serie y a medida para edificios, empresas, modulares y hogares.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Líneas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="edificios.html">Edificios</a></li>
+            <li><a class="footer-link" href="empresarial.html">Empresarial</a></li>
+            <li><a class="footer-link" href="modulares.html">Modulares y placares</a></li>
+            <li><a class="footer-link" href="home.html">Massone Home</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Herramientas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="producto.html">Configurador</a></li>
+            <li><a class="footer-link" href="cotizacion.html">Realizar cotización</a></li>
+            <li><a class="footer-link footer-link-special" href="personalizada.html">Cotización personalizada</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contacto</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item"><span class="footer-contact-label">WhatsApp</span><span class="footer-contact-val">+54 9 11 0000-0000 <span class="tbd">[dato a confirmar]</span></span></li>
+            <li class="footer-contact-item"><span class="footer-contact-label">Correo</span><span class="footer-contact-val">presupuestos@carpinteriamassone.com <span class="tbd">[dato a confirmar]</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Prototipo Diseño 1 · Carpintería Massone.</span>
+      <a class="back-to-top" href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</body>
+</html>

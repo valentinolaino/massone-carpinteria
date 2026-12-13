@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16294E">
+  <title>Carpintería Massone · Muebles en serie y carpintería mecánica</title>
+  <meta name="description" content="Carpintería mecánica con centro de trabajo CNC. Mobiliario para edificios, empresas, modulares, placares y Massone Home.">
+  <link rel="icon" href="assets/img/isotipo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="container-wide header-main">
+      <a class="brand-link" href="index.html" aria-label="Carpintería Massone, inicio">
+        <span class="brand-emblem">
+          <img src="assets/img/isotipo.png" alt="Isotipo Carpintería Massone" class="brand-logo-img" width="48" height="34">
+        </span>
+        <span class="brand-text-block">
+          <span class="brand-name">Carpintería Massone</span>
+          <span class="brand-sub">Carpintería mecánica · CNC</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="edificios.html">Edificios</a>
+        <a class="nav-link" href="empresarial.html">Empresarial</a>
+        <a class="nav-link" href="modulares.html">Modulares y placares</a>
+        <a class="nav-link" href="home.html">Massone Home</a>
+        <a class="nav-link nav-link-custom" href="personalizada.html">Cotización personalizada</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-cart-link" href="producto.html#pedido-general" aria-label="Ver pedido general armado">
+          <span class="header-cart-label">Mi pedido</span>
+          <span class="header-cart-count" id="header-cart-count">0</span>
+        </a>
+        <a class="btn btn-primary btn-sm btn-quote-desktop" href="cotizacion.html">Realizar cotización</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="edificios.html"><span>Edificios</span><span class="mobile-nav-tag">Constructoras</span></a></li>
+      <li><a class="mobile-nav-link" href="empresarial.html"><span>Empresarial</span><span class="mobile-nav-tag">Empresas</span></a></li>
+      <li><a class="mobile-nav-link" href="modulares.html"><span>Modulares y placares</span><span class="mobile-nav-tag">Serie y vano</span></a></li>
+      <li><a class="mobile-nav-link" href="home.html"><span>Massone Home</span><span class="mobile-nav-tag">Hogar</span></a></li>
+      <li><a class="mobile-nav-link" href="personalizada.html"><span>Cotización personalizada</span><span class="mobile-nav-tag">A medida</span></a></li>
+      <li><a class="mobile-nav-link" href="producto.html"><span>Configurador de muebles</span><span class="mobile-nav-tag">Modulares y Home</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a class="btn btn-primary btn-lg" href="cotizacion.html">Realizar cotización</a>
+      <a class="btn btn-outline-light" href="producto.html#pedido-general">Ver mi pedido general</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <!-- 1. Cuatro pestañas grandes con foto visibles apenas entrás (Mosaico híbrido + expansión al hover) -->
+    <section class="hero-top-band" aria-labelledby="inicio-titulo">
+      <img
+        class="hero-top-bg"
+        src="assets/img/taller-general.jpg"
+        data-reload-photos="assets/img/taller-general.jpg,assets/img/cocina-departamento.jpg,assets/img/oficina-corporativa.jpg,assets/img/cnc-placa.jpg"
+        data-foto="[Foto: taller o cocina de referencia que rota al recargar]"
+        alt="Taller y mobiliario de Carpintería Massone (foto de ejemplo)"
+        width="1600"
+        height="1067"
+        fetchpriority="high"
+      >
+      <div class="hero-top-scrim" aria-hidden="true"></div>
+
+      <div class="container-wide hero-sections-container">
+        <div class="hero-sections-intro">
+          <div class="hero-sections-title">
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Elegí tu línea de trabajo</span>
+            <h1 id="inicio-titulo">Muebles en serie, <em>carpintería industrial.</em></h1>
+          </div>
+          <p class="hero-sections-tagline">Fabricación por pedido · Placa 183 × 260 cm · Sin stock</p>
+        </div>
+
+        <nav class="sections-hybrid-mosaic" aria-label="Las cuatro líneas principales">
+          <!-- Vertical grande: Prioridad comercial Edificios -->
+          <a class="section-card priority-card" href="edificios.html">
+            <img class="section-card-bg" src="assets/img/cocina-departamento.jpg" data-foto="[Foto: cocina de unidad tipo en edificio]" alt="Cocina de departamento equipada con muebles en serie (foto de ejemplo)" width="1600" height="1067">
+            <div class="section-card-overlay" aria-hidden="true"></div>
+            <div class="section-card-top">
+              <span class="section-card-num">01</span>
+              <span class="section-card-badge">Para constructoras</span>
+            </div>
+            <div class="section-card-content">
+              <h2 class="section-card-title">Edificios</h2>
+              <p class="section-card-desc">Cocinas, placares y vestidores para obras grandes, medianas y chicas. Colocados en obra o sin colocar.</p>
+              <span class="section-card-cta">Entrar a Edificios →</span>
+            </div>
+          </a>
+
+          <!-- Derecha: 1 Horizontal arriba + 2 Expandibles abajo -->
+          <div class="mosaic-right-stack">
+            <a class="section-card card-horizontal" href="empresarial.html">
+              <img class="section-card-bg" src="assets/img/recepcion-corporativa.jpg" data-foto="[Foto: recepción corporativa]" alt="Recepción corporativa con mostrador de madera (foto de ejemplo)" width="1600" height="1200">
+              <div class="section-card-overlay" aria-hidden="true"></div>
+              <div class="section-card-top">
+                <span class="section-card-num">02</span>
+                <span class="section-card-badge badge-subtle">Para empresas y estudios</span>
+              </div>
+              <div class="section-card-content">
+                <h2 class="section-card-title">Empresarial</h2>
+                <p class="section-card-desc">Recepción corporativa, estaciones de trabajo, coffee point, phone booth y lockers a requerimiento.</p>
+                <span class="section-card-cta">Entrar a Empresarial →</span>
+              </div>
+            </a>
+
+            <div class="mosaic-bottom-pair">
+              <a class="section-card" href="modulares.html">
+                <img class="section-card-bg" src="assets/img/placar-dormitorio.jpg" data-foto="[Foto: placar en dormitorio]" alt="Placar empotrado a medida de un vano (foto de ejemplo)" width="1199" height="1600">
+                <div class="section-card-overlay" aria-hidden="true"></div>
+                <div class="section-card-top">
+                  <span class="section-card-num">03</span>
+                  <span class="section-card-badge badge-subtle">Particulares y mayoristas</span>
+                </div>
+                <div class="section-card-content">
+                  <h2 class="section-card-title">Modulares y placares</h2>
+                  <p class="section-card-desc">Módulos de 60, 90, 120 y 180 cm, módulo curvo y placares a medida de un vano.</p>
+                  <span class="section-card-cta">Ver catálogo →</span>
+                </div>
+              </a>
+
+              <a class="section-card" href="home.html">
+                <img class="section-card-bg" src="assets/img/rack-tv.jpg" data-foto="[Foto: rack de TV en living]" alt="Rack de TV bajo en un living (foto de ejemplo)" width="1600" height="1067">
+                <div class="section-card-overlay" aria-hidden="true"></div>
+                <div class="section-card-top">
+                  <span class="section-card-num">04</span>
+                  <span class="section-card-badge badge-subtle">Para tu casa</span>
+                </div>
+                <div class="section-card-content">
+                  <h2 class="section-card-title">Massone Home</h2>
+                  <p class="section-card-desc">Rack de TV, vajillero, cajonera y mesa de luz. Precio visible y consulta directa por WhatsApp.</p>
+                  <span class="section-card-cta">Ver Massone Home →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- 2. Quinta entrada en segundo plano: Cotización personalizada -->
+        <div class="custom-quote-banner">
+          <div class="custom-quote-info">
+            <span class="custom-quote-tag">05 · Trabajos fuera de lo estándar</span>
+            <strong class="custom-quote-title">¿Buscás un mueble único fuera de nuestras medidas estándar?</strong>
+            <p class="custom-quote-desc">Tenemos una línea aparte de cotización personalizada. Requiere plano obligatorio y tiene un costo mayor al trabajo en serie.</p>
+          </div>
+          <a class="btn btn-outline" href="personalizada.html">Ir a Cotización personalizada →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Presentación debajo (nunca como hero): Carpintería mecánica CNC + Plazo promedio -->
+    <section class="section workshop-section" aria-labelledby="taller-titulo">
+      <img class="workshop-bg-photo" src="assets/img/cnc-placa.jpg" data-foto="[Foto: centro de trabajo CNC en el taller]" alt="Centro de trabajo CNC cortando placa de melamina (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+      <div class="container workshop-inner">
+        <div class="workshop-header-grid">
+          <div class="workshop-headline">
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Cómo fabricamos</span>
+            <h2 id="taller-titulo">Carpintería mecánica con <em>centro de trabajo CNC.</em></h2>
+            <p class="workshop-lead">
+              Somos una pyme familiar con taller propio. Entregamos muebles diseñados y maquinados en un centro de trabajo CNC a partir de placas de 183 × 260 cm, para repetir cada unidad con exactitud o producir a medida por pedido.
+            </p>
+          </div>
+
+          <div class="delivery-metric-card">
+            <div class="delivery-metric-header">Plazo de entrega promedio</div>
+            <div class="delivery-metric-val">
+              <span class="delivery-number tabular-nums">~20</span>
+              <span class="delivery-unit">días <span class="tbd">[dato a confirmar]</span></span>
+            </div>
+            <p class="delivery-metric-note">
+              Referencia orientativa desde la aprobación del plano y el relevamiento, contra 2 a 3 meses de una mueblería tradicional. En Edificios el plazo se acuerda según escala y etapas de obra.
+            </p>
+          </div>
+        </div>
+
+        <div class="workshop-specs-grid">
+          <div class="workshop-spec-item">
+            <span class="workshop-spec-title">Maquinado CNC</span>
+            <p class="workshop-spec-desc">Corte, perforado y ranurado en centro de trabajo para mantener tolerancias iguales en toda una obra.</p>
+          </div>
+          <div class="workshop-spec-item">
+            <span class="workshop-spec-title">Placa base 183 × 260 cm</span>
+            <p class="workshop-spec-desc">Aprovechamiento optimizado en módulos de 60, 90, 120 y 180 cm. <span class="tbd">[espesor y marcas a confirmar]</span></p>
+          </div>
+          <div class="workshop-spec-item">
+            <span class="workshop-spec-title">Sistemas de ensamble</span>
+            <p class="workshop-spec-desc">Mecanizado preparado para herrajes Rafix, Minifix y tarugos según el tipo de mueble y traslado.</p>
+          </div>
+          <div class="workshop-spec-item">
+            <span class="workshop-spec-title">Sin stock permanente</span>
+            <p class="workshop-spec-desc">Fabricamos exclusivamente por pedido, con opción de entrega desarmada, sin colocar o colocada en obra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Proceso paso a paso (7 pasos con foto por paso, animado con el scroll) -->
+    <section class="section process-section" aria-labelledby="proceso-titulo">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Secuencia de taller</span>
+          <h2 class="section-title" id="proceso-titulo">Del plano a la <em>entrega.</em></h2>
+          <p class="section-desc">Siete pasos ordenados para que constructoras, empresas y particulares sepan en qué instancia está su pedido.</p>
+        </div>
+
+        <div class="process-sequence-strip" aria-label="Resumen de los siete pasos">
+          <span class="process-seq-pill">1. Plano</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">2. Cotización</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">3. Relevamiento</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">4. Programado</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">5. Corte</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">6. Armado</span><span class="process-seq-arrow" aria-hidden="true">→</span>
+          <span class="process-seq-pill">7. Entrega</span>
+        </div>
+
+        <div class="process-timeline">
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 01</span>
+              <img src="assets/img/diseno-pantalla.jpg" data-foto="[Foto: revisión de planos del proyecto]" alt="Estación de trabajo con planos en pantalla (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Plano</h3>
+              <p class="process-step-desc">Recibimos los planos en PDF de tu obra, oficina o espacio para entender tipologías, cantidades y vanos.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 02</span>
+              <img src="assets/img/oficina-corporativa.jpg" data-foto="[Foto: armado de presupuesto y especificaciones]" alt="Escritorio con documentación técnica de proyecto (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Cotización</h3>
+              <p class="process-step-desc">Definimos materiales, herrajes y modalidad (colocado en obra o sin colocar) y enviamos el presupuesto formal.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 03</span>
+              <img src="assets/img/relevamiento.jpg" data-foto="[Foto: relevamiento láser en obra]" alt="Medición con nivel láser en obra (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Relevamiento</h3>
+              <p class="process-step-desc">Verificamos medidas reales en obra o validamos los vanos y pasadas antes de pasar a producción.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 04</span>
+              <img src="assets/img/cnc-cabezal.jpg" data-foto="[Foto: programado de despiece para CNC]" alt="Cabezal CNC preparado para maquinado programado (foto de ejemplo)" loading="lazy" width="1066" height="1600">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Programado</h3>
+              <p class="process-step-desc">Pasamos cada mueble a despiece técnico y generamos los programas de mecanizado sobre placa de 183 × 260 cm.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 05</span>
+              <img src="assets/img/piezas-cortadas.jpg" data-foto="[Foto: corte en CNC y canteado]" alt="Piezas recién cortadas sobre la mesa de la CNC (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Corte</h3>
+              <p class="process-step-desc">El centro de trabajo corta, perfora y ranura cada pieza en serie, y la canteadora sella los filos.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 06</span>
+              <img src="assets/img/piezas-apiladas.jpg" data-foto="[Foto: armado en taller o embalaje]" alt="Piezas preparadas y clasificadas para armado o despacho (foto de ejemplo)" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Armado</h3>
+              <p class="process-step-desc">Prearmamos los módulos en taller o embalamos los kits identificados para su armado rápido en destino.</p>
+            </div>
+          </article>
+
+          <article class="process-step-card">
+            <div class="process-step-visual">
+              <span class="process-step-badge">PASO 07</span>
+              <img src="assets/img/cocina-colocada.jpg" data-foto="[Foto: entrega o colocación final]" alt="Cocina terminada y entregada en departamento (foto de ejemplo)" loading="lazy" width="1200" height="1600">
+            </div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Entrega</h3>
+              <p class="process-step-desc">Coordinamos el despacho en obra o domicilio, con colocación completa o entrega sin colocar según lo acordado.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Preguntas frecuentes -->
+    <section class="section section-alt" aria-labelledby="faq-titulo">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Dudas frecuentes</span>
+          <h2 class="section-title" id="faq-titulo">Preguntas <em>frecuentes.</em></h2>
+          <p class="section-desc">Respuestas concretas sobre cómo cotizamos, fabricamos y entregamos cada línea.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              <span>¿Se puede comprar directamente desde el sitio web?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>No. El sitio funciona para presentar nuestras líneas, configurar medidas de referencia y armar tu consulta. Cada pedido se deriva a WhatsApp o mail para confirmar disponibilidad, entrega y presupuesto final.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              <span>¿Por qué piden plano obligatorio en Edificios, Empresarial y Personalizada?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Para cotizar obras, oficinas o trabajos fuera de estándar necesitamos ver medidas, vanos y cantidades reales desde el principio. Podés subir uno o varios archivos PDF en la misma consulta.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              <span>¿Los muebles de Edificios y Empresarial solo se entregan colocados en obra?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>No. Podés solicitar la fabricación con colocación en obra o pedir únicamente la fabricación y entrega sin colocar, según cómo organice la obra la constructora o el estudio.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              <span>¿Qué muebles no forman parte del catálogo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>No fabricamos mesas ratonas, sillas ni muebles en madera maciza. Los trabajos con laqueados o lustrados a medida se presupuestan como una línea aparte con otro valor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a class="footer-brand-logo" href="index.html">
+            <span class="brand-emblem">
+              <img src="assets/img/isotipo.png" alt="Logo Carpintería Massone" class="footer-logo-img" width="48" height="34">
+            </span>
+            <div>
+              <div class="footer-brand-title">Carpintería Massone</div>
+              <div class="footer-brand-sub">Carpintería mecánica · CNC</div>
+            </div>
+          </a>
+          <p class="footer-tagline">Fabricación por pedido a partir de placas de 183 × 260 cm. Atención a constructoras, empresas, profesionales y particulares.</p>
+          <div class="footer-meta-badges">
+            <span class="footer-meta-badge">Sin stock · A pedido</span>
+            <span class="footer-meta-badge">Propuesta tipográfica: Manrope + DM Sans</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Líneas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="edificios.html">Edificios <span class="tbd">[nombre tentativo]</span></a></li>
+            <li><a class="footer-link" href="empresarial.html">Empresarial</a></li>
+            <li><a class="footer-link" href="modulares.html">Modulares y placares</a></li>
+            <li><a class="footer-link" href="home.html">Massone Home</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Herramientas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="producto.html">Configurador de muebles</a></li>
+            <li><a class="footer-link" href="cotizacion.html">Realizar cotización</a></li>
+            <li><a class="footer-link footer-link-special" href="personalizada.html">Cotización personalizada</a></li>
+            <li><a class="footer-link" href="CREDITOS.md">Créditos de imágenes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contacto directo</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <span class="footer-contact-label">WhatsApp</span>
+              <span class="footer-contact-val">+54 9 11 0000-0000 <span class="tbd">[dato a confirmar]</span></span>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-label">Correo</span>
+              <span class="footer-contact-val">presupuestos@carpinteriamassone.com <span class="tbd">[dato a confirmar]</span></span>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-label">Instagram / Taller</span>
+              <span class="footer-contact-val">@carpinteriamassone · Zona <span class="tbd">[dato a confirmar]</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Prototipo navegable Diseño 1 · Carpintería Massone. Las fotos son de ejemplo (ver CREDITOS.md).</span>
+      <a class="back-to-top" href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

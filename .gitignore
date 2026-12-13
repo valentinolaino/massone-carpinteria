@@ -44,3 +44,4 @@ out/
 # Transcripción y análisis de reuniones con el cliente: conversación privada.
 # Se comparte por fuera del repo.
 **/analisis-reunion-*.md
+.gemini/.env
