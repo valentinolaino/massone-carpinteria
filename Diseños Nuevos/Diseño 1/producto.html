@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16294E">
+  <title>Configurador de producto · Carpintería Massone</title>
+  <meta name="description" content="Configurá medidas de 60 a 180 cm, módulo curvo, frentes, manijas, colores y terminación con resumen en vivo «Tu elección».">
+  <link rel="icon" href="assets/img/isotipo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/configurator.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="container-wide header-main">
+      <a class="brand-link" href="index.html" aria-label="Carpintería Massone, inicio">
+        <span class="brand-emblem">
+          <img src="assets/img/isotipo.png" alt="Isotipo Carpintería Massone" class="brand-logo-img" width="48" height="34">
+        </span>
+        <span class="brand-text-block">
+          <span class="brand-name">Carpintería Massone</span>
+          <span class="brand-sub">Carpintería mecánica · CNC</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="edificios.html">Edificios</a>
+        <a class="nav-link" href="empresarial.html">Empresarial</a>
+        <a class="nav-link" href="modulares.html">Modulares y placares</a>
+        <a class="nav-link" href="home.html">Massone Home</a>
+        <a class="nav-link nav-link-custom" href="personalizada.html">Cotización personalizada</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-cart-link" href="#pedido-general" aria-label="Ir al pedido general armado">
+          <span class="header-cart-label">Mi pedido</span>
+          <span class="header-cart-count" id="header-cart-count">0</span>
+        </a>
+        <a class="btn btn-primary btn-sm btn-quote-desktop" href="cotizacion.html">Realizar cotización</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="edificios.html"><span>Edificios</span><span class="mobile-nav-tag">Constructoras</span></a></li>
+      <li><a class="mobile-nav-link" href="empresarial.html"><span>Empresarial</span><span class="mobile-nav-tag">Empresas</span></a></li>
+      <li><a class="mobile-nav-link" href="modulares.html"><span>Modulares y placares</span><span class="mobile-nav-tag">Serie y vano</span></a></li>
+      <li><a class="mobile-nav-link" href="home.html"><span>Massone Home</span><span class="mobile-nav-tag">Hogar</span></a></li>
+      <li><a class="mobile-nav-link" href="personalizada.html"><span>Cotización personalizada</span><span class="mobile-nav-tag">A medida</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a class="btn btn-primary btn-lg" href="#pedido-general">Ver mi pedido general</a>
+      <a class="btn btn-outline-light" href="index.html">Volver al inicio</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section class="page-hero page-hero-compact" aria-labelledby="config-titulo">
+      <img class="page-hero-bg" src="assets/img/modulos-bajos.jpg" data-foto="[Foto: módulos en línea en el configurador]" alt="Módulos de carpintería en serie (foto de ejemplo)" width="1600" height="1067" fetchpriority="high">
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+            <ol class="breadcrumb-list">
+              <li><a href="index.html">Inicio</a></li>
+              <li aria-hidden="true">/</li>
+              <li>Configurador de producto</li>
+            </ol>
+          </nav>
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Ficha con todas las variantes</span>
+          <h1 id="config-titulo">Configurá tu mueble y mirá <em>tu elección en vivo.</em></h1>
+          <p class="page-hero-lead">Podés armar varios módulos en el mismo pedido («Módulo 1, Módulo 2…») y combinar Modulares con Massone Home en un único mensaje de WhatsApp o mail.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Configurador interactivo">
+      <div class="container">
+        <!-- Cambio de línea solo por clic -->
+        <div class="config-line-switcher" role="group" aria-label="Elegir línea a configurar">
+          <button class="line-switch-btn active" type="button" data-switch-line="modular" aria-pressed="true">Modulares y placares (con IVA discriminado)</button>
+          <button class="line-switch-btn" type="button" data-switch-line="home" aria-pressed="false">Massone Home (precio visible · recta o curva)</button>
+        </div>
+
+        <div class="configurator-layout">
+          <!-- Columna izquierda: pestañas de módulos, visor, dibujo, fotos de detalle y desplegables compactos -->
+          <div class="config-main-column">
+            <div class="module-tabs-bar">
+              <div id="module-tabs-list" class="pills-selector"></div>
+              <button class="module-tab-add" id="btn-add-module" type="button">+ Agregar otro módulo</button>
+            </div>
+
+            <!-- Visor principal + Alto × Ancho × Profundidad grandes + Dibujo + Detalles constructivos -->
+            <div class="config-viewer-card">
+              <div class="config-viewer-visual">
+                <img id="viewer-main-img" src="assets/img/modulos-bajos.jpg" alt="Vista referencial del mueble seleccionado" width="1600" height="1067">
+                <div class="viewer-color-chip" id="viewer-color-chip">
+                  <span class="viewer-color-dot swatch-roble" id="viewer-color-dot" aria-hidden="true"></span>
+                  <span>Muestra: <strong id="viewer-color-name">Roble Natural</strong></span>
+                </div>
+              </div>
+
+              <!-- Alto × Ancho × Profundidad bien grandes ("para que no le pifien") -->
+              <div class="dimensions-kpi-grid" aria-label="Medidas principales del módulo">
+                <div class="dim-kpi-box">
+                  <span class="dim-kpi-label">Alto</span>
+                  <span class="dim-kpi-val tabular-nums" id="kpi-height">75 cm</span>
+                </div>
+                <div class="dim-kpi-box">
+                  <span class="dim-kpi-label">Ancho</span>
+                  <span class="dim-kpi-val tabular-nums" id="kpi-width">90 cm</span>
+                </div>
+                <div class="dim-kpi-box">
+                  <span class="dim-kpi-label">Profundidad</span>
+                  <span class="dim-kpi-val tabular-nums" id="kpi-depth">60 cm</span>
+                </div>
+              </div>
+
+              <!-- Dibujo técnico que acompaña la medida elegida -->
+              <div class="config-svg-stage">
+                <div class="config-svg-box" id="config-svg-render"></div>
+                <p class="config-svg-caption" id="config-svg-caption">Medidas estándar de placa 183 × 260 cm.</p>
+              </div>
+
+              <!-- Fotos de detalle constructivo debajo de la imagen principal -->
+              <div class="hardware-details-section">
+                <div class="hardware-details-title">Detalles constructivos según tu elección</div>
+                <div class="hardware-thumbs-row">
+                  <div class="hardware-thumb-item" id="thumb-cajon">
+                    <img src="assets/img/modulo-cajones.jpg" alt="Corredera telescópica en cajón (foto de ejemplo)" loading="lazy" width="64" height="64">
+                    <div class="hardware-thumb-meta">
+                      <span>Corredera telescópica</span>
+                      <span class="hardware-thumb-sub">Cajones y cajón interno</span>
+                    </div>
+                  </div>
+                  <div class="hardware-thumb-item" id="thumb-cierre">
+                    <img src="assets/img/canteadora.jpg" alt="Cierre suave y canto sellado (foto de ejemplo)" loading="lazy" width="64" height="64">
+                    <div class="hardware-thumb-meta">
+                      <span>Cierre suave</span>
+                      <span class="hardware-thumb-sub">Bisagras y guías</span>
+                    </div>
+                  </div>
+                  <div class="hardware-thumb-item" id="thumb-gola">
+                    <img src="assets/img/frente-gola.jpg" alt="Perfil gola o manija oculta (foto de ejemplo)" loading="lazy" width="64" height="64">
+                    <div class="hardware-thumb-meta">
+                      <span>Manija / Sistema push</span>
+                      <span class="hardware-thumb-sub">Vista, oculta o gola</span>
+                    </div>
+                  </div>
+                  <div class="hardware-thumb-item" id="thumb-curva">
+                    <img src="assets/img/canto-curvo.jpg" alt="Detalle de canto curvo (foto de ejemplo)" loading="lazy" width="64" height="64">
+                    <div class="hardware-thumb-meta">
+                      <span>Terminación curva</span>
+                      <span class="hardware-thumb-sub">Radio mín. 20 cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulario compacto de opciones -->
+            <form class="config-options-box" id="config-form" onsubmit="return false">
+              <div class="compact-select-grid">
+                <div class="config-group">
+                  <div class="config-group-header">
+                    <label class="config-group-label" for="config-model">Mueble / Módulo</label>
+                  </div>
+                  <select class="compact-select" id="config-model"></select>
+                </div>
+
+                <div class="config-group">
+                  <div class="config-group-header">
+                    <span class="config-group-label">Quién consulta</span>
+                  </div>
+                  <div class="pills-selector">
+                    <label class="pill-option">
+                      <input type="radio" name="client-type" value="particular" checked>
+                      <span class="pill-text">Particular</span>
+                    </label>
+                    <label class="pill-option">
+                      <input type="radio" name="client-type" value="profesional">
+                      <span class="pill-text">Profesional</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medidas estándar 60 / 90 / 120 / 180 cm -->
+              <div class="config-group">
+                <div class="config-group-header">
+                  <span class="config-group-label">Ancho estándar (cm)</span>
+                  <span class="config-group-hint">Salen de placa 183 × 260 cm</span>
+                </div>
+                <div class="pills-selector">
+                  <label class="pill-option"><input type="radio" name="config-width" value="60"><span class="pill-text">60 cm</span></label>
+                  <label class="pill-option"><input type="radio" name="config-width" value="90" checked><span class="pill-text">90 cm</span></label>
+                  <label class="pill-option"><input type="radio" name="config-width" value="120"><span class="pill-text">120 cm</span></label>
+                  <label class="pill-option"><input type="radio" name="config-width" value="180"><span class="pill-text">180 cm</span></label>
+                </div>
+                <div class="drawer-width-hint" id="drawer-width-hint"></div>
+              </div>
+
+              <!-- Módulo curvo (exclusivo de Modulares cuando se elige Módulo curvo) -->
+              <div class="curved-controls-panel is-hidden" id="curved-module-panel">
+                <div class="config-group-header">
+                  <span class="config-group-label">Opciones de Módulo Curvo</span>
+                  <span class="config-group-hint">Radios estándar · Mínimo 20 cm</span>
+                </div>
+                <div class="compact-select-grid">
+                  <div class="config-group">
+                    <label class="config-group-label" for="curve-shape">Formato curvo</label>
+                    <select class="compact-select" id="curve-shape">
+                      <option value="esquinero">Esquinero curvo</option>
+                      <option value="semicirculo">Semicírculo</option>
+                      <option value="isla">Isla curva</option>
+                    </select>
+                  </div>
+                  <div class="config-group">
+                    <label class="config-group-label" for="curve-depth">Profundidad (cm)</label>
+                    <select class="compact-select" id="curve-depth">
+                      <option value="45">45 cm</option>
+                      <option value="60" selected>60 cm</option>
+                      <option value="70">70 cm</option>
+                      <option value="80">80 cm</option>
+                    </select>
+                  </div>
+                  <div class="config-group">
+                    <label class="config-group-label" for="curve-radius">Radio de curvatura</label>
+                    <select class="compact-select" id="curve-radius">
+                      <option value="20" selected>Radio 20 cm (mínimo)</option>
+                      <option value="25">Radio 25 cm</option>
+                      <option value="30">Radio 30 cm</option>
+                      <option value="40">Radio 40 cm</option>
+                    </select>
+                  </div>
+                  <div class="config-group">
+                    <label class="config-group-label" for="curve-side">Lado de la curva</label>
+                    <select class="compact-select" id="curve-side">
+                      <option value="derecho" selected>Lado derecho</option>
+                      <option value="izquierdo">Lado izquierdo</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terminación recta o curva (SOLO en Massone Home) -->
+              <div class="config-group is-hidden" id="home-finish-group">
+                <div class="config-group-header">
+                  <span class="config-group-label">Terminación (Massone Home)</span>
+                  <span class="config-group-hint">Curva limita colores disponibles</span>
+                </div>
+                <div class="pills-selector">
+                  <label class="pill-option">
+                    <input type="radio" name="home-finish" value="recta" checked>
+                    <span class="pill-text">Recta estándar</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="home-finish" value="curva">
+                    <span class="pill-text">Terminación curva</span>
+                  </label>
+                </div>
+                <p class="drawer-width-hint is-visible is-hidden" id="home-curve-color-hint">Al elegir terminación curva se habilitan solo colores compatibles (Roble Natural, Blanco Mate y Grafito).</p>
+              </div>
+
+              <!-- Desplegables compactos (frente, cajón interno, manija, acabado/laqueado) -->
+              <div class="compact-select-grid">
+                <div class="config-group">
+                  <label class="config-group-label" for="config-front">Puertas o cajones</label>
+                  <select class="compact-select" id="config-front">
+                    <option value="puertas-cajon" selected>Puertas y cajones</option>
+                    <option value="puertas">Solo puertas de abrir</option>
+                    <option value="cajones">Solo cajones</option>
+                  </select>
+                </div>
+
+                <div class="config-group">
+                  <label class="config-group-label" for="config-internal-drawer">Cajón interno</label>
+                  <select class="compact-select" id="config-internal-drawer">
+                    <option value="no" selected>Sin cajón interno</option>
+                    <option value="si">Con cajón interno</option>
+                  </select>
+                </div>
+
+                <div class="config-group">
+                  <label class="config-group-label" for="config-handle">Manija / Apertura</label>
+                  <select class="compact-select" id="config-handle">
+                    <option value="gola" selected>Perfil Gola</option>
+                    <option value="oculta">Manija oculta / Push</option>
+                    <option value="vista">Manija vista</option>
+                  </select>
+                </div>
+
+                <div class="config-group">
+                  <label class="config-group-label" for="config-surface">Material / Acabado</label>
+                  <select class="compact-select" id="config-surface">
+                    <option value="melamina" selected>Melamina 18 mm [dato a confirmar]</option>
+                    <option value="laqueado">Laqueado / lustrado a medida (otro precio)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Muestras de color -->
+              <div class="config-group">
+                <div class="config-group-header">
+                  <span class="config-group-label">Color de placa: <strong id="current-color-name">Roble Natural</strong></span>
+                  <span class="config-group-hint">Muestrario referencial</span>
+                </div>
+                <div class="color-swatches-grid">
+                  <label class="color-swatch-option">
+                    <input type="radio" name="config-color" value="Roble Natural" checked>
+                    <span class="color-swatch-box"><span class="color-circle swatch-roble"></span>Roble Natural</span>
+                  </label>
+                  <label class="color-swatch-option">
+                    <input type="radio" name="config-color" value="Blanco Mate">
+                    <span class="color-swatch-box"><span class="color-circle swatch-blanco"></span>Blanco Mate</span>
+                  </label>
+                  <label class="color-swatch-option">
+                    <input type="radio" name="config-color" value="Gris Hormigón">
+                    <span class="color-swatch-box"><span class="color-circle swatch-gris"></span>Gris Hormigón</span>
+                  </label>
+                  <label class="color-swatch-option">
+                    <input type="radio" name="config-color" value="Grafito">
+                    <span class="color-swatch-box"><span class="color-circle swatch-grafito"></span>Grafito</span>
+                  </label>
+                  <label class="color-swatch-option">
+                    <input type="radio" name="config-color" value="Azul Massone">
+                    <span class="color-swatch-box"><span class="color-circle swatch-azul"></span>Azul Massone</span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Columna derecha fija: Resumen en vivo «Tu elección» -->
+          <aside class="config-summary-panel" aria-labelledby="summary-title">
+            <div class="summary-panel-header">
+              <h2 class="summary-panel-title" id="summary-title">Tu elección</h2>
+              <span class="summary-module-count" id="summary-count-badge">1 módulo</span>
+            </div>
+
+            <div class="summary-items-list" id="summary-items-container" aria-live="polite"></div>
+
+            <div class="summary-price-breakdown">
+              <div class="price-row" id="summary-subtotal-row">
+                <span>Subtotal neto (referencia)</span>
+                <span class="tbd" id="summary-subtotal-val">[dato a confirmar]</span>
+              </div>
+              <div class="price-row" id="summary-vat-row">
+                <span>IVA (21% discriminado)</span>
+                <span class="tbd" id="summary-vat-val">[dato a confirmar]</span>
+              </div>
+              <div class="price-row total-row">
+                <span>Precio sujeto a cotización</span>
+                <span class="tbd" id="summary-total-val">[dato a confirmar]</span>
+              </div>
+              <p class="summary-disclaimer" id="summary-line-notice">Precios de referencia sujetos a cotización [dato a confirmar]. Moneda a definir con Massone.</p>
+            </div>
+
+            <div class="order-notes-wrap">
+              <label class="config-group-label" for="summary-client-name">Tu nombre (va en el WhatsApp)</label>
+              <input class="compact-select" id="summary-client-name" type="text" maxlength="60" placeholder="Opcional: nombre o estudio">
+            </div>
+
+            <div class="order-notes-wrap">
+              <label class="config-group-label" for="order-notes-input">Detalles del pedido</label>
+              <textarea class="order-notes-textarea" id="order-notes-input" rows="2" placeholder="Ej: zona de entrega, sin colocar o con colocación, vano aproximado…"></textarea>
+              <div class="notes-word-count" id="notes-word-count">0 / 80 palabras</div>
+            </div>
+
+            <div class="summary-actions-wrap">
+              <a class="btn btn-whatsapp" id="btn-summary-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
+              <a class="btn btn-outline" id="btn-summary-email" href="#">Enviar por correo electrónico ↗</a>
+              <button class="btn btn-navy btn-sm" id="btn-add-general-order" type="button">+ Sumar al pedido general (Modulares + Home)</button>
+            </div>
+            <p class="summary-disclaimer">Sin pagos ni carrito con cobro. El mensaje lleva quién consulta, lo elegido y el precio.</p>
+          </aside>
+        </div>
+
+        <!-- Pedido General combinado (Modulares + Massone Home) sin pagos -->
+        <section class="general-order-box" id="pedido-general" aria-labelledby="general-order-title">
+          <div class="general-order-head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span> Lista combinada sin cobro</span>
+              <h2 id="general-order-title">Tu pedido general (Modulares + Home)</h2>
+            </div>
+            <div>
+              <span class="product-price-label">Referencia acumulada (sin cobro)</span>
+              <div class="product-price-val" id="general-order-total"><span class="tbd">[dato a confirmar]</span></div>
+            </div>
+          </div>
+
+          <div class="general-order-list" id="general-order-list"></div>
+
+          <div class="general-order-actions">
+            <a class="btn btn-whatsapp" id="btn-general-whatsapp" href="#pedido-general">Enviar pedido completo por WhatsApp ↗</a>
+            <a class="btn btn-outline" id="btn-general-email" href="#pedido-general">Enviar pedido completo por Mail ↗</a>
+            <button class="btn btn-sm btn-outline" id="btn-clear-general-order" type="button">Vaciar lista</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a class="footer-brand-logo" href="index.html">
+            <span class="brand-emblem">
+              <img src="assets/img/isotipo.png" alt="Logo Carpintería Massone" class="footer-logo-img" width="48" height="34">
+            </span>
+            <div>
+              <div class="footer-brand-title">Carpintería Massone</div>
+              <div class="footer-brand-sub">Carpintería mecánica · CNC</div>
+            </div>
+          </a>
+          <p class="footer-tagline">Configurador de referencia sin cobro online. Todo pedido se confirma por WhatsApp o mail.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Líneas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="edificios.html">Edificios</a></li>
+            <li><a class="footer-link" href="empresarial.html">Empresarial</a></li>
+            <li><a class="footer-link" href="modulares.html">Modulares y placares</a></li>
+            <li><a class="footer-link" href="home.html">Massone Home</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Herramientas</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="cotizacion.html">Realizar cotización</a></li>
+            <li><a class="footer-link footer-link-special" href="personalizada.html">Cotización personalizada</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contacto</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item"><span class="footer-contact-label">WhatsApp</span><span class="footer-contact-val">+54 9 11 0000-0000 <span class="tbd">[dato a confirmar]</span></span></li>
+            <li class="footer-contact-item"><span class="footer-contact-label">Correo</span><span class="footer-contact-val">presupuestos@carpinteriamassone.com <span class="tbd">[dato a confirmar]</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Prototipo Diseño 1 · Carpintería Massone.</span>
+      <a class="back-to-top" href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/configurator.js" defer></script>
+</body>
+</html>
