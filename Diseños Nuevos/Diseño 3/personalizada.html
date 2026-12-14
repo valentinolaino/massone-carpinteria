@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
+<link rel="stylesheet" href="css/carrito.css">
 <link rel="stylesheet" href="css/secciones.css">
 <link rel="stylesheet" href="css/formulario.css">
 <link rel="stylesheet" href="css/movimiento.css">
@@ -34,7 +35,8 @@
         <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </nav>
-    <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
       <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
@@ -198,6 +200,9 @@
 
 <script src="js/contacto.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/productos.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/ir-a.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/formulario.js" defer></script>
 </body>

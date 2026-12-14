@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
+<link rel="stylesheet" href="css/carrito.css">
 <link rel="stylesheet" href="css/secciones.css">
 <link rel="stylesheet" href="css/formulario.css">
 <link rel="stylesheet" href="css/movimiento.css">
@@ -34,7 +35,8 @@
         <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </nav>
-    <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
       <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
@@ -48,7 +50,7 @@
       <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Empresarial</span></nav>
       <h1 id="t-portada" class="titulo-mega">Muebles para empresas y estudios</h1>
       <p class="bajada">Recepciones, estaciones de trabajo, coffee point, phone booth y lockers. Cotizamos a medida sobre plano, con o sin instalación.</p>
-      <div class="portada__pie"><a class="boton boton--dorado" href="#cotizar">Realizar cotización</a></div>
+      <div class="portada__pie"><a class="boton" href="#cotizar" data-cotizar>Pedir cotización</a></div>
     </div>
     <figure class="portada__lamina">
       <div class="foto portada__foto"><img src="assets/img/fotos/oficina-corporativa-1400.jpg" srcset="assets/img/fotos/oficina-corporativa-720.jpg 720w, assets/img/fotos/oficina-corporativa-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Oficina con puestos de trabajo en línea (foto de ejemplo)" decoding="async" fetchpriority="high"></div>
@@ -57,47 +59,73 @@
   </div>
 </section>
 
-  <section class="opciones-sec" aria-labelledby="t-opciones">
+  <section class="seccion servicios-sec" aria-labelledby="t-servicios">
     <div class="envoltura">
-      <div class="cabeza-seccion">
-        <h2 id="t-opciones" class="titulo-2">¿Qué necesita tu oficina?</h2>
-        <p class="bajada">Elegí una opción y vas directo al formulario con ese trabajo marcado.</p>
+      <div class="servicios-cabeza">
+        <h2 id="t-servicios" class="titulo-1">Lo que hacemos para tu oficina.</h2>
+        <ul class="servicios-indice" aria-label="Ir a un trabajo"><li><a href="#servicio-recepcion">Recepción corporativa</a></li><li><a href="#servicio-estaciones">Estaciones de trabajo y coffee point</a></li><li><a href="#servicio-phone-booth">Phone booth</a></li><li><a href="#servicio-lockers">Lockers</a></li><li><a href="#servicio-requerimiento">Trabajos a requerimiento</a></li></ul>
       </div>
-      <div class="mosaico-emp">
-      <a class="tarjeta-foto" href="?tipo=recepcion#cotizar" data-aparece>
-        <img src="assets/img/fotos/recepcion-corporativa-1400.jpg" srcset="assets/img/fotos/recepcion-corporativa-720.jpg 720w, assets/img/fotos/recepcion-corporativa-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="540" alt="Mostrador de recepción corporativa (foto de ejemplo)" loading="lazy" decoding="async">
-        <h3>Recepción corporativa</h3>
-        <p>Mostradores de recepción con la imagen de tu empresa: guardado, pase de cables y frente a medida.</p>
-        <span class="enlace-accion">Cotizar</span>
-      </a>
-      <a class="tarjeta-foto" href="?tipo=estaciones#cotizar" data-aparece>
-        <img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="479" alt="Puestos de trabajo blancos con cajoneras (foto de ejemplo)" loading="lazy" decoding="async">
-        <h3>Estaciones de trabajo y coffee point</h3>
-        <p>Puestos en línea o en isla con cajoneras, y coffee point con bajo mesada y alacenas.</p>
-        <span class="enlace-accion">Cotizar</span>
-      </a>
-      <a class="tarjeta-foto" href="?tipo=phone-booth#cotizar" data-aparece>
-        <img src="assets/img/fotos/phone-booth-1400.jpg" srcset="assets/img/fotos/phone-booth-720.jpg 720w, assets/img/fotos/phone-booth-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="480" alt="Phone booth vidriado dentro de una oficina (foto de ejemplo)" loading="lazy" decoding="async">
-        <h3>Phone booth</h3>
-        <p>Cabinas para llamadas y reuniones cortas dentro de la oficina abierta.</p>
-        <span class="enlace-accion">Cotizar</span>
-      </a>
-      <a class="tarjeta-foto" href="?tipo=lockers#cotizar" data-aparece>
-        <img src="assets/img/fotos/lockers-1400.jpg" srcset="assets/img/fotos/lockers-720.jpg 720w, assets/img/fotos/lockers-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="507" alt="Lockers blancos numerados en una oficina (foto de ejemplo)" loading="lazy" decoding="async">
-        <h3>Lockers</h3>
-        <p>Lockers numerados con cerradura para el personal, en la cantidad que necesites.</p>
-        <span class="enlace-accion">Cotizar</span>
-      </a>
-      <a class="tarjeta-foto tarjeta-foto--requerimiento" href="?tipo=requerimiento#cotizar" data-aparece>
-        <img src="assets/img/fotos/coffee-point-1400.jpg" srcset="assets/img/fotos/coffee-point-720.jpg 720w, assets/img/fotos/coffee-point-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 66vw" width="720" height="480" alt="Coffee point con mueble bajo de cajones (foto de ejemplo)" loading="lazy" decoding="async">
-        <h3>Trabajos específicos a requerimiento</h3>
-        <p>Salas de reuniones, bibliotecas, revestimientos o lo que pida tu proyecto. Lo cotizamos sobre plano.</p>
-        <span class="enlace-accion">Contanos el proyecto</span>
-      </a>
+      <div class="servicios">
+      <article class="servicio" id="servicio-recepcion" data-aparece>
+        <figure class="foto servicio__foto"><img src="assets/img/fotos/recepcion-corporativa-1400.jpg" srcset="assets/img/fotos/recepcion-corporativa-720.jpg 720w, assets/img/fotos/recepcion-corporativa-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="486" alt="Recepción corporativa (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <div class="servicio__texto">
+          <h3 class="servicio__titulo">Recepción corporativa</h3>
+          <p class="servicio__bajada">El mostrador es lo primero que ve quien entra. Lo hacemos a medida de tu espacio, con la imagen de la empresa.</p>
+          <ul class="lista-ok"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frente y mesada a medida</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardado detrás del mostrador</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pase de cables para la computadora y el teléfono</span></li></ul>
+          <a class="boton boton--borde" href="?tipo=recepcion#cotizar" data-cotizar>Cotizar recepción corporativa</a>
+        </div>
+      </article>
+      <article class="servicio" id="servicio-estaciones" data-aparece>
+        <figure class="foto servicio__foto"><img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="479" alt="Estaciones de trabajo y coffee point (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <div class="servicio__texto">
+          <h3 class="servicio__titulo">Estaciones de trabajo y coffee point</h3>
+          <p class="servicio__bajada">Puestos en línea o en isla, todos iguales porque salen del mismo programa de corte. Y el coffee point para la pausa.</p>
+          <ul class="lista-ok"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Puestos en línea o en isla</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cajoneras por puesto</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Coffee point con bajo mesada y alacenas</span></li></ul>
+          <a class="boton boton--borde" href="?tipo=estaciones#cotizar" data-cotizar>Cotizar estaciones de trabajo y coffee point</a>
+        </div>
+      </article>
+      <article class="servicio" id="servicio-phone-booth" data-aparece>
+        <figure class="foto servicio__foto"><img src="assets/img/fotos/phone-booth-1400.jpg" srcset="assets/img/fotos/phone-booth-720.jpg 720w, assets/img/fotos/phone-booth-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Phone booth (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <div class="servicio__texto">
+          <h3 class="servicio__titulo">Phone booth</h3>
+          <p class="servicio__bajada">Cabinas para llamadas y reuniones cortas dentro de la oficina abierta, sin construir paredes.</p>
+          <ul class="lista-ok"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Para llamadas y videollamadas</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Se ubican dentro de la planta abierta</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Medidas según tu espacio</span></li></ul>
+          <a class="boton boton--borde" href="?tipo=phone-booth#cotizar" data-cotizar>Cotizar phone booth</a>
+        </div>
+      </article>
+      <article class="servicio" id="servicio-lockers" data-aparece>
+        <figure class="foto servicio__foto"><img src="assets/img/fotos/lockers-1400.jpg" srcset="assets/img/fotos/lockers-720.jpg 720w, assets/img/fotos/lockers-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Lockers (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <div class="servicio__texto">
+          <h3 class="servicio__titulo">Lockers</h3>
+          <p class="servicio__bajada">Lockers numerados con cerradura para el personal, en la cantidad que necesites.</p>
+          <ul class="lista-ok"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Numerados y con cerradura</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>En la cantidad de puestos que tengas</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Colores de placa a elección</span></li></ul>
+          <a class="boton boton--borde" href="?tipo=lockers#cotizar" data-cotizar>Cotizar lockers</a>
+        </div>
+      </article>
+      <article class="servicio" id="servicio-requerimiento" data-aparece>
+        <figure class="foto servicio__foto"><img src="assets/img/fotos/coffee-point-1400.jpg" srcset="assets/img/fotos/coffee-point-720.jpg 720w, assets/img/fotos/coffee-point-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Trabajos a requerimiento (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <div class="servicio__texto">
+          <h3 class="servicio__titulo">Trabajos a requerimiento</h3>
+          <p class="servicio__bajada">Salas de reuniones, bibliotecas, revestimientos o lo que pida tu proyecto. Lo cotizamos sobre plano.</p>
+          <ul class="lista-ok"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diseño según tu plano</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fabricación en CNC</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Con o sin instalación</span></li></ul>
+          <a class="boton boton--borde" href="?tipo=requerimiento#cotizar" data-cotizar>Cotizar trabajos a requerimiento</a>
+        </div>
+      </article>
       </div>
     </div>
   </section>
 
+  <section class="garantias sobre-azul" aria-labelledby="t-garantias">
+    <div class="envoltura">
+      <h2 id="t-garantias" class="titulo-2">Cómo trabajamos con empresas.</h2>
+      <ul class="garantias__lista">
+        <li><strong>Sobre plano</strong><span>Nos pasás la planta en PDF y cotizamos el proyecto completo.</span></li>
+        <li><strong>Todo igual, puesto por puesto</strong><span>Cada pieza sale del mismo programa de corte en CNC.</span></li>
+        <li><strong>Con o sin instalación</strong><span>Lo instalamos nosotros o lo entregamos para tu equipo.</span></li>
+        <li><strong>En todas las zonas</strong><span>Coordinamos la entrega según la obra o la mudanza.</span></li>
+      </ul>
+    </div>
+  </section>
 
   <section class="seccion seccion--suave" id="cotizar" aria-label="Formulario de cotización empresarial">
     <div class="envoltura cotizar">
@@ -244,6 +272,9 @@
 
 <script src="js/contacto.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/productos.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/ir-a.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/formulario.js" defer></script>
 </body>

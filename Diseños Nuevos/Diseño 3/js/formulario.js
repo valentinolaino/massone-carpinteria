@@ -69,6 +69,7 @@
   function armarTexto(form) {
     var lineas = [];
     form.querySelectorAll('[data-rotulo]').forEach(function (campo) {
+      if (campo.closest('[hidden]')) return;
       var rotulo = campo.getAttribute('data-rotulo');
       var valor = '';
       var archivo = campo.querySelector('input[type="file"]');
@@ -174,6 +175,7 @@
       intentado = true;
       var malos = [];
       form.querySelectorAll('.campo').forEach(function (campo) {
+        if (campo.closest('[hidden]')) { limpiarError(campo); return; }
         if (!revisar(campo)) malos.push(campo);
       });
       if (malos.length) {
@@ -190,8 +192,12 @@
       textoBoton.textContent = 'Enviando…';
       boton.setAttribute('aria-disabled', 'true');
 
-      var texto = 'Hola Massone, quiero pedir una cotización (' + linea + ').\n\n' + armarTexto(form) +
-        '\n\nEnviado desde la web. No se pagó nada: espero la cotización.';
+      var carrito = form.hasAttribute('data-carrito') && window.MassoneCarrito;
+      var texto = carrito
+        ? 'Hola Massone, quiero hacer este pedido.\n\n' + window.MassoneCarrito.texto() + '\n\nMis datos:\n' + armarTexto(form) +
+          '\n\nEnviado desde la web. No se pagó nada: espero la confirmación.'
+        : 'Hola Massone, quiero pedir una cotización (' + linea + ').\n\n' + armarTexto(form) +
+          '\n\nEnviado desde la web. No se pagó nada: espero la cotización.';
 
       /* Envío simulado */
       window.setTimeout(function () {
@@ -206,6 +212,10 @@
           if (detalle) detalle.textContent = texto;
           enviado.hidden = false;
           enviado.focus();
+        }
+        if (carrito) {
+          form.dispatchEvent(new CustomEvent('pedido-enviado'));
+          window.MassoneCarrito.vaciar();
         }
       }, 1200);
     });

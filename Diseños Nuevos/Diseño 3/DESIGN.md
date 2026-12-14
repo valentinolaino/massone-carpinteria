@@ -41,19 +41,23 @@ Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dor
 ## Componentes clave
 
 - **Cabecera** (`.cab`): una sola barra fija de vidrio claro (`rgb(255 255 255 / .78)` + desenfoque), marca, 4 secciones, «Realizar cotización». En celular, botón «Menú» y hoja con la lista grande, más «Cotización personalizada».
-- **Franjas del inicio** (`.franja`): cuatro del mismo alto; la señalada pasa a `flex-grow: 2` y muestra su descripción (container query por alto).
+- **Separadores del inicio** (`.separador`): las cuatro líneas en columnas, como los separadores de color de un catálogo. Cada una tiene su pestaña con el público («Para constructoras»…), corrida en escalera, una foto y un panel del color de la línea. Al señalarla se tira 12 px hacia arriba. En celular, grilla de 2 × 2.
 - **Botón** (`.boton`): azul lleno; variantes WhatsApp (verde `#1F7A4D`), borde y borde claro. `:active` → `scale(.97)`.
-- **Pestañas con foto** (`.pestana`): índice de miniaturas; la activa en azul claro con borde azul.
-- **Lámina de mueble** (`.mueble`): foto 4:3 con epígrafe y ficha pegajosa con precio, datos y acciones.
+- **Tarjeta de producto** (`.producto`): foto 4:3, nombre, resumen, precio grande que cambia con la medida, medida en pastillas (`.chip`), color en muestras redondas (`.muestra`) y «Agregar al carrito» a lo ancho.
+- **Filtros**: pastillas con `aria-pressed` en Modulares; columna lateral con casillas en Home (en celular, filas de pastillas que se deslizan).
+- **Carrito** (`dialog.carrito`): panel lateral derecho; cada ítem con foto, etiqueta de línea (`.etiqueta-linea`, con el canto de color de la línea), medida · color, cantidad y precio.
+- **Checkout**: pasos Carrito → Tus datos → Confirmación, formulario a la izquierda y resumen del pedido pegajoso a la derecha.
+- **Empresarial** (`.servicio`): una fila por trabajo, foto grande y texto alternados, con su botón «Cotizar…».
 
 ## Movimiento
 
 Curvas: `--ease-salida` `cubic-bezier(.23,1,.32,1)` para respuestas y `--ease-cajon` `cubic-bezier(.32,.72,0,1)` para lo que se abre. UI en 120–280 ms; las apariciones de fotos, 680 ms.
 
-1. Un solo momento armado: la entrada del inicio (las fotos de las franjas se abren de izquierda a derecha, escalonadas 0/70/120/160 ms, desde un 55 % ya visible).
+1. Un solo momento armado: la entrada del inicio (los cuatro separadores suben 36 px a su lugar, escalonados 0/60/110/150 ms, sin partir de opacidad cero).
 2. Fotos que asoman al bajar con un recorte de 14 % que se abre (`clip-path`).
 3. Regla del plazo que marca 20/30 al aparecer.
 4. Proceso: el visor fijo cambia por fundido a la foto del paso actual.
-5. Pestañas de Home: fundido de 280 ms con 6 px de desplazamiento.
+5. Carrito: entra desde la derecha en 400 ms con `--ease-cajon` y sale en 260 ms; el número de la cabecera late una vez al agregar; el botón confirma «Agregado» en verde durante 1,8 s.
+6. «Cotizar»: desplazamiento hasta el formulario con `cubic-bezier(.77,0,.175,1)`, de 450 a 950 ms según la distancia; se corta si la persona usa la rueda, el dedo o el teclado.
 
 Hover solo con `(hover: hover) and (pointer: fine)`. Con `prefers-reduced-motion: reduce` se quitan movimiento, recortes y escalas; quedan color y opacidad.

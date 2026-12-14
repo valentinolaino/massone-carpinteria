@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
+<link rel="stylesheet" href="css/carrito.css">
 <link rel="stylesheet" href="css/inicio.css">
 <link rel="stylesheet" href="css/movimiento.css">
 <script src="js/activar.js"></script>
@@ -33,7 +34,8 @@
         <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </nav>
-    <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
       <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
@@ -46,42 +48,50 @@
       <h1 id="t-inicio" class="inicio__titulo">Muebles en serie, carpintería industrial.</h1>
       <p class="inicio__bajada">Diseñados y maquinados en un centro de trabajo, para obras, empresas y casas. Elegí tu línea.</p>
     </div>
-    <nav class="franjas" aria-label="Las cuatro líneas de Massone">
-      <a class="franja" href="edificios.html" data-linea="edificios">
-        <span class="franja__texto">
-          <span class="franja__para">Para constructoras</span>
-          <span class="franja__titulo">Edificios</span>
-          <span class="franja__desc">Cocinas, placares y vestidores para todas las unidades de tu obra. Cotización sobre plano.</span>
+    <nav class="envoltura separadores" aria-label="Las cuatro líneas de Massone">
+      <a class="separador" href="edificios.html" data-linea="edificios">
+        <span class="separador__pestana">Para constructoras</span>
+        <span class="separador__hoja">
+          <span class="separador__foto"><img src="assets/img/fotos/edificio-mediano-1400.jpg" srcset="assets/img/fotos/edificio-mediano-720.jpg 720w, assets/img/fotos/edificio-mediano-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 25vw" width="720" height="480" alt="" decoding="async" fetchpriority="high" data-alternativas="edificio-mediano cocina-departamento edificio-chico"></span>
+          <span class="separador__texto">
+            <span class="separador__titulo">Edificios</span>
+            <span class="separador__desc">Cocinas, placares y vestidores para todas las unidades. Cotizamos sobre plano.</span>
+            <span class="separador__ir"><span>Entrar</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
         </span>
-        <span class="franja__foto"><img src="assets/img/fotos/edificio-mediano-1400.jpg" srcset="assets/img/fotos/edificio-mediano-720.jpg 720w, assets/img/fotos/edificio-mediano-1400.jpg 1400w" sizes="(max-width: 760px) 40vw, 66vw" width="720" height="480" alt="" decoding="async" fetchpriority="high" data-alternativas="edificio-mediano cocina-departamento placar-pared"></span>
-        <span class="franja__ir"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
-      <a class="franja" href="empresarial.html" data-linea="empresarial">
-        <span class="franja__texto">
-          <span class="franja__para">Para empresas y estudios</span>
-          <span class="franja__titulo">Empresarial</span>
-          <span class="franja__desc">Recepciones, estaciones de trabajo, coffee point, phone booth y lockers, a medida.</span>
+      <a class="separador" href="empresarial.html" data-linea="empresarial">
+        <span class="separador__pestana">Para empresas</span>
+        <span class="separador__hoja">
+          <span class="separador__foto"><img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 25vw" width="720" height="479" alt="" decoding="async" fetchpriority="high" data-alternativas="puestos-trabajo oficina-corporativa recepcion-corporativa"></span>
+          <span class="separador__texto">
+            <span class="separador__titulo">Empresarial</span>
+            <span class="separador__desc">Recepciones, puestos de trabajo, coffee point, phone booth y lockers.</span>
+            <span class="separador__ir"><span>Entrar</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
         </span>
-        <span class="franja__foto"><img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 760px) 40vw, 66vw" width="720" height="479" alt="" decoding="async" fetchpriority="high" data-alternativas="puestos-trabajo oficina-corporativa recepcion-corporativa"></span>
-        <span class="franja__ir"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
-      <a class="franja" href="modulares.html" data-linea="modulares">
-        <span class="franja__texto">
-          <span class="franja__para">Para particulares y profesionales</span>
-          <span class="franja__titulo">Modulares y placares</span>
-          <span class="franja__desc">Módulos de 60, 90, 120 y 180 cm y placares a medida de tu vano, con precio.</span>
+      <a class="separador" href="modulares.html" data-linea="modulares">
+        <span class="separador__pestana">Para particulares<span class="separador__mas"> y profesionales</span></span>
+        <span class="separador__hoja">
+          <span class="separador__foto"><img src="assets/img/fotos/modulo-columna-1400.jpg" srcset="assets/img/fotos/modulo-columna-720.jpg 720w, assets/img/fotos/modulo-columna-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 25vw" width="720" height="1080" alt="" decoding="async" fetchpriority="high" data-alternativas="modulo-columna modulos-bajos placar-dormitorio"></span>
+          <span class="separador__texto">
+            <span class="separador__titulo">Modulares y placares</span>
+            <span class="separador__desc">Módulos de 60 a 180 cm y placares a medida, con precio y carrito.</span>
+            <span class="separador__ir"><span>Entrar</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
         </span>
-        <span class="franja__foto"><img src="assets/img/fotos/modulo-columna-1400.jpg" srcset="assets/img/fotos/modulo-columna-720.jpg 720w, assets/img/fotos/modulo-columna-1400.jpg 1400w" sizes="(max-width: 760px) 40vw, 66vw" width="720" height="1080" alt="" decoding="async" fetchpriority="high" data-alternativas="modulo-columna modulos-bajos placar-dormitorio"></span>
-        <span class="franja__ir"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
-      <a class="franja" href="massone-home.html" data-linea="home">
-        <span class="franja__texto">
-          <span class="franja__para">Para tu casa</span>
-          <span class="franja__titulo">Massone Home</span>
-          <span class="franja__desc">Rack de TV, vajillero, cajonera y mesa de luz. Precio visible y consulta por WhatsApp.</span>
+      <a class="separador" href="massone-home.html" data-linea="home">
+        <span class="separador__pestana">Para tu casa</span>
+        <span class="separador__hoja">
+          <span class="separador__foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 25vw" width="720" height="480" alt="" decoding="async" fetchpriority="high" data-alternativas="rack-tv cajonera mesa-de-luz"></span>
+          <span class="separador__texto">
+            <span class="separador__titulo">Massone Home</span>
+            <span class="separador__desc">Rack, vajillero, cajonera y mesa de luz. Elegís medida y color y lo sumás al carrito.</span>
+            <span class="separador__ir"><span>Entrar</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
         </span>
-        <span class="franja__foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 760px) 40vw, 66vw" width="720" height="480" alt="" decoding="async" fetchpriority="high" data-alternativas="rack-tv cajonera mesa-de-luz"></span>
-        <span class="franja__ir"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
     </nav>
   </section>
@@ -100,7 +110,7 @@
         </dl>
       </div>
       <figure class="taller__lamina" data-aparece="foto">
-        <div class="foto taller__foto"><img src="assets/img/fotos/taller-general-1400.jpg" srcset="assets/img/fotos/taller-general-720.jpg 720w, assets/img/fotos/taller-general-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Taller de muebles: máquinas de corte y mesas de armado (foto de ejemplo)" loading="lazy" decoding="async"></div>
+        <div class="foto taller__foto"><img src="assets/img/fotos/taller-general-1400.jpg" srcset="assets/img/fotos/taller-general-720.jpg 720w, assets/img/fotos/taller-general-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Taller de muebles con máquinas de corte y mesas de armado (foto de ejemplo)" loading="lazy" decoding="async"></div>
         <figcaption class="epigrafe"><strong>Taller</strong><span>Foto de ejemplo · el taller de Massone, a confirmar</span></figcaption>
       </figure>
     </div>
@@ -143,7 +153,7 @@
         <li class="paso" data-paso="3">
           <span class="paso__num" aria-hidden="true">03</span>
           <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 3: </span>Relevamiento</h3><p>Medimos en la obra o en tu casa para confirmar cada medida antes de fabricar.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/relevamiento-1400.jpg" srcset="assets/img/fotos/relevamiento-720.jpg 720w, assets/img/fotos/relevamiento-1400.jpg 1400w" sizes="90vw" width="720" height="540" alt="Cinta métrica sobre fondo blanco (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+          <figure class="foto paso__foto"><img src="assets/img/fotos/relevamiento-1400.jpg" srcset="assets/img/fotos/relevamiento-720.jpg 720w, assets/img/fotos/relevamiento-1400.jpg 1400w" sizes="90vw" width="720" height="540" alt="Cinta métrica (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         </li>
         <li class="paso" data-paso="4">
           <span class="paso__num" aria-hidden="true">04</span>
@@ -158,12 +168,12 @@
         <li class="paso" data-paso="6">
           <span class="paso__num" aria-hidden="true">06</span>
           <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 6: </span>Armado</h3><p>Canteamos y armamos en el taller. Los modulares y los placares también pueden salir desarmados.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/armado-1400.jpg" srcset="assets/img/fotos/armado-720.jpg 720w, assets/img/fotos/armado-1400.jpg 1400w" sizes="90vw" width="720" height="1018" alt="Carpintero uniendo piezas de placa con una galletera en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+          <figure class="foto paso__foto"><img src="assets/img/fotos/armado-1400.jpg" srcset="assets/img/fotos/armado-720.jpg 720w, assets/img/fotos/armado-1400.jpg 1400w" sizes="90vw" width="720" height="1018" alt="Carpintero uniendo piezas de placa en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         </li>
         <li class="paso" data-paso="7">
           <span class="paso__num" aria-hidden="true">07</span>
           <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 7: </span>Entrega</h3><p>Te lo entregamos armado, desarmado o colocado en obra: elegís con o sin colocación.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/entrega-1400.jpg" srcset="assets/img/fotos/entrega-720.jpg 720w, assets/img/fotos/entrega-1400.jpg 1400w" sizes="90vw" width="720" height="720" alt="Camión de mudanza y persona llevando un mueble frente a un edificio (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+          <figure class="foto paso__foto"><img src="assets/img/fotos/entrega-1400.jpg" srcset="assets/img/fotos/entrega-720.jpg 720w, assets/img/fotos/entrega-1400.jpg 1400w" sizes="90vw" width="720" height="720" alt="Persona llevando un mueble desde un camión (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         </li>
         </ol>
         <div class="proceso__visor" aria-hidden="true">
@@ -235,6 +245,9 @@
 
 <script src="js/contacto.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/productos.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/ir-a.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/foto-azar.js" defer></script>
 </body>

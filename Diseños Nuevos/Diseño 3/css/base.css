@@ -328,3 +328,8 @@ html { scrollbar-color: var(--linea-fuerte) transparent; }
 .celdas small { align-self: center; margin-left: 0.5em; font-family: var(--f-texto); font-size: 0.8em; font-weight: 400; color: var(--texto-suave); }
 .sobre-azul .celdas span { border-color: rgb(255 255 255 / 0.3); }
 .sobre-azul .celdas small { color: var(--texto-invertido-suave); }
+
+/* Lista con tilde (Empresarial, ficha de producto) */
+.lista-ok { list-style: none; display: grid; gap: var(--e-2); font-size: var(--fs-chico); }
+.lista-ok li { display: flex; gap: var(--e-2); }
+.lista-ok svg { color: var(--dorado); width: 20px; height: 20px; flex: none; margin-top: 3px; }

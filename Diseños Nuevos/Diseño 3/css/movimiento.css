@@ -1,35 +1,26 @@
 /* ==========================================================================
    Movimiento · «cierre suave»
 
-   Un solo momento armado: al entrar al inicio, las fotos de las cuatro franjas
-   se abren de izquierda a derecha, una tras otra, como cajones que salen
-   (menos de 1 s en total). Todo lo demás responde a algo que hace la persona:
+   Un solo momento armado: al entrar al inicio, los cuatro separadores suben a
+   su lugar, uno tras otro (menos de 1 s en total). Todo lo demás responde a algo que hace la persona:
    - Las fotos asoman al bajar (pedido del cliente). El texto no se anima.
    - La regla del plazo marca los 20 días cuando aparece.
    - En el proceso, la foto del visor cambia con el paso que estás leyendo.
-   - Las pestañas de Massone Home cambian de mueble con un fundido corto.
+   - El carrito entra desde la derecha como un cajón (carrito.css).
+  - «Cotizar» baja hasta el formulario con una curva suave (js/ir-a.js).
    Todo parte de un estado ya visible. Sin JS no se oculta nada.
    ========================================================================== */
 
-/* — 1. Entrada del inicio: las franjas se abren una tras otra — */
+/* — 1. Entrada del inicio: los separadores suben a su lugar, uno tras otro,
+   como cuando se acomodan en la carpeta. Arrancan ya visibles, apenas más abajo. — */
 @media (prefers-reduced-motion: no-preference) {
-  .franja__foto { animation: franja-abre 760ms var(--ease-cajon) both; }
-  .franja:nth-child(2) .franja__foto { animation-delay: 70ms; }
-  .franja:nth-child(3) .franja__foto { animation-delay: 120ms; }
-  .franja:nth-child(4) .franja__foto { animation-delay: 160ms; }
-  .franja__texto { animation: texto-asoma 520ms var(--ease-salida) both; }
-  .franja:nth-child(1) .franja__texto { animation-delay: 140ms; }
-  .franja:nth-child(2) .franja__texto { animation-delay: 200ms; }
-  .franja:nth-child(3) .franja__texto { animation-delay: 250ms; }
-  .franja:nth-child(4) .franja__texto { animation-delay: 290ms; }
+  .separador { animation: separador-sube 680ms var(--ease-cajon) both; }
+  .separador:nth-child(2) { animation-delay: 60ms; }
+  .separador:nth-child(3) { animation-delay: 110ms; }
+  .separador:nth-child(4) { animation-delay: 150ms; }
 }
-/* Parte de una foto ya abierta en más de la mitad: nunca hay una pantalla vacía. */
-@keyframes franja-abre {
-  from { clip-path: inset(0 0 0 45%); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes texto-asoma {
-  from { opacity: 0; transform: translateX(-12px); }
+@keyframes separador-sube {
+  from { transform: translateY(36px); }
 }
 
 /* — 2. Fotos que asoman al bajar —
@@ -61,14 +52,6 @@
 .js .plazo:not(.visible) .plazo__relleno { transform: scaleX(0); }
 .plazo__relleno { transition: transform 1100ms var(--ease-cajon) 120ms; }
 
-/* — 4. Pestañas de Massone Home: el mueble nuevo entra con un fundido corto — */
-@media (prefers-reduced-motion: no-preference) {
-  .js .mueble:not([hidden]) { animation: mueble-entra 280ms var(--ease-salida); }
-}
-@keyframes mueble-entra {
-  from { opacity: 0; transform: translateY(6px); }
-}
-
 /* — 5. Accesibilidad: movimiento reducido —
    Se quitan los desplazamientos, recortes y cambios de tamaño. Quedan los cambios
    de color y opacidad, que explican estados (activo, abierto, enviado). */
@@ -83,6 +66,7 @@
 
   .js [data-aparece] img, .js [data-aparece] .foto, .js [data-aparece] > img { clip-path: none; transform: none; }
   .js .plazo .plazo__relleno, .plazo__relleno { transform: scaleX(0.6667); }
-  .franja__foto img, .tarjeta__foto img, .item__foto img { transform: none !important; }
-  .boton:active, .pestana:active, .cab__abrir:active { transform: none; }
+  .separador__foto img, .tarjeta__foto img, .producto__foto img, .servicio__foto img { transform: none !important; }
+  .boton:active, .filtro-chip:active, .cab__abrir:active, .cab__carrito:active { transform: none; }
+  .separador:hover, .separador:focus-visible { transform: none; }
 }

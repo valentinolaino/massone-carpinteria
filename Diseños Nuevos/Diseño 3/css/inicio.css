@@ -1,11 +1,11 @@
 /* ==========================================================================
    Inicio
-   1. Las cuatro líneas en franjas horizontales del mismo alto, como los
-      capítulos de un catálogo; la que señalás se agranda y muestra más foto.
+   1. Las cuatro líneas en columnas, como los separadores de color de un
+      catálogo; la que señalás se tira hacia arriba.
    2. Taller (bloque azul con foto y ficha técnica), plazo, proceso, preguntas.
    ========================================================================== */
 
-/* — 1. Franjas — */
+/* — 1. Separadores — */
 .inicio {
   display: flex;
   flex-direction: column;
@@ -27,77 +27,65 @@
   .inicio__bajada { justify-self: end; }
 }
 
-.franjas {
+/* Las cuatro líneas como separadores de color de un catálogo: cada columna tiene
+   su pestaña, corrida en escalera como en un juego de separadores, una foto y un
+   panel del color de la línea. Al señalarla, el separador se tira hacia arriba. */
+.separadores {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-3);
+  min-height: 540px;
+  padding-bottom: var(--e-6);
+}
+.separador {
+  --i: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--azul-900);
+  text-decoration: none;
+  transition: transform var(--t-panel) var(--ease-cajon);
+}
+.separador[data-linea="edificios"] { --i: 0; --canto-color: var(--linea-edificios); --tinta: #fff; --tinta-suave: var(--texto-invertido-suave); }
+.separador[data-linea="empresarial"] { --i: 1; --canto-color: var(--linea-empresarial); --tinta: #fff; --tinta-suave: #E1E7F1; }
+.separador[data-linea="modulares"] { --i: 2; --canto-color: var(--linea-modulares); --tinta: var(--azul-900); --tinta-suave: #2A2412; }
+.separador[data-linea="home"] { --i: 3; --canto-color: var(--linea-home); --tinta: var(--azul-900); --tinta-suave: #3A3018; }
+
+.separador__pestana {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-left: calc(var(--i) * 14%);
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--r-3) var(--r-3) 0 0;
+  background: var(--canto-color);
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.separador__hoja {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 520px;
-  border-top: 1px solid var(--linea);
-}
-.franja {
-  --franja-margen: max(var(--margen), calc((100cqw - var(--ancho)) / 2));
-  position: relative;
-  flex: 1 1 0;
-  min-height: 112px;
-  display: grid;
-  grid-template-columns: minmax(320px, 0.4fr) minmax(0, 1fr);
-  border-bottom: 1px solid var(--linea);
-  color: var(--texto);
-  text-decoration: none;
-  container: franja / size;
-  transition: flex-grow var(--t-panel) var(--ease-cajon);
-}
-/* Pestaña de color de la línea, en el canto derecho */
-.franja::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--canto);
+  overflow: hidden;
+  border-radius: var(--r-3);
   background: var(--canto-color);
 }
-.franja[data-linea="edificios"] { --canto-color: var(--linea-edificios); }
-.franja[data-linea="empresarial"] { --canto-color: var(--linea-empresarial); }
-.franja[data-linea="modulares"] { --canto-color: var(--linea-modulares); }
-.franja[data-linea="home"] { --canto-color: var(--linea-home); }
-
-.franja__texto {
-  display: grid;
-  align-content: center;
-  gap: 2px;
-  padding: var(--e-4) var(--e-6) var(--e-4) var(--franja-margen);
-  overflow: hidden;
-}
-.franja__para { font-size: var(--fs-chico); color: var(--texto-suave); }
-.franja__titulo {
-  font-family: var(--f-titulo);
-  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-  color: var(--azul);
-}
-.franja__desc {
-  max-width: 44ch;
-  max-height: 4em;
-  margin-top: var(--e-2);
-  font-size: var(--fs-chico);
-  line-height: 1.45;
-  color: var(--texto-suave);
-  transition: opacity var(--t-ui) ease;
-}
-/* En una franja baja, la descripción se guarda: queda el nombre y para quién es */
-@container franja (max-height: 168px) {
-  .franja__desc { opacity: 0; max-height: 0; margin-top: 0; }
-}
-
-.franja__foto {
+.separador[data-linea="edificios"] .separador__hoja { border-top-left-radius: 0; }
+.separador__foto {
   position: relative;
+  flex: 1;
+  min-height: 160px;
+  margin: var(--e-2) var(--e-2) 0;
   overflow: hidden;
+  border-radius: var(--r-2);
   background: var(--hoja);
 }
-.franja__foto img {
+.separador__foto img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -105,47 +93,56 @@
   object-fit: cover;
   transition: transform 900ms var(--ease-salida);
 }
-.franja__ir {
-  position: absolute;
-  top: 50%;
-  right: calc(var(--franja-margen) - var(--e-2));
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--r-control);
-  background: var(--fondo);
-  color: var(--azul);
-  box-shadow: var(--sombra-1);
-  transform: translateY(-50%);
-  transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease,
-              transform var(--t-ui) var(--ease-salida);
+.separador__texto { display: grid; gap: var(--e-2); align-content: start; min-height: 12.5rem; padding: var(--e-4) var(--e-5) var(--e-5); color: var(--tinta); }
+.separador__ir { align-self: end; }
+.separador__titulo {
+  font-family: var(--f-titulo);
+  font-size: clamp(1.625rem, 2.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
-
-/* Al señalar una franja, se agranda y las otras se achican (60 ms de intención,
-   para que no salten al cruzar la pantalla con el mouse). Con teclado, el foco hace lo mismo. */
+.separador__desc { font-size: var(--fs-chico); line-height: 1.45; color: var(--tinta-suave); }
+.separador__ir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+  font-family: var(--f-titulo);
+  font-weight: 600;
+}
+.separador__ir .icono { width: 22px; height: 22px; transition: transform var(--t-ui) var(--ease-salida); }
+.separador:focus-visible { outline-offset: 4px; transform: translateY(-12px); }
 @media (hover: hover) and (pointer: fine) {
-  .franja:hover { flex-grow: 2; transition-delay: 60ms; }
-  .franja:hover .franja__foto img { transform: scale(1.03); }
-  .franja:hover .franja__ir { background: var(--azul); color: #fff; transform: translate(4px, -50%); }
+  .separador:hover { transform: translateY(-12px); transition-delay: 40ms; }
+  .separador:hover .separador__foto img { transform: scale(1.04); }
+  .separador:hover .separador__ir .icono { transform: translateX(4px); }
 }
-.franja:focus-visible { flex-grow: 2; outline-offset: -4px; }
 
-/* Celular: foto a la derecha, nombre a la izquierda; entran las cuatro en la primera pantalla */
+/* Tablet: las columnas se angostan; la descripción se acorta */
+@media (max-width: 1100px) {
+  .separador__texto { padding: var(--e-3) var(--e-4) var(--e-4); }
+  .separador__pestana { margin-left: calc(var(--i) * 8%); }
+}
+/* Celular: dos columnas por fila, las cuatro en la primera pantalla */
 @media (max-width: 760px) {
   .inicio__cabeza { padding-block: var(--e-5) var(--e-4); }
   .inicio__titulo { font-size: 1.75rem; }
   .inicio__bajada { font-size: 1rem; }
-  .franjas { min-height: 440px; }
-  .franja { grid-template-columns: minmax(0, 1fr) 40%; min-height: 104px; }
-  .franja__texto { padding: var(--e-3) var(--e-4) var(--e-3) var(--margen); }
-  .franja__para { font-size: 0.875rem; }
-  .franja__titulo { font-size: 1.5rem; }
-  .franja__desc { font-size: 0.9375rem; }
-  .franja__ir { display: none; }
-  @container franja (max-height: 150px) {
-    .franja__desc { opacity: 0; max-height: 0; margin-top: 0; }
-  }
+  .separadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4) var(--e-3); min-height: 0; padding-bottom: var(--e-5); }
+  .separador[data-linea="empresarial"], .separador[data-linea="home"] { --i: 1; }
+  .separador[data-linea="modulares"] { --i: 0; }
+  .separador[data-linea="modulares"] .separador__hoja { border-top-left-radius: 0; }
+  .separador__pestana { margin-left: calc(var(--i) * 18%); padding: 6px var(--e-3); font-size: 0.8125rem; }
+  .separador__foto { min-height: 104px; margin: 6px 6px 0; }
+  .separador__texto { gap: 2px; min-height: 0; padding: var(--e-2) var(--e-3) var(--e-3); }
+  .separador__titulo { font-size: 1.25rem; }
+  .separador__desc { display: none; }
+  .separador__ir { margin-top: 2px; font-size: 0.9375rem; }
+}
+@media (max-width: 480px) {
+  .separador__mas { display: none; }
 }
 
 /* — 2. Taller: bloque azul con foto y ficha técnica — */

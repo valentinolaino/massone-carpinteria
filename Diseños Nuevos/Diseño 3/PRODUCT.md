@@ -20,7 +20,7 @@ Prototipo estático en HTML, CSS y JavaScript nativo, sin build ni dependencias.
 
 ## Product Purpose
 
-Sitio de presentación y consulta de Carpintería Massone. No vende ni cobra: cada pedido termina en WhatsApp o mail con quién consulta, qué eligió y el precio. Éxito: consultas completas y pedidos de cotización de obra con planos.
+Sitio de presentación y pedidos de Carpintería Massone. Modulares y placares y Massone Home funcionan como una tienda: se elige medida y color en cada mueble, se suma al carrito y se completa un checkout con los datos de contacto y entrega. No cobra: el pedido termina en WhatsApp o mail con quién pide, qué eligió y el precio. Edificios y Empresarial siguen siendo pedidos de cotización con planos. Éxito: pedidos completos y cotizaciones de obra con planos.
 
 ## Positioning
 
@@ -29,15 +29,16 @@ Carpintería mecánica semiindustrial con taller propio: cada mueble se programa
 ## Operating Context
 
 - Secciones: Edificios (nombre a confirmar; propuesta «Massone Edificios»), Empresarial, Modulares y placares, Massone Home, y una quinta entrada en segundo plano: Cotización personalizada.
-- Ficha de producto con todas las variantes en la misma página y resumen «Tu elección»; varios módulos por pedido.
+- Tiendas de Modulares y placares y de Massone Home con filtro, orden por precio y medida y color elegibles en cada tarjeta; página de producto con galería y cantidad; carrito único para las dos líneas (cada ítem lleva la etiqueta de su línea) y checkout.
 - Formularios distintos por línea: plano obligatorio en Edificios, Empresarial y Personalizada; particular / profesional en Modulares y Home.
 
 ## Capabilities and Constraints
 
 - Sin pagos ni datos bancarios. Sin plazos fijos en Edificios.
 - No se nombran constructoras ni empresas; obras de referencia solo como edificio o dirección.
-- Precios, plazos, teléfonos, mails, obras y especificaciones pendientes se muestran como `[dato a confirmar]`.
-- Sin scroll suave; hover solo con puntero fino; funciona desde 360 px.
+- Plazos, teléfonos, mails, obras y especificaciones pendientes se muestran como `[dato a confirmar]`.
+- **Precios de ejemplo** en los muebles de las dos tiendas (pedido del equipo, diciembre de 2026, para ver el sitio con precios). Están en `js/productos.js`, se avisan como «precios de ejemplo» y se reemplazan por la lista real. No se muestra «+ IVA» en ningún lado.
+- Los botones «Cotizar» bajan con un desplazamiento animado hasta el formulario de la misma página (pedido del equipo; con `prefers-reduced-motion` salta directo). Hover solo con puntero fino; funciona desde 360 px.
 
 ## Brand Commitments
 
@@ -50,7 +51,7 @@ Carpintería mecánica semiindustrial con taller propio: cada mueble se programa
 ## Evidence on Hand
 
 - Fotos de ejemplo con licencia libre, marcadas como «foto de ejemplo» y listadas en `CREDITOS.md`. No son obras de Massone. Prohibido usar renders: solo fotos reales.
-- No hay testimonios, clientes nombrados, precios ni cifras confirmadas: no se inventan.
+- No hay testimonios, clientes nombrados ni cifras confirmadas: no se inventan. La única excepción son los precios de ejemplo de las tiendas, pedidos por el equipo y avisados como tales.
 
 ## Product Principles
 
