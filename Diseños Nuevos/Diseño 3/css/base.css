@@ -8,6 +8,8 @@ html {
   text-size-adjust: 100%;
   /* Sin scroll suave: no se intercepta el desplazamiento. */
   scroll-padding-top: calc(var(--cab-alto) + 16px);
+  /* Lo que se enfoca o se lleva a la vista nunca queda pegado al borde de abajo */
+  scroll-padding-bottom: var(--e-8);
   background: var(--fondo);
 }
 

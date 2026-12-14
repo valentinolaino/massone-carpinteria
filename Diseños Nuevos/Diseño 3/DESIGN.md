@@ -45,6 +45,9 @@ Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dor
 - **Botón** (`.boton`): azul lleno; variantes WhatsApp (verde `#1F7A4D`), borde y borde claro. `:active` → `scale(.97)`.
 - **Tarjeta de producto** (`.producto`): foto 4:3, nombre y precio «desde», centrados; toda la tarjeta es el enlace.
 - **Página del mueble** (`.pdp`): foto en columna ancha; a la derecha nombre, descripción, precio grande entre filetes y debajo las elecciones; abajo las cotas (`.cotas`) con filete dorado.
+- **Primera pantalla**: la portada de cada sección, la página del mueble y la confirmación del pedido se miden contra el alto de la ventana (`svh`): entran enteras con aire abajo, también en una notebook de 1288 × 620. El pie deja libre la zona segura del celular.
+- **Lámina de unidad** (Edificios, `.unidad__item`): foto arriba y panel azul pegado; el nombre en blanco a 28–36 px y cada componente en su renglón, blanco sobre azul, con tilde dorada.
+- **Pedido confirmado** (`.confirmado`): aviso verde a la izquierda (tilde, título, por dónde te escribimos, comprobante enviado al mail, acciones) y el detalle del pedido a la derecha (muebles, entrega y total). En celular, uno debajo del otro.
 - **Desplegable** (`.desplegable`): botón de 52 px con rótulo arriba, lista blanca con sombra, opciones de 48 px con tilde en la elegida, diferencia de precio a la derecha y opciones no disponibles tachadas con el motivo. Patrón combobox de WAI-ARIA.
 - **Filtros**: pastillas con `aria-pressed` en Modulares; columna lateral con casillas en Home (en celular, filas de pastillas que se deslizan).
 - **Carrito** (`dialog.carrito`): panel lateral derecho; cada ítem con foto, etiqueta de línea (`.etiqueta-linea`, con el canto de color de la línea), medida · color, cantidad y precio.

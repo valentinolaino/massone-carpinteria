@@ -77,40 +77,50 @@ a.tarjeta:focus-visible, .tarjeta-foto:focus-visible, .obra:focus-visible { outl
 .obra__rango { font-family: var(--f-titulo); font-weight: 600; font-size: var(--fs-4); }
 .obra .enlace-accion { margin-top: var(--e-2); justify-self: start; }
 
-/* Cada unidad es una ficha: foto arriba y, pegada, una hoja blanca con lo que lleva,
-   un componente por renglón (como el listado de piezas de un catálogo). */
+/* Cada unidad es una lámina del catálogo: la foto arriba y, pegado, el panel azul de la
+   línea Edificios (como los separadores del inicio). El nombre va grande en blanco y lo que
+   lleva, un componente por renglón, en blanco sobre azul con la tilde dorada. */
 .unidad { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .unidad__item {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--linea);
   border-radius: var(--r-3);
-  background: var(--fondo);
+  background: var(--azul);
+  color: #fff;
 }
 .unidad__item .foto { aspect-ratio: 4 / 3; border-radius: 0; }
 .unidad__item h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--e-3);
   padding: var(--e-5) var(--e-5) var(--e-3);
-  font-size: var(--fs-3);
-  color: var(--azul);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
 }
-.unidad__item h3::before { content: ""; flex: none; width: var(--canto); height: 1.1em; border-radius: 1px; background: var(--linea-edificios); }
-.unidad__item ul { list-style: none; display: grid; padding: 0 var(--e-5) var(--e-4); }
+.unidad__item ul { list-style: none; display: grid; padding: 0 var(--e-5) var(--e-5); }
 .unidad__item li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--e-3);
+  position: relative;
   padding-block: var(--e-3);
-  border-top: 1px solid var(--linea);
-  font-size: 1.0625rem;
+  padding-left: calc(20px + var(--e-3));
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--texto);
+  color: #fff;
 }
-.unidad__item li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--dorado); transform: translateY(-2px); }
+.unidad__item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--e-3) + 2px);
+  width: 20px;
+  height: 20px;
+  background: var(--dorado-claro);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.unidad__item li .a-confirmar { margin-left: var(--e-1); white-space: nowrap; }
 
 /* Colocación: tabla de condiciones, como la hoja de especificaciones */
 .colocacion {

@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/cabecera.css">
-<link rel="stylesheet" href="css/carrito.css">
-<link rel="stylesheet" href="css/tienda.css">
-<link rel="stylesheet" href="css/formulario.css">
-<link rel="stylesheet" href="css/movimiento.css">
-<script src="js/activar.js"></script>
+<link rel="stylesheet" href="css/tokens.css?v=6a00603b">
+<link rel="stylesheet" href="css/base.css?v=0137fb27">
+<link rel="stylesheet" href="css/cabecera.css?v=78354e04">
+<link rel="stylesheet" href="css/carrito.css?v=ba701bcc">
+<link rel="stylesheet" href="css/tienda.css?v=65628f36">
+<link rel="stylesheet" href="css/formulario.css?v=6e68bf2c">
+<link rel="stylesheet" href="css/movimiento.css?v=a56c263c">
+<script src="js/activar.js?v=becdc57c"></script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -53,21 +53,29 @@
       </ol>
       <h1 id="t-checkout" class="titulo-1">Finalizar pedido</h1>
 
-      <div class="enviado enviado--pedido" id="enviado-checkout" hidden tabindex="-1">
-        <span class="enviado__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>¡Listo! Recibimos tu pedido</h2>
-        <p class="enviado__lead" data-enviado-canal>Te escribimos para confirmar disponibilidad, entrega y forma de pago.</p>
-        <p class="enviado__nota">No pagaste nada: el pago se arregla cuando confirmamos.</p>
-        <div class="enviado__pedido">
-          <h3>Tu pedido</h3>
-          <ul class="resumen-pedido__lista" data-enviado-lista></ul>
-          <dl class="resumen-pedido__total"><dt>Total</dt><dd data-enviado-total></dd></dl>
+      <div class="confirmado" id="enviado-checkout" hidden tabindex="-1" aria-labelledby="t-confirmado">
+        <div class="enviado confirmado__aviso">
+          <div class="confirmado__titulo">
+            <span class="enviado__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h2 id="t-confirmado">¡Listo! Recibimos tu pedido</h2>
+          </div>
+          <p class="enviado__lead" data-enviado-canal>Te escribimos para confirmar disponibilidad, entrega y forma de pago.</p>
+          <p class="confirmado__comprobante"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-enviado-comprobante>Te enviamos un comprobante del pedido a tu mail.</span></p>
+          <p class="enviado__nota">No pagaste nada: el pago se arregla cuando confirmamos.</p>
+          <div class="enviado__acciones">
+            <a class="boton" href="index.html">Volver al inicio</a>
+            <a class="boton boton--borde" href="massone-home.html">Seguir mirando muebles</a>
+          </div>
+          <p class="enviado__prototipo">Prototipo: el envío es simulado. <a href="https://wa.me/" data-enviado-wa data-enviado-abrir target="_blank" rel="noopener">Abrir el mensaje ya armado</a>.</p>
         </div>
-        <div class="enviado__acciones">
-          <a class="boton" href="index.html">Volver al inicio</a>
-          <a class="boton boton--borde" href="massone-home.html">Seguir mirando muebles</a>
-        </div>
-        <p class="enviado__prototipo">Prototipo: el envío es simulado. <a href="https://wa.me/" data-enviado-wa data-enviado-abrir target="_blank" rel="noopener">Abrir el mensaje ya armado</a>.</p>
+        <aside class="confirmado__pedido" aria-labelledby="t-tu-pedido">
+          <div class="confirmado__cabeza"><h2 id="t-tu-pedido">Tu pedido</h2><span data-enviado-cuenta></span></div>
+          <ul class="resumen-pedido__lista confirmado__lista" data-enviado-lista></ul>
+          <dl class="confirmado__datos">
+            <div><dt>Entrega</dt><dd data-enviado-entrega></dd></div>
+            <div><dt>Total</dt><dd class="confirmado__total" data-enviado-total></dd></div>
+          </dl>
+        </aside>
       </div>
 
       <div class="checkout__vacio" data-checkout-vacio hidden>
@@ -226,12 +234,12 @@
   </div>
 </footer>
 
-<script src="js/contacto.js" defer></script>
-<script src="js/menu.js" defer></script>
-<script src="js/productos.js" defer></script>
-<script src="js/carrito.js" defer></script>
-<script src="js/ir-a.js" defer></script>
-<script src="js/formulario.js" defer></script>
-<script src="js/checkout.js" defer></script>
+<script src="js/contacto.js?v=43b80734" defer></script>
+<script src="js/menu.js?v=21701b07" defer></script>
+<script src="js/productos.js?v=7643d0ca" defer></script>
+<script src="js/carrito.js?v=ca4d7dcb" defer></script>
+<script src="js/ir-a.js?v=e9d98366" defer></script>
+<script src="js/formulario.js?v=15d11024" defer></script>
+<script src="js/checkout.js?v=43c72342" defer></script>
 </body>
 </html>

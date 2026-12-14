@@ -242,10 +242,21 @@ body[data-linea="home"] { --indice: 3; --canto-color: var(--linea-home); }
 .portada__foto + .epigrafe { margin-top: var(--e-3); }
 
 @media (min-width: 900px) {
-  .portada { padding: var(--e-8) 0 var(--e-9); }
-  .portada__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  /* La portada entra entera en la primera pantalla, con aire abajo, también en notebooks
+     bajas (1288 × 620): los márgenes y la foto se miden contra el alto de la ventana. */
+  .portada {
+    --portada-arriba: clamp(24px, 6svh, 64px);
+    --portada-abajo: clamp(40px, 9svh, 96px);
+    padding: var(--portada-arriba) 0 var(--portada-abajo);
+  }
+  .portada__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
   .portada__grilla--sin-foto { grid-template-columns: minmax(0, 1fr); }
-  .portada__foto { aspect-ratio: 5 / 4; }
+  .portada__texto { gap: clamp(12px, 3svh, 24px); }
+  .portada__texto .titulo-mega { font-size: clamp(2.5rem, min(5.6vw, 10svh), 5rem); }
+  .portada__foto {
+    aspect-ratio: auto;
+    height: clamp(260px, calc(100svh - var(--cab-alto) - var(--portada-arriba) - var(--portada-abajo) - 40px), 600px);
+  }
 }
 @media (max-width: 760px) {
   .portada { padding: var(--e-5) 0 var(--e-6); }
@@ -258,7 +269,8 @@ body[data-linea="home"] { --indice: 3; --canto-color: var(--linea-home); }
    Pie: el colofón del catálogo
    ========================================================================== */
 .pie {
-  padding: var(--e-8) 0 var(--e-6);
+  /* En celulares con barra de inicio, el pie deja libre la zona segura de abajo */
+  padding: var(--e-8) 0 calc(var(--e-7) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--linea);
   background: var(--hoja);
   font-size: var(--fs-chico);

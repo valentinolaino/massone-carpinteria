@@ -84,6 +84,25 @@
     listaFinal.innerHTML = '';
     C.items().forEach(function (i) { itemHTML(i, listaFinal); });
     aviso.querySelector('[data-enviado-total]').textContent = C.pesos(C.total());
+    var unidades = C.items().reduce(function (n, i) { return n + i.cantidad; }, 0);
+    aviso.querySelector('[data-enviado-cuenta]').textContent = unidades === 1 ? '1 mueble' : unidades + ' muebles';
+
+    /* Cómo lo recibe */
+    var entrega = form.querySelector('input[name="ck-entrega"]:checked');
+    var entregaTexto = entrega ? entrega.value : '';
+    if (entrega && entrega.getAttribute('data-clave') === 'envio') {
+      var dir = [form.querySelector('#ck-direccion').value.trim(), form.querySelector('#ck-localidad').value.trim()].filter(Boolean).join(', ');
+      if (dir) entregaTexto += ': ' + dir;
+    }
+    aviso.querySelector('[data-enviado-entrega]').textContent = entregaTexto;
+
+    /* El comprobante siempre va al mail que dejó */
+    var mail = form.querySelector('#ck-mail').value.trim();
+    var comp = aviso.querySelector('[data-enviado-comprobante]');
+    comp.textContent = '';
+    comp.append('Te enviamos un comprobante del pedido a ');
+    var fuerte = document.createElement('strong'); fuerte.textContent = mail; comp.append(fuerte);
+    comp.append('. Si no lo ves, revisá el correo no deseado.');
 
     /* Por dónde respondemos, según lo que eligió en el formulario */
     var porMail = canal() === 'mail';
@@ -103,6 +122,7 @@
     document.querySelectorAll('.pasos-compra li').forEach(function (li, i) {
       if (i === 2) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    document.querySelector('.checkout').classList.add('checkout--enviado');
     var titulo = document.getElementById('t-checkout');
     if (titulo) { titulo.textContent = 'Pedido enviado'; titulo.classList.add('visualmente-oculto'); }
     window.scrollTo({ top: 0, behavior: 'auto' });

@@ -7,6 +7,8 @@ Prototipo navegable del sitio de Carpintería Massone para la reunión del jueve
 - Abrí `index.html` con doble clic, o
 - desde esta carpeta: `python3 -m http.server 8000` y entrá a <http://localhost:8000>.
 
+Cada CSS y JS se enlaza con `?v=<huella>`, que cambia con cada versión: así Safari no muestra estilos viejos guardados en caché.
+
 Es HTML, CSS y JavaScript nativo, sin build ni dependencias. Lo único externo son las fuentes de Google Fonts.
 
 ## Concepto
@@ -52,7 +54,7 @@ Es HTML, CSS y JavaScript nativo, sin build ni dependencias. Lo único externo s
 | `modulares.html` | Tienda: filtro Todos / Cocina / Placares / Guardado, orden por precio y 7 muebles (foto, nombre y precio); aviso «fuera del catálogo» |
 | `massone-home.html` | Tienda: filtros laterales por ambiente y medida, orden por precio y 4 muebles (foto, nombre y precio); «¿Buscás otro mueble?» |
 | `producto.html` | Página de cada mueble (`?p=home-rack`, `?p=modulares-placar-vano`…): foto grande, descripción, precio y todas las opciones en desplegables, cantidad, «Agregar al carrito» y medidas |
-| `checkout.html` | Finalizar pedido: datos de contacto, entrega y por dónde confirmamos (WhatsApp o mail); al enviar, el aviso verde reemplaza al formulario arriba de todo, con el pedido |
+| `checkout.html` | Finalizar pedido: datos de contacto, entrega y por dónde confirmamos (WhatsApp o mail); al enviar quedan solo el aviso verde (con el comprobante por mail) y, al costado, el detalle del pedido |
 | `cotizacion.html` | «Realizar cotización»: se elige la línea antes de llenar datos |
 | `personalizada.html` | Cotización personalizada: formulario abierto, plano obligatorio y aviso de que cuesta más |
 
