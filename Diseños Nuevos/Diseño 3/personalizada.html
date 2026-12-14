@@ -6,11 +6,11 @@
 <title>Cotización personalizada · Carpintería Massone</title>
 <meta name="description" content="Trabajos fuera de lo estándar: medidas, materiales o diseños especiales. Formulario con plano obligatorio.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#101C30">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&amp;family=Red+Hat+Text:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
@@ -25,30 +25,34 @@
   <div class="cab__barra">
     <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
       <img src="assets/img/isotipo.png" alt="" width="240" height="155">
-      <span class="cab__nombre" aria-hidden="true">Carpintería <strong>Massone</strong></span>
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista">
-        <li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li>
-      </ul>
-      <p class="cab__extra">¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
     </nav>
     <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
   </div>
 </header>
 
 <main id="contenido">
-<section class="portada sobre-azul" aria-labelledby="t-portada">
-  <div class="portada__fondo"><img src="assets/img/fotos/cnc-cabezal-1400.jpg" srcset="assets/img/fotos/cnc-cabezal-720.jpg 720w, assets/img/fotos/cnc-cabezal-1400.jpg 1400w" sizes="100vw" width="479" height="720" alt="" decoding="async" fetchpriority="high"></div>
-  <div class="envoltura portada__contenido">
-    <nav class="portada__ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Cotización personalizada</span></nav>
-    
-    <h1 id="t-portada" class="titulo-1">Cotización personalizada</h1>
-    <p class="bajada">Para trabajos fuera de nuestras líneas: medidas, materiales o diseños especiales. Se dibujan y programan desde cero, por eso cuestan más que un mueble de línea.</p>
-    
+<section class="portada" aria-labelledby="t-portada">
+  <div class="envoltura portada__grilla">
+    <div class="portada__texto">
+      <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Cotización personalizada</span></nav>
+      <h1 id="t-portada" class="titulo-mega">Cotización personalizada</h1>
+      <p class="bajada">Para trabajos fuera de nuestras líneas: medidas, materiales o diseños especiales. Se dibujan y programan desde cero, por eso cuestan más que un mueble de línea.</p>
+    </div>
+    <figure class="portada__lamina">
+      <div class="foto portada__foto"><img src="assets/img/fotos/cnc-cabezal-1400.jpg" srcset="assets/img/fotos/cnc-cabezal-720.jpg 720w, assets/img/fotos/cnc-cabezal-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Piezas recién cortadas apiladas sobre la mesa de una CNC (foto de ejemplo)" decoding="async" fetchpriority="high"></div>
+      <figcaption class="epigrafe"><strong>Piezas a medida</strong><span>Foto de ejemplo</span></figcaption>
+    </figure>
   </div>
 </section>
   <section class="opciones-sec" aria-label="Antes de seguir">
@@ -170,16 +174,6 @@
         <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
       </div>
       <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="edificios.html">Edificios</a></li>
-          <li><a href="empresarial.html">Empresarial</a></li>
-          <li><a href="modulares.html">Modulares y placares</a></li>
-          <li><a href="massone-home.html">Massone Home</a></li>
-          <li><a href="personalizada.html">Cotización personalizada</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Contacto</h2>
         <ul>
           <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
@@ -192,6 +186,7 @@
       <div>
         <h2>Cómo pedimos</h2>
         <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </div>
     <div class="pie__base">
@@ -202,7 +197,6 @@
 </footer>
 
 <script src="js/contacto.js" defer></script>
-<script src="js/cabecera.js" defer></script>
 <script src="js/menu.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/formulario.js" defer></script>

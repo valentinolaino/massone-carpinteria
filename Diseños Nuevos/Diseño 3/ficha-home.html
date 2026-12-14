@@ -6,11 +6,11 @@
 <title>Configurar mueble · Massone Home · Carpintería Massone</title>
 <meta name="description" content="Elegí medida, frente, manija y color, y mandá tu pedido por WhatsApp o mail. Sin pagos en la web.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#101C30">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&amp;family=Red+Hat+Text:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
@@ -19,23 +19,24 @@
 <link rel="stylesheet" href="css/movimiento.css">
 <script src="js/activar.js"></script>
 </head>
-<body>
+<body data-linea="home">
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab__barra">
     <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
       <img src="assets/img/isotipo.png" alt="" width="240" height="155">
-      <span class="cab__nombre" aria-hidden="true">Carpintería <strong>Massone</strong></span>
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista">
-        <li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html" aria-current="page">Massone Home</a></li>
-      </ul>
-      <p class="cab__extra">¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html" aria-current="page">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
     </nav>
     <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
   </div>
 </header>
@@ -47,7 +48,7 @@
     <div class="ficha__grilla" data-color="blanco">
       <section class="ficha__visual" aria-label="Foto, medidas y dibujo de lo elegido">
         <figure class="foto ficha__foto">
-          <img id="foto-principal" src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 45vw" width="720" height="480" alt="Rack de TV (foto de ejemplo, no es una obra de Massone)" data-actual="rack-tv" fetchpriority="high" decoding="async">
+          <img id="foto-principal" src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 45vw" width="720" height="480" alt="Rack de TV blanco de cuatro puertas en un living (foto de ejemplo)" data-actual="rack-tv" fetchpriority="high" decoding="async">
           <div class="muestra" id="muestra" data-color="blanco" aria-live="polite">
             <span class="muestra__chip" aria-hidden="true"></span>
             <span>Muestra: <span id="muestra-nombre">Blanco</span><small>Placa de ejemplo · a confirmar</small></span>
@@ -136,16 +137,6 @@
         <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
       </div>
       <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="edificios.html">Edificios</a></li>
-          <li><a href="empresarial.html">Empresarial</a></li>
-          <li><a href="modulares.html">Modulares y placares</a></li>
-          <li><a href="massone-home.html">Massone Home</a></li>
-          <li><a href="personalizada.html">Cotización personalizada</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Contacto</h2>
         <ul>
           <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
@@ -158,6 +149,7 @@
       <div>
         <h2>Cómo pedimos</h2>
         <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </div>
     <div class="pie__base">

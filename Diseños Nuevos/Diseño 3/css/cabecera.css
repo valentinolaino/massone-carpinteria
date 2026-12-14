@@ -1,293 +1,275 @@
 /* ==========================================================================
-   Cabecera, portada de página (bloque azul con foto) y pie
-   ========================================================================== */
+   Cabecera, índice de líneas, portada de cada sección y pie
 
-/* — Cabecera —
-   Arriba de todo está en su lugar: letras claras directo sobre la franja azul con
-   foto, sin barra cerrada, y la página le reserva el espacio, así que no tapa nada.
-   Cuando se baja más allá de la portada, la misma cabecera vuelve como una barra
-   de vidrio claro, más baja, que deja ver lo que pasa debajo (js/cabecera.js).
-   Sin JS queda arriba, en su lugar. */
+   La cabecera es una sola barra horizontal, fija arriba desde el principio:
+   vidrio claro que deja ver la foto que pasa por debajo (no es una barra cerrada
+   ni opaca). No hay una segunda barra que aparezca al bajar, y la página le
+   reserva su alto, así que nunca tapa las opciones de la primera pantalla.
+   ========================================================================== */
 .cab {
-  position: absolute;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 50;
-  color: var(--texto-invertido);
+  background: var(--cab-vidrio);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 1px solid rgb(30 49 82 / 0.1);
+  color: var(--azul);
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cab { background: rgb(255 255 255 / 0.96); }
+}
+
 .cab__barra {
   display: flex;
   align-items: center;
-  gap: var(--e-5);
+  gap: var(--e-6);
+  height: var(--cab-alto);
   max-width: calc(var(--ancho) + var(--margen) * 2);
-  min-height: var(--cab-alto);
   margin-inline: auto;
   padding-inline: var(--margen);
 }
 
-/* La marca va en una chapa blanca, como la chapa del fabricante en un mueble:
-   el logo se ve con sus colores sobre fondo oscuro y sobre fondo claro. */
 .cab__marca {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--e-3);
   flex: none;
-  padding: 7px 14px 7px 10px;
-  border-radius: var(--r-1);
-  background: #fff;
   color: var(--azul);
   text-decoration: none;
-  box-shadow: 0 1px 2px rgb(16 28 48 / 0.12);
 }
-.cab__marca img { width: 50px; height: auto; }
+.cab__marca img { width: 62px; height: auto; }
 .cab__nombre {
+  display: grid;
   font-family: var(--f-titulo);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
-.cab__nombre strong { display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.02em; }
+.cab__nombre strong { font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.02em; }
 
-.cab__nav { flex: 1; display: flex; justify-content: center; }
-.cab__lista { list-style: none; display: flex; gap: var(--e-1); }
+.cab__nav { margin-left: auto; }
+.cab__lista {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+  list-style: none;
+}
 .cab__lista a {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 48px;
   padding: 0 var(--e-4);
-  color: inherit;
+  border-radius: var(--r-control);
+  color: var(--texto);
   font-family: var(--f-titulo);
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   text-decoration: none;
-  white-space: nowrap;
-  opacity: 0.86;
-  transition: opacity var(--t-rapido) ease;
+  transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease;
 }
+/* Página actual: filete dorado debajo, como la pestaña del catálogo abierta */
 .cab__lista a::after {
   content: "";
   position: absolute;
   left: var(--e-4);
   right: var(--e-4);
   bottom: 6px;
-  height: 3px;
-  background: var(--dorado-claro);
+  height: 2px;
+  background: var(--dorado);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--t-ui) var(--ease-salida);
 }
-.cab__lista a[aria-current="page"] { opacity: 1; }
+.cab__lista a[aria-current="page"] { color: var(--azul); font-weight: 600; }
 .cab__lista a[aria-current="page"]::after { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) {
-  .cab__lista a:hover { opacity: 1; }
-  .cab__lista a:not([aria-current]):hover::after { transform: scaleX(1); opacity: 0.6; }
+  .cab__lista a:hover { background: rgb(30 49 82 / 0.06); }
 }
+
+/* «Cotización personalizada» vive solo en el menú del celular y en el pie: hay que ir a buscarla */
 .cab__extra { display: none; }
 
-.cab__cta { flex: none; --b-fondo: var(--dorado-claro); --b-texto: var(--azul-900); }
-@media (hover: hover) and (pointer: fine) {
-  .cab__cta:hover { --b-fondo: var(--dorado-hover); }
-}
-.cab :focus-visible { outline-color: var(--foco-invertido); }
+.cab__cta { flex: none; min-height: 48px; }
 
 .cab__abrir {
   display: none;
   align-items: center;
   gap: var(--e-2);
   min-height: 48px;
-  min-width: 48px;
-  justify-content: center;
-  padding: 0 var(--e-3);
-  border: 0;
+  margin-left: auto;
+  padding: 0 var(--e-4) 0 var(--e-3);
+  border: 1.5px solid var(--linea-fuerte);
   border-radius: var(--r-control);
-  background: transparent;
-  color: inherit;
+  background: var(--fondo);
+  color: var(--azul);
   font-family: var(--f-titulo);
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   touch-action: manipulation;
+  transition: transform var(--t-presion) var(--ease-salida);
 }
-.cab__abrir svg { width: 26px; height: 26px; }
+.cab__abrir:active { transform: scale(0.97); }
+.cab__abrir svg { width: 24px; height: 24px; }
 .cab__abrir .icono-cerrar { display: none; }
-.cab__abrir[aria-expanded="true"] .icono-abrir { display: none; }
-.cab__abrir[aria-expanded="true"] .icono-cerrar { display: block; }
+.cab[data-abierto] .cab__abrir .icono-abrir { display: none; }
+.cab[data-abierto] .cab__abrir .icono-cerrar { display: block; }
 
-/* Páginas sin portada azul (fichas): la cabecera va en su lugar sobre blanco */
-body:has(main.ficha) .cab {
-  position: relative;
-  color: var(--azul);
-  border-bottom: 1px solid var(--linea);
-}
-body:has(main.ficha) .cab__marca { box-shadow: none; padding-left: 0; }
-body:has(main.ficha) .cab :focus-visible { outline-color: var(--foco); }
-body:has(main.ficha) .cab__lista a::after { background: var(--dorado); }
-
-/* — Barra flotante: vidrio claro, aparece recién después de la portada — */
-.cab[data-estado="flotante"] {
-  position: fixed;
-  color: var(--azul);
-  background: var(--cab-vidrio);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  backdrop-filter: blur(14px) saturate(1.5);
-  border-bottom: 1px solid rgb(30 49 82 / 0.1);
-  box-shadow: 0 6px 24px rgb(16 28 48 / 0.08);
-  transform: translateY(0);
-  transition: transform 320ms var(--ease-cajon);
-}
-.cab[data-estado="flotante"][data-oculta] {
-  transform: translateY(calc(-100% - 8px));
-  transition-duration: 200ms;
-}
-.cab[data-estado="flotante"] .cab__barra { min-height: var(--cab-flotante); }
-.cab[data-estado="flotante"] .cab__marca { box-shadow: none; padding-block: 4px; padding-left: 0; background: transparent; }
-.cab[data-estado="flotante"] .cab__marca img { width: 42px; }
-.cab[data-estado="flotante"] .cab__lista a { opacity: 1; }
-.cab[data-estado="flotante"] .cab__lista a::after { background: var(--dorado); }
-.cab[data-estado="flotante"] :focus-visible { outline-color: var(--foco); }
-.cab[data-estado="flotante"] .cab__cta { min-height: 44px; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .cab[data-estado="flotante"] { background: rgb(255 255 255 / 0.96); }
-}
-
-/* Pantallas medianas: se compacta el nombre */
-@media (max-width: 1240px) {
-  .cab__nombre { display: none; }
-  .cab__marca { padding-right: 10px; }
-  .cab__lista a { padding: 0 var(--e-3); font-size: 1.0625rem; }
-  .cab__lista a::after { left: var(--e-3); right: var(--e-3); }
-}
-
-/* Celular y tablet: menú desplegable grande, como una hoja debajo de la barra */
+/* — Celular y tablet: botón «Menú» y hoja con la lista grande — */
 @media (max-width: 1020px) {
-  .cab__barra { flex-wrap: wrap; gap: var(--e-2) var(--e-3); }
-  .cab__marca img { width: 42px; }
-  .cab__cta { margin-left: auto; }
-  .cab__abrir { display: inline-flex; }
-
-  .cab__nav {
-    flex-basis: 100%;
-    order: 5;
-    flex-direction: column;
-    gap: var(--e-3);
-    margin-inline: calc(var(--margen) * -1);
-    padding: var(--e-3) var(--margen) var(--e-5);
-    background: #fff;
-    color: var(--azul);
-    border-top: 1px solid var(--linea);
-    box-shadow: 0 16px 32px rgb(16 28 48 / 0.18);
+  .cab__abrir:not([hidden]) { display: inline-flex; }
+  .cab__cta { display: none; }
+  .js .cab__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: calc(100svh - var(--cab-alto));
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--e-2) var(--margen) var(--e-6);
+    background: var(--fondo);
+    border-bottom: 1px solid var(--linea);
+    box-shadow: var(--sombra-2);
   }
-  /* Con JS: el menú se abre con el botón. Sin JS: queda visible como fila desplazable. */
-  .js .cab__nav { display: none; }
-  .js .cab[data-abierto] .cab__nav { display: flex; }
-  .js .cab[data-abierto] .cab__nav { animation: hoja-entra 260ms var(--ease-cajon); }
-
-  .cab__lista { flex-direction: column; gap: 0; }
+  .js .cab[data-abierto] .cab__nav { display: block; }
+  .cab__lista { display: grid; gap: 0; }
   .cab__lista li + li { border-top: 1px solid var(--linea); }
   .cab__lista a {
     width: 100%;
     min-height: 60px;
     padding: 0;
+    border-radius: 0;
     font-size: 1.375rem;
-    opacity: 1;
   }
-  .cab__lista a::after { left: 0; right: auto; width: 32px; bottom: 12px; background: var(--dorado); }
-  .cab__lista a[aria-current="page"]::after { transform: scaleX(1); }
+  .cab__lista a::after { left: 0; right: auto; width: 40px; bottom: 10px; }
   .cab__extra {
-    display: block;
-    padding-top: var(--e-3);
+    display: grid;
+    gap: var(--e-3);
+    margin-top: var(--e-5);
+    padding-top: var(--e-5);
     border-top: 1px solid var(--linea);
-    font-size: var(--fs-chico);
     color: var(--texto-suave);
   }
-  .cab__extra a { color: var(--azul); font-weight: 700; }
-  .cab :focus-visible { outline-color: var(--foco-invertido); }
-  .cab__nav :focus-visible { outline-color: var(--foco); }
-
-  html:not(.js) .cab__nav { background: transparent; box-shadow: none; border-top: 0; color: inherit; padding-block: 0 var(--e-3); }
-  html:not(.js) .cab__lista { flex-direction: row; overflow-x: auto; }
-  html:not(.js) .cab__lista li + li { border-top: 0; }
-  html:not(.js) .cab__lista a { width: auto; min-height: 44px; padding: 0 var(--e-3); font-size: 1rem; }
-  html:not(.js) .cab__extra { display: none; }
+  .cab__extra .boton { width: 100%; }
+  /* Sin JS, la lista queda visible debajo de la marca */
+  html:not(.js) .cab__barra { flex-wrap: wrap; height: auto; padding-block: var(--e-3); }
+  html:not(.js) .cab__nav { width: 100%; }
+}
+@media (max-width: 760px) {
+  .cab__marca img { width: 48px; }
+  .cab__nombre { font-size: 0.9375rem; }
+  .cab__nombre strong { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .cab[data-abierto] .cab__nav { animation: hoja-entra var(--t-ui) var(--ease-salida); }
 }
 @keyframes hoja-entra {
   from { opacity: 0; transform: translateY(-8px); }
 }
-@media (max-width: 420px) {
-  .cab__cta { padding: 0 var(--e-3); font-size: 0.9375rem; min-height: 44px; }
-  .cab__abrir span { display: none; }
-}
 
-/* — Portada de página: bloque azul con foto de fondo (no es un hero institucional: lleva las pestañas) — */
-.portada {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--azul-900);
-  color: var(--texto-invertido);
-  padding: calc(var(--cab-alto) + clamp(24px, 4vw, 56px)) 0 clamp(40px, 5vw, 72px);
-}
-.portada__fondo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.portada__fondo img { width: 100%; height: 100%; object-fit: cover; }
-.portada::before {
+/* ==========================================================================
+   Índice de líneas: una pestaña de color fija en el canto derecho, a la altura
+   que le toca a cada línea, como el índice al canto de un catálogo impreso.
+   ========================================================================== */
+body[data-linea]::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgb(16 28 48 / 0.7) 0, rgb(16 28 48 / 0) 140px),
-    linear-gradient(90deg, rgb(16 28 48 / 0.96) 0%, rgb(16 28 48 / 0.86) 50%, rgb(16 28 48 / 0.6) 100%);
+  position: fixed;
+  right: 0;
+  z-index: 40;
+  width: var(--canto);
+  height: 12vh;
+  top: calc(var(--cab-alto) + 6vh + var(--indice, 0) * 14vh);
+  background: var(--canto-color, var(--azul));
+  pointer-events: none;
 }
-.portada__contenido { display: grid; gap: var(--e-5); }
-.portada__ruta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2);
+body[data-linea="edificios"] { --indice: 0; --canto-color: var(--linea-edificios); }
+body[data-linea="empresarial"] { --indice: 1; --canto-color: var(--linea-empresarial); }
+body[data-linea="modulares"] { --indice: 2; --canto-color: var(--linea-modulares); }
+body[data-linea="home"] { --indice: 3; --canto-color: var(--linea-home); }
+@media (max-width: 760px) { body[data-linea]::after { display: none; } }
+
+/* ==========================================================================
+   Portada de cada sección: la apertura de capítulo del catálogo.
+   Texto a la izquierda sobre blanco, lámina de foto a la derecha con su epígrafe.
+   ========================================================================== */
+.portada {
+  padding: var(--e-7) 0 var(--e-8);
+  border-bottom: 1px solid var(--linea);
+}
+.portada__grilla {
+  display: grid;
+  gap: var(--e-6) var(--e-8);
+  align-items: end;
+}
+.portada__texto { display: grid; gap: var(--e-5); align-content: start; }
+.portada__texto .titulo-mega { max-width: 14ch; }
+.portada__linea {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
   font-size: var(--fs-chico);
-  color: var(--texto-invertido-suave);
+  color: var(--texto-suave);
 }
-.portada__ruta a { color: #fff; }
-.portada h1 { max-width: 20ch; }
-.portada .bajada { max-width: 58ch; }
+.portada__linea::before {
+  content: "";
+  width: 28px;
+  height: var(--canto);
+  background: var(--canto-color, var(--azul));
+}
 .portada__pie {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--e-4);
-  margin-top: var(--e-3);
+  gap: var(--e-4) var(--e-6);
+  margin-top: var(--e-2);
+}
+.portada__foto { aspect-ratio: 4 / 3; }
+.portada__foto + .epigrafe { margin-top: var(--e-3); }
+
+@media (min-width: 900px) {
+  .portada { padding: var(--e-8) 0 var(--e-9); }
+  .portada__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .portada__grilla--sin-foto { grid-template-columns: minmax(0, 1fr); }
+  .portada__foto { aspect-ratio: 5 / 4; }
+}
+@media (max-width: 760px) {
+  .portada { padding: var(--e-5) 0 var(--e-6); }
+  .portada__texto { gap: var(--e-4); }
+  .portada__foto { aspect-ratio: 16 / 10; }
+  .portada .bajada { font-size: 1.0625rem; }
 }
 
-/* — Pie — */
+/* ==========================================================================
+   Pie: el colofón del catálogo
+   ========================================================================== */
 .pie {
-  background: var(--papel);
-  border-top: 1px solid var(--linea);
   padding: var(--e-8) 0 var(--e-6);
+  border-top: 1px solid var(--linea);
+  background: var(--hoja);
   font-size: var(--fs-chico);
   color: var(--texto-suave);
 }
 .pie__grilla {
   display: grid;
   gap: var(--e-7);
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
-.pie__marca img { width: 180px; }
-.pie__marca p { margin-top: var(--e-4); max-width: 30ch; }
+.pie__marca img { width: 150px; }
+.pie__marca p { margin-top: var(--e-4); max-width: 32ch; }
 .pie h2 {
   margin-bottom: var(--e-4);
-  font-family: var(--f-texto);
-  font-family: var(--f-titulo);
   font-size: var(--fs-chico);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--texto);
 }
 .pie ul { list-style: none; display: grid; gap: var(--e-2); }
-.pie a { color: var(--azul); text-underline-offset: 3px; }
+.pie a { color: var(--azul); }
 .pie__base {
   display: flex;
   flex-wrap: wrap;
@@ -297,21 +279,4 @@ body:has(main.ficha) .cab__lista a::after { background: var(--dorado); }
   padding-top: var(--e-5);
   border-top: 1px solid var(--linea);
   font-size: var(--fs-mini);
-}
-
-/* Celular: la portada se achica para que las opciones de la sección asomen en la primera pantalla */
-@media (max-width: 760px) {
-  .portada { padding-bottom: var(--e-6); }
-  .portada__contenido { gap: var(--e-4); }
-  .portada .pestanas-seccion {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: calc(var(--margen) * -1);
-    padding-inline: var(--margen);
-    scrollbar-width: none;
-  }
-  .portada .pestanas-seccion::-webkit-scrollbar { display: none; }
-  .portada .pestanas-seccion a { flex: none; min-height: 44px; font-size: 1rem; }
-  .portada .bajada { font-size: 1rem; }
-  .portada .titulo-1 { font-size: 2rem; }
 }

@@ -27,14 +27,14 @@
     grid-template-areas: "visual resumen" "config resumen";
     align-items: start;
   }
-  .ficha__resumen { position: sticky; top: calc(var(--cab-flotante) + 16px); }
+  .ficha__resumen { position: sticky; top: calc(var(--cab-alto) + 16px); }
 }
 @media (min-width: 1220px) {
   .ficha__grilla {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.82fr) 340px;
     grid-template-areas: "visual config resumen";
   }
-  .ficha__visual { position: sticky; top: calc(var(--cab-flotante) + 16px); }
+  .ficha__visual { position: sticky; top: calc(var(--cab-alto) + 16px); }
 }
 
 /* — Imagen principal y muestra de color — */

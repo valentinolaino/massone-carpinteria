@@ -9,7 +9,7 @@
 }
 @media (min-width: 980px) {
   .cotizar { grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.6fr); gap: var(--e-7); }
-  .directo { position: sticky; top: calc(var(--cab-flotante) + 16px); }
+  .directo { position: sticky; top: calc(var(--cab-alto) + 16px); }
 }
 
 /* — Recuadro azul a un costado — */

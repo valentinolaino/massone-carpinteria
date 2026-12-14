@@ -1,32 +1,51 @@
-/* Lo que se mueve con el scroll: las fotos que asoman, los pasos del proceso que
-   se activan al llegar a la mitad de la pantalla y la regla del plazo.
+/* Lo que se mueve con el scroll: las fotos que asoman, la regla del plazo y el
+   proceso (el paso que estás leyendo se marca y el visor muestra su foto).
    Solo observa: no intercepta ni suaviza el desplazamiento. */
 (function () {
   'use strict';
   var fotos = document.querySelectorAll('[data-aparece], .plazo');
-  var pasos = document.querySelectorAll('.paso');
-  if (!fotos.length && !pasos.length) return;
+  var proceso = document.querySelector('.proceso');
+  var pasos = proceso ? proceso.querySelectorAll('.paso') : [];
+  var visor = proceso ? proceso.querySelectorAll('.visor__foto') : [];
 
-  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducido || !('IntersectionObserver' in window)) {
+  function marcarPaso(paso) {
+    var n = paso.getAttribute('data-paso');
+    proceso.setAttribute('data-activo', n);
+    pasos.forEach(function (p) {
+      var num = Number(p.getAttribute('data-paso'));
+      p.classList.toggle('actual', p === paso);
+      p.classList.toggle('activo', num <= Number(n));
+    });
+    visor.forEach(function (f) { f.classList.toggle('actual', f.getAttribute('data-paso') === n); });
+  }
+
+  if (!('IntersectionObserver' in window)) {
     fotos.forEach(function (el) { el.classList.add('visible'); });
     pasos.forEach(function (el) { el.classList.add('activo'); });
     return;
   }
 
-  function observar(elementos, clase, opciones) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (!entrada.isIntersecting) return;
-        entrada.target.classList.add(clase);
-        obs.unobserve(entrada.target);
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducido) {
+    fotos.forEach(function (el) { el.classList.add('visible'); });
+  } else {
+    // Las fotos empiezan a abrirse apenas asoman, para que nunca se lean «cortadas».
+    var obsFotos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        obsFotos.unobserve(e.target);
       });
-    }, opciones);
-    elementos.forEach(function (el) { obs.observe(el); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    fotos.forEach(function (el) { obsFotos.observe(el); });
   }
 
-  // Las fotos empiezan a abrirse apenas asoman, para que nunca se lean «cortadas».
-  observar(fotos, 'visible', { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-  // Un paso se activa cuando su número cruza la mitad de la pantalla.
-  observar(pasos, 'activo', { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+  // El paso actual es el que cruza una banda en el medio de la pantalla.
+  // También con movimiento reducido: es un cambio de estado, no un efecto.
+  if (pasos.length) {
+    var obsPasos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) marcarPaso(e.target); });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    pasos.forEach(function (el) { obsPasos.observe(el); });
+  }
 })();

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base · reset, tipografía, botones y piezas comunes
+   Base · reset, tipografía, botones y piezas comunes del catálogo
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -7,7 +7,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Sin scroll suave: no se intercepta el desplazamiento. */
-  scroll-padding-top: calc(var(--cab-flotante) + 16px);
+  scroll-padding-top: calc(var(--cab-alto) + 16px);
   background: var(--fondo);
 }
 
@@ -39,14 +39,15 @@ h1, h2, h3, h4 {
 }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: 0.2em; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; }
-dl, dd { margin: 0; }
+dl, dd, figure { margin: 0; }
 address { font-style: normal; }
 summary { cursor: pointer; }
+strong { font-weight: 650; }
 
 /* Foco visible en todo: anillo azul con aire, dorado sobre fondos azules. */
 :focus-visible {
@@ -57,6 +58,9 @@ summary { cursor: pointer; }
 .sobre-azul :focus-visible,
 .sobre-foto :focus-visible { outline-color: var(--foco-invertido); }
 
+/* Barra de desplazamiento con la tinta del sitio */
+html { scrollbar-color: var(--linea-fuerte) transparent; }
+
 .salto {
   position: absolute;
   left: var(--e-4);
@@ -66,7 +70,7 @@ summary { cursor: pointer; }
   background: var(--azul);
   color: var(--texto-invertido);
   font-weight: 600;
-  border-radius: var(--r-1);
+  border-radius: var(--r-control);
   text-decoration: none;
 }
 .salto:focus { top: var(--e-4); }
@@ -89,15 +93,14 @@ summary { cursor: pointer; }
   padding-inline: var(--margen);
 }
 .seccion { padding-block: var(--seccion); }
-.seccion--suave { background: var(--piedra); }
-.seccion--papel { background: var(--papel); }
+.seccion--suave { background: var(--hoja); }
 .seccion--sin-arriba { padding-top: 0; }
 
-/* — Encabezados de sección — */
-.titulo-mega { font-size: var(--fs-mega); letter-spacing: -0.03em; line-height: 0.98; }
-.titulo-1 { font-size: var(--fs-1); letter-spacing: -0.026em; }
+/* — Títulos — */
+.titulo-mega { font-size: var(--fs-mega); line-height: 0.98; letter-spacing: -0.032em; }
+.titulo-1 { font-size: var(--fs-1); letter-spacing: -0.03em; }
 .titulo-2 { font-size: var(--fs-2); }
-.titulo-3 { font-size: var(--fs-3); font-weight: var(--peso-sub); letter-spacing: -0.012em; }
+.titulo-3 { font-size: var(--fs-3); letter-spacing: -0.015em; }
 
 .bajada {
   max-width: var(--ancho-texto);
@@ -106,6 +109,7 @@ summary { cursor: pointer; }
 }
 .sobre-azul .bajada { color: var(--texto-invertido-suave); }
 
+/* Cabeza de sección: título a la izquierda; la bajada, si hay, alineada abajo a la derecha */
 .cabeza-seccion {
   display: grid;
   gap: var(--e-4);
@@ -113,13 +117,13 @@ summary { cursor: pointer; }
 }
 @media (min-width: 900px) {
   .cabeza-seccion--doble {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: end;
     column-gap: var(--e-8);
   }
 }
 
-/* — Botones: rectángulos de esquina corta; la acción principal es dorada — */
+/* — Botones — */
 .boton {
   --b-fondo: var(--azul);
   --b-texto: var(--texto-invertido);
@@ -130,14 +134,14 @@ summary { cursor: pointer; }
   gap: var(--e-3);
   min-height: 52px;
   padding: 0 var(--e-5);
-  border: 2px solid var(--b-borde);
+  border: 1.5px solid var(--b-borde);
   border-radius: var(--r-control);
   background: var(--b-fondo);
   color: var(--b-texto);
   font-family: var(--f-titulo);
   font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   line-height: 1.1;
   text-align: center;
   text-decoration: none;
@@ -147,10 +151,12 @@ summary { cursor: pointer; }
 }
 .boton:active { transform: scale(0.97); }
 .boton svg { width: 20px; height: 20px; flex: none; }
-.boton--dorado { --b-fondo: var(--dorado-claro); --b-texto: var(--azul-900); }
+/* «dorado» queda como alias del botón principal: la acción va en azul sobre blanco */
+.boton--dorado { --b-fondo: var(--azul); }
+.sobre-azul .boton--dorado { --b-fondo: var(--dorado-claro); --b-texto: var(--azul-900); }
 .boton--wa { --b-fondo: var(--wa); }
-.boton--borde { --b-fondo: transparent; --b-texto: var(--azul); --b-borde: var(--azul); }
-.boton--borde-claro { --b-fondo: transparent; --b-texto: var(--texto-invertido); --b-borde: rgb(255 255 255 / 0.55); }
+.boton--borde { --b-fondo: transparent; --b-texto: var(--azul); --b-borde: var(--linea-fuerte); }
+.boton--borde-claro { --b-fondo: transparent; --b-texto: var(--texto-invertido); --b-borde: rgb(255 255 255 / 0.5); }
 .boton--chico { min-height: 44px; padding: 0 var(--e-4); font-size: 1rem; }
 .boton--ancho { width: 100%; }
 .boton[aria-disabled="true"], .boton:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -158,18 +164,18 @@ summary { cursor: pointer; }
 
 @media (hover: hover) and (pointer: fine) {
   .boton:hover { --b-fondo: var(--azul-700); }
-  .boton--dorado:hover { --b-fondo: var(--dorado-hover); }
+  .sobre-azul .boton--dorado:hover { --b-fondo: #E4C56E; }
   .boton--wa:hover { --b-fondo: var(--wa-hover); }
-  .boton--borde:hover { --b-fondo: var(--azul); --b-texto: var(--texto-invertido); }
-  .boton--borde-claro:hover { --b-fondo: rgb(255 255 255 / 0.12); --b-borde: #fff; }
+  .boton--borde:hover { --b-fondo: var(--hoja); --b-borde: var(--azul); }
+  .boton--borde-claro:hover { --b-fondo: rgb(255 255 255 / 0.1); --b-borde: #fff; }
 }
 
-/* Enlace de acción: subrayado dorado que se engrosa al pasar el mouse */
+/* Enlace de acción: texto azul con filete dorado debajo, que se engrosa al pasar el mouse */
 .enlace-accion {
   display: inline-flex;
   align-items: center;
   font-family: var(--f-titulo);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--azul);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -186,7 +192,7 @@ summary { cursor: pointer; }
 .a-confirmar {
   display: inline;
   padding: 0.05em 0.35em;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--dorado-100);
   color: var(--dorado-texto);
   font-family: var(--f-texto);
@@ -198,34 +204,33 @@ summary { cursor: pointer; }
   -webkit-box-decoration-break: clone;
 }
 .sobre-azul .a-confirmar, .sobre-foto .a-confirmar {
-  background: rgb(212 176 74 / 0.18);
+  background: rgb(217 182 86 / 0.18);
   color: #F1DC9F;
 }
 .propuesta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border: 1px dashed var(--dorado);
   border-radius: var(--r-1);
   color: var(--dorado-texto);
   font-family: var(--f-texto);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
+  letter-spacing: 0;
+  line-height: 1.45;
   vertical-align: middle;
   white-space: nowrap;
 }
 .sobre-azul .propuesta, .sobre-foto .propuesta { color: #F1DC9F; border-color: var(--dorado-claro); }
 
-/* — Fotos — */
+/* — Fotos: a escuadra, como una lámina del catálogo — */
 .foto {
   position: relative;
   overflow: hidden;
   margin: 0;
-  background: var(--piedra);
-  border-radius: var(--r-2);
+  background: var(--hoja);
+  border-radius: var(--r-1);
 }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 .foto__nota {
@@ -234,63 +239,56 @@ summary { cursor: pointer; }
   bottom: 8px;
   padding: 2px 8px;
   border-radius: var(--r-1);
-  background: rgb(16 28 48 / 0.7);
-  color: #fff;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--texto);
   font-size: 0.75rem;
   line-height: 1.5;
 }
 
+/* Epígrafe de lámina: nombre a la izquierda, dato a la derecha, sobre un filete */
+.epigrafe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-4);
+  padding-top: var(--e-3);
+  margin-top: var(--e-3);
+  border-top: 1px solid var(--linea);
+  font-size: var(--fs-mini);
+  color: var(--texto-suave);
+}
+.epigrafe strong { color: var(--texto); font-weight: 600; }
+
 /* — Íconos — */
 .icono { width: 24px; height: 24px; flex: none; }
 
-/* — Listas de datos — */
-.datos { display: grid; gap: var(--e-4); }
-.datos > div { display: grid; gap: 2px; padding-top: var(--e-4); border-top: 1px solid var(--linea); }
-.datos dt { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0; color: var(--texto-suave); }
-.datos dt { font-weight: 600; }
-.datos dd { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; font-variant-numeric: tabular-nums; }
-.sobre-azul .datos > div { border-color: rgb(255 255 255 / 0.18); }
+/* — Tabla de datos (ficha técnica): rótulo a la izquierda, valor a la derecha — */
+.datos { display: grid; }
+.datos > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--e-4);
+  align-items: baseline;
+  padding-block: var(--e-4);
+  border-top: 1px solid var(--linea);
+}
+.datos > div:last-child { border-bottom: 1px solid var(--linea); }
+.datos dt { font-size: var(--fs-chico); color: var(--texto-suave); }
+.datos dd { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.sobre-azul .datos > div { border-color: rgb(255 255 255 / 0.16); }
 .sobre-azul .datos dt { color: var(--texto-invertido-suave); }
 
-/* — Pestañas de sección (cambian solo con clic): fila con la marca dorada debajo de la activa — */
-.pestanas-seccion {
+/* — Ruta de ubicación — */
+.ruta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--e-1);
-  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  gap: var(--e-2);
+  font-size: var(--fs-mini);
+  color: var(--texto-suave);
 }
-.pestanas-seccion a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 var(--e-4);
-  color: var(--texto-invertido-suave);
-  font-family: var(--f-titulo);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  text-decoration: none;
-  transition: color var(--t-rapido) ease;
-}
-.pestanas-seccion a:first-child { padding-left: 0; }
-.pestanas-seccion a::after {
-  content: "";
-  position: absolute;
-  left: var(--e-4);
-  right: var(--e-4);
-  bottom: -1px;
-  height: 3px;
-  background: var(--dorado-claro);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--t-ui) var(--ease-salida);
-}
-.pestanas-seccion a:first-child::after { left: 0; }
-.pestanas-seccion a[aria-current="page"] { color: #fff; }
-.pestanas-seccion a[aria-current="page"]::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) {
-  .pestanas-seccion a:not([aria-current]):hover { color: #fff; }
-}
+.ruta a { color: var(--texto-suave); text-decoration: none; }
+.ruta a:hover { color: var(--azul); text-decoration: underline; }
+.ruta [aria-current] { color: var(--texto); font-weight: 600; }
 
 /* — Nota «fuera del catálogo» y avisos — */
 .aviso {
@@ -298,9 +296,35 @@ summary { cursor: pointer; }
   gap: var(--e-4);
   align-items: flex-start;
   padding: var(--e-5);
+  border: 1px solid var(--linea);
   border-radius: var(--r-2);
-  background: var(--azul-050);
+  background: var(--fondo);
   color: var(--texto-suave);
 }
 .aviso strong { color: var(--texto); }
-.aviso .icono { color: var(--dorado); margin-top: 2px; }
+.aviso .icono { color: var(--dorado); margin-top: 3px; }
+
+/* Medidas en casillas fijas: siempre las mismas cuatro posiciones; las que no hay, vacías */
+.celdas {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0;
+  font-family: var(--f-titulo);
+  font-variant-numeric: tabular-nums;
+}
+.celdas span {
+  display: grid;
+  place-items: center;
+  min-width: 3.1em;
+  height: 2.1em;
+  padding: 0 0.4em;
+  border: 1px solid var(--linea-fuerte);
+  font-weight: 600;
+  line-height: 1;
+}
+.celdas span + span { border-left: 0; }
+.celdas .vacia { color: transparent; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--linea) 5px 6px); }
+.celdas small { align-self: center; margin-left: 0.5em; font-family: var(--f-texto); font-size: 0.8em; font-weight: 400; color: var(--texto-suave); }
+.sobre-azul .celdas span { border-color: rgb(255 255 255 / 0.3); }
+.sobre-azul .celdas small { color: var(--texto-invertido-suave); }

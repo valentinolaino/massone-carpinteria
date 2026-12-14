@@ -6,11 +6,11 @@
 <title>Massone Home · Carpintería Massone</title>
 <meta name="description" content="Rack de TV, vajillero, cajonera y mesa de luz. Precio visible y consulta por WhatsApp, sin presupuesto.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#101C30">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&amp;family=Red+Hat+Text:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
@@ -18,106 +18,144 @@
 <link rel="stylesheet" href="css/movimiento.css">
 <script src="js/activar.js"></script>
 </head>
-<body>
+<body data-linea="home">
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab__barra">
     <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
       <img src="assets/img/isotipo.png" alt="" width="240" height="155">
-      <span class="cab__nombre" aria-hidden="true">Carpintería <strong>Massone</strong></span>
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista">
-        <li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html" aria-current="page">Massone Home</a></li>
-      </ul>
-      <p class="cab__extra">¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html" aria-current="page">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
     </nav>
     <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
   </div>
 </header>
 
 <main id="contenido">
-<section class="portada sobre-azul" aria-labelledby="t-portada">
-  <div class="portada__fondo"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="100vw" width="720" height="480" alt="" decoding="async" fetchpriority="high"></div>
-  <div class="envoltura portada__contenido">
-    <nav class="portada__ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Massone Home</span></nav>
-    <nav class="pestanas-seccion" aria-label="Cambiar de sección"><a href="edificios.html">Edificios</a><a href="empresarial.html">Empresarial</a><a href="modulares.html">Modulares y placares</a><a href="massone-home.html" aria-current="page">Massone Home</a></nav>
-    <h1 id="t-portada" class="titulo-1">Massone Home</h1>
-    <p class="bajada">Muebles sueltos para tu casa, sin instalación. Ves el precio, elegís medida y color, y nos consultás por WhatsApp o mail.</p>
-    
+<section class="portada" aria-labelledby="t-portada">
+  <div class="envoltura portada__grilla">
+    <div class="portada__texto">
+      <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Massone Home</span></nav>
+      <h1 id="t-portada" class="titulo-mega">Massone Home</h1>
+      <p class="bajada">Muebles sueltos para tu casa, sin instalación. Ves el precio, elegís medida y color, y nos consultás por WhatsApp o mail.</p>
+    </div>
+    <ol class="como" aria-label="Cómo se pide">
+      <li><strong>Elegís el mueble</strong><span>Medida, terminación y color.</span></li>
+      <li><strong>Ves el precio</strong><span>En la web, antes de consultar.</span></li>
+      <li><strong>Nos escribís</strong><span>Por WhatsApp o mail, con todo lo elegido. Sin pagos en la web.</span></li>
+    </ol>
   </div>
 </section>
 
-  <section class="opciones-sec" aria-labelledby="t-muebles">
-    <div class="envoltura home-tabs" data-pestanas>
+  <section class="seccion muebles-sec" aria-labelledby="t-muebles">
+    <div class="envoltura" data-pestanas>
       <h2 id="t-muebles" class="visualmente-oculto">Muebles de Massone Home</h2>
-      <nav class="filtro" data-pestanas-lista aria-label="Muebles"><a class="filtro__boton" href="#rack"><img src="assets/img/fotos/rack-tv-720.jpg" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Rack de TV</span></a><a class="filtro__boton" href="#vajillero"><img src="assets/img/fotos/vajillero-720.jpg" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Vajillero</span></a><a class="filtro__boton" href="#cajonera"><img src="assets/img/fotos/cajonera-720.jpg" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Cajonera</span></a><a class="filtro__boton" href="#mesa-luz"><img src="assets/img/fotos/mesa-de-luz-720.jpg" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Mesa de luz</span></a><a class="filtro__boton" href="#otros"><img src="assets/img/fotos/vanitory-720.jpg" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Otros</span></a></nav>
-      
-      <section class="home-panel" id="rack" aria-label="Rack de TV">
-        <figure class="foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Rack de TV bajo y blanco en un living (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        <div class="home-panel__texto">
-          <h2>Rack de TV</h2>
-          <p>Rack bajo para el living, con puertas o cajones. Se entrega armado, sin instalación.</p>
-          <p class="home-panel__precio"><span>Precio visible</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
-          <p>Medidas: 60, 90, 120 o 180 cm · terminación recta o curva · color a elección.</p>
-          <div class="home-panel__acciones">
+      <nav class="pestanas" data-pestanas-lista aria-label="Muebles"><a class="pestana" href="#rack"><span class="pestana__foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="160px" width="720" height="480" alt="" loading="lazy" decoding="async"></span><span class="pestana__nombre">Rack de TV</span></a><a class="pestana" href="#vajillero"><span class="pestana__foto"><img src="assets/img/fotos/vajillero-1400.jpg" srcset="assets/img/fotos/vajillero-720.jpg 720w, assets/img/fotos/vajillero-1400.jpg 1400w" sizes="160px" width="720" height="1080" alt="" loading="lazy" decoding="async"></span><span class="pestana__nombre">Vajillero</span></a><a class="pestana" href="#cajonera"><span class="pestana__foto"><img src="assets/img/fotos/cajonera-1400.jpg" srcset="assets/img/fotos/cajonera-720.jpg 720w, assets/img/fotos/cajonera-1400.jpg 1400w" sizes="160px" width="720" height="480" alt="" loading="lazy" decoding="async"></span><span class="pestana__nombre">Cajonera</span></a><a class="pestana" href="#mesa-luz"><span class="pestana__foto"><img src="assets/img/fotos/mesa-de-luz-1400.jpg" srcset="assets/img/fotos/mesa-de-luz-720.jpg 720w, assets/img/fotos/mesa-de-luz-1400.jpg 1400w" sizes="160px" width="720" height="1079" alt="" loading="lazy" decoding="async"></span><span class="pestana__nombre">Mesa de luz</span></a><a class="pestana pestana--otros" href="#otros"><span class="pestana__foto pestana__foto--otros" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="pestana__nombre">Otros</span></a></nav>
+      <section class="mueble" id="rack" aria-label="Rack de TV">
+        <figure class="mueble__lamina">
+          <div class="foto mueble__foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 58vw" width="720" height="480" alt="Rack de TV blanco de cuatro puertas en un living (foto de ejemplo)" loading="lazy" decoding="async"></div>
+          <figcaption class="epigrafe"><strong>Rack de TV</strong><span>Living · foto de ejemplo</span></figcaption>
+        </figure>
+        <div class="mueble__ficha">
+          <h2 class="titulo-1">Rack de TV</h2>
+          <p class="mueble__desc">Rack bajo para el living, con puertas o cajones. Se entrega armado, sin instalación.</p>
+          <p class="mueble__precio"><span>Precio</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
+          <dl class="datos mueble__datos">
+            <div><dt>Medidas</dt><dd><p class="celdas" aria-label="Medidas: 60, 90, 120 y 180 cm"><span>60</span><span>90</span><span>120</span><span>180</span><small aria-hidden="true">cm</small></p></dd></div>
+            <div><dt>Terminación</dt><dd>Recta o curva</dd></div>
+            <div><dt>Color</dt><dd>A elección <span class="a-confirmar">[paleta a confirmar]</span></dd></div>
+            <div><dt>Entrega</dt><dd>Armado, sin instalación</dd></div>
+          </dl>
+          <div class="mueble__acciones">
             <a class="boton" href="ficha-home.html?tipo=rack">Elegir medida y color</a>
             <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por el Rack de TV de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
           </div>
         </div>
       </section>
-      <section class="home-panel" id="vajillero" aria-label="Vajillero">
-        <figure class="foto"><img src="assets/img/fotos/vajillero-1400.jpg" srcset="assets/img/fotos/vajillero-720.jpg 720w, assets/img/fotos/vajillero-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="576" height="720" alt="Vajillero de madera con puertas en un comedor (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        <div class="home-panel__texto">
-          <h2>Vajillero</h2>
-          <p>Mueble de guardado para el comedor, con puertas y cajón interno opcional.</p>
-          <p class="home-panel__precio"><span>Precio visible</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
-          <p>Medidas: 60, 90, 120 o 180 cm · terminación recta o curva · color a elección.</p>
-          <div class="home-panel__acciones">
+      <section class="mueble" id="vajillero" aria-label="Vajillero">
+        <figure class="mueble__lamina">
+          <div class="foto mueble__foto"><img src="assets/img/fotos/vajillero-1400.jpg" srcset="assets/img/fotos/vajillero-720.jpg 720w, assets/img/fotos/vajillero-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 58vw" width="720" height="1080" alt="Mueble de guardado con dos puertas y dos cajones (foto de ejemplo)" loading="lazy" decoding="async"></div>
+          <figcaption class="epigrafe"><strong>Vajillero</strong><span>Comedor · foto de ejemplo</span></figcaption>
+        </figure>
+        <div class="mueble__ficha">
+          <h2 class="titulo-1">Vajillero</h2>
+          <p class="mueble__desc">Mueble de guardado para el comedor, con puertas y cajón interno opcional.</p>
+          <p class="mueble__precio"><span>Precio</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
+          <dl class="datos mueble__datos">
+            <div><dt>Medidas</dt><dd><p class="celdas" aria-label="Medidas: 60, 90, 120 y 180 cm"><span>60</span><span>90</span><span>120</span><span>180</span><small aria-hidden="true">cm</small></p></dd></div>
+            <div><dt>Terminación</dt><dd>Recta o curva</dd></div>
+            <div><dt>Color</dt><dd>A elección <span class="a-confirmar">[paleta a confirmar]</span></dd></div>
+            <div><dt>Entrega</dt><dd>Armado, sin instalación</dd></div>
+          </dl>
+          <div class="mueble__acciones">
             <a class="boton" href="ficha-home.html?tipo=vajillero">Elegir medida y color</a>
             <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por el Vajillero de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
           </div>
         </div>
       </section>
-      <section class="home-panel" id="cajonera" aria-label="Cajonera">
-        <figure class="foto"><img src="assets/img/fotos/cajonera-1400.jpg" srcset="assets/img/fotos/cajonera-720.jpg 720w, assets/img/fotos/cajonera-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Cajonera baja de frente liso en un dormitorio (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        <div class="home-panel__texto">
-          <h2>Cajonera</h2>
-          <p>Cajonera de dormitorio de hasta 120 cm de ancho, con correderas telescópicas.</p>
-          <p class="home-panel__precio"><span>Precio visible</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
-          <p>Medidas: 60, 90 o 120 cm · terminación recta o curva · color a elección.</p>
-          <div class="home-panel__acciones">
+      <section class="mueble" id="cajonera" aria-label="Cajonera">
+        <figure class="mueble__lamina">
+          <div class="foto mueble__foto"><img src="assets/img/fotos/cajonera-1400.jpg" srcset="assets/img/fotos/cajonera-720.jpg 720w, assets/img/fotos/cajonera-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 58vw" width="720" height="480" alt="Cajonera baja de frentes de madera y blanco en un dormitorio claro (foto de ejemplo)" loading="lazy" decoding="async"></div>
+          <figcaption class="epigrafe"><strong>Cajonera</strong><span>Dormitorio · foto de ejemplo</span></figcaption>
+        </figure>
+        <div class="mueble__ficha">
+          <h2 class="titulo-1">Cajonera</h2>
+          <p class="mueble__desc">Cajonera de dormitorio de hasta 120 cm de ancho, con correderas telescópicas.</p>
+          <p class="mueble__precio"><span>Precio</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
+          <dl class="datos mueble__datos">
+            <div><dt>Medidas</dt><dd><p class="celdas" aria-label="Medidas: 60, 90 y 120 cm"><span>60</span><span>90</span><span>120</span><span class="vacia">180</span><small aria-hidden="true">cm</small></p></dd></div>
+            <div><dt>Terminación</dt><dd>Recta o curva</dd></div>
+            <div><dt>Color</dt><dd>A elección <span class="a-confirmar">[paleta a confirmar]</span></dd></div>
+            <div><dt>Entrega</dt><dd>Armado, sin instalación</dd></div>
+          </dl>
+          <div class="mueble__acciones">
             <a class="boton" href="ficha-home.html?tipo=cajonera">Elegir medida y color</a>
-            <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por el Cajonera de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
+            <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por la Cajonera de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
           </div>
         </div>
       </section>
-      <section class="home-panel" id="mesa-luz" aria-label="Mesa de luz">
-        <figure class="foto"><img src="assets/img/fotos/mesa-de-luz-1400.jpg" srcset="assets/img/fotos/mesa-de-luz-720.jpg 720w, assets/img/fotos/mesa-de-luz-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Mesa de luz de madera con cajón junto a una cama (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        <div class="home-panel__texto">
-          <h2>Mesa de luz</h2>
-          <p>Mesa de luz con cajón o puerta. Se pide de a una o de a pares.</p>
-          <p class="home-panel__precio"><span>Precio visible</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
-          <p>Medidas: 60 o 90 cm · terminación recta o curva · color a elección.</p>
-          <div class="home-panel__acciones">
+      <section class="mueble" id="mesa-luz" aria-label="Mesa de luz">
+        <figure class="mueble__lamina">
+          <div class="foto mueble__foto"><img src="assets/img/fotos/mesa-de-luz-1400.jpg" srcset="assets/img/fotos/mesa-de-luz-720.jpg 720w, assets/img/fotos/mesa-de-luz-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 58vw" width="720" height="1079" alt="Mesa de luz blanca de dos cajones junto a una cama (foto de ejemplo)" loading="lazy" decoding="async"></div>
+          <figcaption class="epigrafe"><strong>Mesa de luz</strong><span>Dormitorio · foto de ejemplo</span></figcaption>
+        </figure>
+        <div class="mueble__ficha">
+          <h2 class="titulo-1">Mesa de luz</h2>
+          <p class="mueble__desc">Mesa de luz con cajón o puerta. Se pide de a una o de a pares.</p>
+          <p class="mueble__precio"><span>Precio</span><strong><span class="a-confirmar">[precio a confirmar]</span></strong><small>Según medida y opciones · pesos (ARS) <span class="propuesta">moneda a confirmar</span></small></p>
+          <dl class="datos mueble__datos">
+            <div><dt>Medidas</dt><dd><p class="celdas" aria-label="Medidas: 60 y 90 cm"><span>60</span><span>90</span><span class="vacia">120</span><span class="vacia">180</span><small aria-hidden="true">cm</small></p></dd></div>
+            <div><dt>Terminación</dt><dd>Recta o curva</dd></div>
+            <div><dt>Color</dt><dd>A elección <span class="a-confirmar">[paleta a confirmar]</span></dd></div>
+            <div><dt>Entrega</dt><dd>Armado, sin instalación</dd></div>
+          </dl>
+          <div class="mueble__acciones">
             <a class="boton" href="ficha-home.html?tipo=mesa-luz">Elegir medida y color</a>
-            <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por el Mesa de luz de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
+            <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, quiero consultar por la Mesa de luz de Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
           </div>
         </div>
       </section>
-      <section class="home-panel" id="otros" aria-label="Otros muebles">
-        <div class="otro-mueble sobre-azul">
+      <section class="mueble mueble--otros" id="otros" aria-label="Otros muebles">
+        <div class="otro sobre-azul">
           <div>
-            <h2 class="titulo-2">¿Buscás otro mueble?</h2>
+            <h2 class="titulo-1">¿Buscás otro mueble?</h2>
             <p class="bajada">Estamos sumando muebles por ambiente. Si el que buscás no está, consultanos: puede ser de línea o una cotización personalizada.</p>
-            <ul aria-label="Ambientes que se van a sumar">
-              <li>Recepción <span class="a-confirmar">[a confirmar]</span></li><li>Cuarto <span class="a-confirmar">[a confirmar]</span></li><li>Living <span class="a-confirmar">[a confirmar]</span></li>
-            </ul>
+            <dl class="datos otro__ambientes">
+              <div><dt>Recepción</dt><dd><span class="a-confirmar">[muebles a confirmar]</span></dd></div>
+              <div><dt>Cuarto</dt><dd><span class="a-confirmar">[muebles a confirmar]</span></dd></div>
+              <div><dt>Living</dt><dd><span class="a-confirmar">[muebles a confirmar]</span></dd></div>
+            </dl>
           </div>
-          <div class="home-panel__acciones">
+          <div class="otro__acciones">
             <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, busco un mueble que no está en Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
             <a class="boton boton--borde-claro" href="personalizada.html">Cotización personalizada</a>
           </div>
@@ -140,16 +178,6 @@
         <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
       </div>
       <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="edificios.html">Edificios</a></li>
-          <li><a href="empresarial.html">Empresarial</a></li>
-          <li><a href="modulares.html">Modulares y placares</a></li>
-          <li><a href="massone-home.html">Massone Home</a></li>
-          <li><a href="personalizada.html">Cotización personalizada</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Contacto</h2>
         <ul>
           <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
@@ -162,6 +190,7 @@
       <div>
         <h2>Cómo pedimos</h2>
         <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </div>
     <div class="pie__base">
@@ -172,7 +201,6 @@
 </footer>
 
 <script src="js/contacto.js" defer></script>
-<script src="js/cabecera.js" defer></script>
 <script src="js/menu.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/pestanas.js" defer></script>

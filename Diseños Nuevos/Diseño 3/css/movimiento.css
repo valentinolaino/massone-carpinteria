@@ -1,48 +1,43 @@
 /* ==========================================================================
    Movimiento · «cierre suave»
 
-   Un solo momento armado: al entrar al inicio, las cuatro fotos del tablero se
-   abren como piezas que salen de la máquina, una detrás de otra (menos de 1 s).
-   El resto acompaña la lectura sin pedir atención:
-   - Las fotos asoman al bajar (pedido del cliente). El texto no se anima:
-     está siempre ahí para leerlo.
-   - La línea del proceso avanza con el scroll, atada a la posición de lectura.
-   - La regla del plazo se llena una vez, cuando aparece.
+   Un solo momento armado: al entrar al inicio, las fotos de las cuatro franjas
+   se abren de izquierda a derecha, una tras otra, como cajones que salen
+   (menos de 1 s en total). Todo lo demás responde a algo que hace la persona:
+   - Las fotos asoman al bajar (pedido del cliente). El texto no se anima.
+   - La regla del plazo marca los 20 días cuando aparece.
+   - En el proceso, la foto del visor cambia con el paso que estás leyendo.
+   - Las pestañas de Massone Home cambian de mueble con un fundido corto.
    Todo parte de un estado ya visible. Sin JS no se oculta nada.
    ========================================================================== */
 
-/* — 1. Entrada del inicio: las piezas del tablero se abren una tras otra — */
+/* — 1. Entrada del inicio: las franjas se abren una tras otra — */
 @media (prefers-reduced-motion: no-preference) {
-  .tablero .panel {
-    animation: pieza-abre 720ms var(--ease-cajon) both;
-  }
-  .tablero__columna .panel:nth-child(1) { animation-delay: 90ms; }
-  .tablero__columna .panel:nth-child(2) { animation-delay: 150ms; }
-  .tablero__columna .panel:nth-child(3) { animation-delay: 200ms; }
-  .tablero :is(.panel__etiqueta, .panel__fila) {
-    animation: texto-asoma 480ms var(--ease-salida) both;
-  }
-  .tablero .panel--edificios :is(.panel__etiqueta, .panel__fila) { animation-delay: 260ms; }
-  .tablero__columna .panel:nth-child(1) :is(.panel__etiqueta, .panel__fila) { animation-delay: 340ms; }
-  .tablero__columna .panel:nth-child(2) :is(.panel__etiqueta, .panel__fila) { animation-delay: 400ms; }
-  .tablero__columna .panel:nth-child(3) :is(.panel__etiqueta, .panel__fila) { animation-delay: 450ms; }
+  .franja__foto { animation: franja-abre 760ms var(--ease-cajon) both; }
+  .franja:nth-child(2) .franja__foto { animation-delay: 70ms; }
+  .franja:nth-child(3) .franja__foto { animation-delay: 120ms; }
+  .franja:nth-child(4) .franja__foto { animation-delay: 160ms; }
+  .franja__texto { animation: texto-asoma 520ms var(--ease-salida) both; }
+  .franja:nth-child(1) .franja__texto { animation-delay: 140ms; }
+  .franja:nth-child(2) .franja__texto { animation-delay: 200ms; }
+  .franja:nth-child(3) .franja__texto { animation-delay: 250ms; }
+  .franja:nth-child(4) .franja__texto { animation-delay: 290ms; }
 }
-/* Parte de una pieza ya visible (más de la mitad): nunca hay una pantalla vacía. */
-@keyframes pieza-abre {
-  from { clip-path: inset(0 42% 0 0); }
+/* Parte de una foto ya abierta en más de la mitad: nunca hay una pantalla vacía. */
+@keyframes franja-abre {
+  from { clip-path: inset(0 0 0 45%); }
   to { clip-path: inset(0 0 0 0); }
 }
 @keyframes texto-asoma {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateX(-12px); }
 }
 
 /* — 2. Fotos que asoman al bajar —
    La foto ya se ve; le falta una franja de abajo que se abre como un cajón,
-   mientras la imagen se asienta. En las tarjetas con foto de fondo solo se
-   asienta la imagen (recortarla dejaría ver el fondo de la tarjeta). */
+   mientras la imagen se asienta. */
 .js [data-aparece] .foto,
-.js [data-aparece="foto"] {
-  clip-path: inset(0 0 12% 0);
+.js [data-aparece] > img {
+  clip-path: inset(0 0 14% 0 round var(--r-1));
   transition: clip-path var(--t-aparece) var(--ease-cajon);
 }
 .js [data-aparece] img {
@@ -51,35 +46,30 @@
   transition: transform 1000ms var(--ease-cajon);
 }
 .js [data-aparece].visible .foto,
-.js [data-aparece="foto"].visible { clip-path: inset(0 0 0 0); }
+.js [data-aparece].visible > img { clip-path: inset(0 0 0 0 round var(--r-1)); }
 .js [data-aparece].visible img { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .js [data-aparece].visible:hover > img,
+  .js a[data-aparece].visible:hover .foto img { transform: scale(1.025); }
+}
 
 /* En grillas, las fotos de una misma fila entran escalonadas, con poco tiempo. */
-.js [data-aparece].visible:nth-child(4n + 2) :is(img, .foto) { transition-delay: 60ms; }
-.js [data-aparece].visible:nth-child(4n + 3) :is(img, .foto) { transition-delay: 110ms; }
-.js [data-aparece].visible:nth-child(4n + 4) :is(img, .foto) { transition-delay: 150ms; }
+.js [data-aparece].visible:nth-child(3n + 2) :is(img, .foto) { transition-delay: 60ms; }
+.js [data-aparece].visible:nth-child(3n + 3) :is(img, .foto) { transition-delay: 110ms; }
 
-/* — 3. Proceso: la línea dorada avanza con la lectura —
-   Donde el navegador lo permite, la línea de cada paso se llena según la
-   posición del scroll (del centro de la pantalla al paso siguiente). En los
-   demás, se completa cuando el paso llega a la mitad de la pantalla. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .paso { view-timeline-name: --paso; }
-    .paso::after {
-      transition: none;
-      animation: linea-avanza linear both;
-      animation-timeline: --paso;
-      animation-range: cover 50vh cover calc(100% - 50vh);
-    }
-  }
+/* — 3. Plazo: la barra dorada marca 20 de 30 días cuando la regla aparece — */
+.js .plazo:not(.visible) .plazo__relleno { transform: scaleX(0); }
+.plazo__relleno { transition: transform 1100ms var(--ease-cajon) 120ms; }
+
+/* — 4. Pestañas de Massone Home: el mueble nuevo entra con un fundido corto — */
+@media (prefers-reduced-motion: no-preference) {
+  .js .mueble:not([hidden]) { animation: mueble-entra 280ms var(--ease-salida); }
 }
-@keyframes linea-avanza {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+@keyframes mueble-entra {
+  from { opacity: 0; transform: translateY(6px); }
 }
 
-/* — 4. Accesibilidad: movimiento reducido —
+/* — 5. Accesibilidad: movimiento reducido —
    Se quitan los desplazamientos, recortes y cambios de tamaño. Quedan los cambios
    de color y opacidad, que explican estados (activo, abierto, enviado). */
 @media (prefers-reduced-motion: reduce) {
@@ -91,10 +81,8 @@
   *:not(.girando), *::before, *::after { animation: none !important; }
   .girando { animation-duration: 1600ms !important; }
 
-  .js [data-aparece] img, .js [data-aparece] .foto, .js [data-aparece="foto"], .js .paso__foto { clip-path: none; transform: none; }
-  .paso::after { transform: scaleY(1); }
-  .plazo__relleno { transform: scaleX(1); }
-  .paso__foto img, .panel__foto { transform: none !important; }
-  .cab[data-estado="flotante"] { transform: none; }
-  .cab[data-estado="flotante"][data-oculta] { opacity: 0; visibility: hidden; }
+  .js [data-aparece] img, .js [data-aparece] .foto, .js [data-aparece] > img { clip-path: none; transform: none; }
+  .js .plazo .plazo__relleno, .plazo__relleno { transform: scaleX(0.6667); }
+  .franja__foto img, .tarjeta__foto img, .item__foto img { transform: none !important; }
+  .boton:active, .pestana:active, .cab__abrir:active { transform: none; }
 }

@@ -16,7 +16,7 @@
       paneles[i].tabIndex = 0;
     });
 
-    function activar(indice, enfocar) {
+    function activar(indice, enfocar, inicial) {
       tabs.forEach(function (tab, i) {
         var activa = i === indice;
         tab.setAttribute('aria-selected', String(activa));
@@ -24,7 +24,7 @@
         paneles[i].hidden = !activa;
       });
       if (enfocar) tabs[indice].focus();
-      if (history.replaceState) history.replaceState(null, '', '#' + paneles[indice].id);
+      if (!inicial && history.replaceState) history.replaceState(null, '', '#' + paneles[indice].id);
     }
 
     tabs.forEach(function (tab, i) {
@@ -40,6 +40,6 @@
     });
 
     var inicial = paneles.findIndex(function (p) { return '#' + p.id === location.hash; });
-    activar(inicial >= 0 ? inicial : 0, false);
+    activar(inicial >= 0 ? inicial : 0, false, true);
   });
 })();

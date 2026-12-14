@@ -6,11 +6,11 @@
 <title>Empresarial · Carpintería Massone</title>
 <meta name="description" content="Recepción corporativa, estaciones de trabajo, coffee point, phone booth y lockers. Cotización a medida sobre plano.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#101C30">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&amp;family=Red+Hat+Text:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
@@ -19,36 +19,41 @@
 <link rel="stylesheet" href="css/movimiento.css">
 <script src="js/activar.js"></script>
 </head>
-<body>
+<body data-linea="empresarial">
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab__barra">
     <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
       <img src="assets/img/isotipo.png" alt="" width="240" height="155">
-      <span class="cab__nombre" aria-hidden="true">Carpintería <strong>Massone</strong></span>
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista">
-        <li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html" aria-current="page">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li>
-      </ul>
-      <p class="cab__extra">¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html" aria-current="page">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
     </nav>
     <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
   </div>
 </header>
 
 <main id="contenido">
-<section class="portada sobre-azul" aria-labelledby="t-portada">
-  <div class="portada__fondo"><img src="assets/img/fotos/oficina-corporativa-1400.jpg" srcset="assets/img/fotos/oficina-corporativa-720.jpg 720w, assets/img/fotos/oficina-corporativa-1400.jpg 1400w" sizes="100vw" width="720" height="480" alt="" decoding="async" fetchpriority="high"></div>
-  <div class="envoltura portada__contenido">
-    <nav class="portada__ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Empresarial</span></nav>
-    <nav class="pestanas-seccion" aria-label="Cambiar de sección"><a href="edificios.html">Edificios</a><a href="empresarial.html" aria-current="page">Empresarial</a><a href="modulares.html">Modulares y placares</a><a href="massone-home.html">Massone Home</a></nav>
-    <h1 id="t-portada" class="titulo-1">Muebles para empresas y estudios</h1>
-    <p class="bajada">Recepciones, estaciones de trabajo, coffee point, phone booth y lockers. Cotizamos a medida sobre plano, con o sin instalación.</p>
-    <div class="portada__pie"><a class="boton boton--dorado" href="#cotizar">Realizar cotización</a></div>
+<section class="portada" aria-labelledby="t-portada">
+  <div class="envoltura portada__grilla">
+    <div class="portada__texto">
+      <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Empresarial</span></nav>
+      <h1 id="t-portada" class="titulo-mega">Muebles para empresas y estudios</h1>
+      <p class="bajada">Recepciones, estaciones de trabajo, coffee point, phone booth y lockers. Cotizamos a medida sobre plano, con o sin instalación.</p>
+      <div class="portada__pie"><a class="boton boton--dorado" href="#cotizar">Realizar cotización</a></div>
+    </div>
+    <figure class="portada__lamina">
+      <div class="foto portada__foto"><img src="assets/img/fotos/oficina-corporativa-1400.jpg" srcset="assets/img/fotos/oficina-corporativa-720.jpg 720w, assets/img/fotos/oficina-corporativa-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Oficina con puestos de trabajo en línea (foto de ejemplo)" decoding="async" fetchpriority="high"></div>
+      <figcaption class="epigrafe"><strong>Oficina</strong><span>Puestos de trabajo · foto de ejemplo</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -59,32 +64,32 @@
         <p class="bajada">Elegí una opción y vas directo al formulario con ese trabajo marcado.</p>
       </div>
       <div class="mosaico-emp">
-      <a class="tarjeta-foto sobre-foto" href="?tipo=recepcion#cotizar" data-aparece>
-        <img src="assets/img/fotos/recepcion-corporativa-1400.jpg" srcset="assets/img/fotos/recepcion-corporativa-720.jpg 720w, assets/img/fotos/recepcion-corporativa-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="540" alt="Recepción corporativa con mostrador de madera (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="tarjeta-foto" href="?tipo=recepcion#cotizar" data-aparece>
+        <img src="assets/img/fotos/recepcion-corporativa-1400.jpg" srcset="assets/img/fotos/recepcion-corporativa-720.jpg 720w, assets/img/fotos/recepcion-corporativa-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="540" alt="Mostrador de recepción corporativa (foto de ejemplo)" loading="lazy" decoding="async">
         <h3>Recepción corporativa</h3>
         <p>Mostradores de recepción con la imagen de tu empresa: guardado, pase de cables y frente a medida.</p>
         <span class="enlace-accion">Cotizar</span>
       </a>
-      <a class="tarjeta-foto sobre-foto" href="?tipo=estaciones#cotizar" data-aparece>
-        <img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="479" alt="Puestos de trabajo en línea con cajoneras (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="tarjeta-foto" href="?tipo=estaciones#cotizar" data-aparece>
+        <img src="assets/img/fotos/puestos-trabajo-1400.jpg" srcset="assets/img/fotos/puestos-trabajo-720.jpg 720w, assets/img/fotos/puestos-trabajo-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="479" alt="Puestos de trabajo blancos con cajoneras (foto de ejemplo)" loading="lazy" decoding="async">
         <h3>Estaciones de trabajo y coffee point</h3>
         <p>Puestos en línea o en isla con cajoneras, y coffee point con bajo mesada y alacenas.</p>
         <span class="enlace-accion">Cotizar</span>
       </a>
-      <a class="tarjeta-foto sobre-foto" href="?tipo=phone-booth#cotizar" data-aparece>
-        <img src="assets/img/fotos/phone-booth-1400.jpg" srcset="assets/img/fotos/phone-booth-720.jpg 720w, assets/img/fotos/phone-booth-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="480" alt="Cabinas vidriadas para llamadas en una oficina abierta (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="tarjeta-foto" href="?tipo=phone-booth#cotizar" data-aparece>
+        <img src="assets/img/fotos/phone-booth-1400.jpg" srcset="assets/img/fotos/phone-booth-720.jpg 720w, assets/img/fotos/phone-booth-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="480" alt="Phone booth vidriado dentro de una oficina (foto de ejemplo)" loading="lazy" decoding="async">
         <h3>Phone booth</h3>
         <p>Cabinas para llamadas y reuniones cortas dentro de la oficina abierta.</p>
         <span class="enlace-accion">Cotizar</span>
       </a>
-      <a class="tarjeta-foto sobre-foto" href="?tipo=lockers#cotizar" data-aparece>
-        <img src="assets/img/fotos/lockers-1400.jpg" srcset="assets/img/fotos/lockers-720.jpg 720w, assets/img/fotos/lockers-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="507" alt="Lockers de madera numerados con cerradura (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="tarjeta-foto" href="?tipo=lockers#cotizar" data-aparece>
+        <img src="assets/img/fotos/lockers-1400.jpg" srcset="assets/img/fotos/lockers-720.jpg 720w, assets/img/fotos/lockers-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 33vw" width="720" height="507" alt="Lockers blancos numerados en una oficina (foto de ejemplo)" loading="lazy" decoding="async">
         <h3>Lockers</h3>
         <p>Lockers numerados con cerradura para el personal, en la cantidad que necesites.</p>
         <span class="enlace-accion">Cotizar</span>
       </a>
-      <a class="tarjeta-foto tarjeta-foto--requerimiento sobre-foto" href="?tipo=requerimiento#cotizar" data-aparece>
-        <img src="assets/img/fotos/sala-reuniones-1400.jpg" srcset="assets/img/fotos/sala-reuniones-720.jpg 720w, assets/img/fotos/sala-reuniones-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 66vw" width="720" height="480" alt="Sala de reuniones con mesa de madera (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="tarjeta-foto tarjeta-foto--requerimiento" href="?tipo=requerimiento#cotizar" data-aparece>
+        <img src="assets/img/fotos/coffee-point-1400.jpg" srcset="assets/img/fotos/coffee-point-720.jpg 720w, assets/img/fotos/coffee-point-1400.jpg 1400w" sizes="(max-width: 560px) 100vw, 66vw" width="720" height="480" alt="Coffee point con mueble bajo de cajones (foto de ejemplo)" loading="lazy" decoding="async">
         <h3>Trabajos específicos a requerimiento</h3>
         <p>Salas de reuniones, bibliotecas, revestimientos o lo que pida tu proyecto. Lo cotizamos sobre plano.</p>
         <span class="enlace-accion">Contanos el proyecto</span>
@@ -93,18 +98,6 @@
     </div>
   </section>
 
-  <section class="seccion seccion--sin-arriba" aria-labelledby="t-como">
-    <div class="envoltura">
-      <div class="cabeza-seccion">
-        <h2 id="t-como" class="titulo-2">Plano, cotización y relevamiento.</h2>
-      </div>
-      <ol class="pasos-obra">
-        <li><h3>Plano</h3><p>Nos mandás la planta y los detalles en PDF. Es obligatorio para cotizar.</p></li>
-        <li><h3>Cotización</h3><p>Cotizamos a medida, por proyecto, con o sin instalación.</p></li>
-        <li><h3>Relevamiento</h3><p>Medimos la oficina antes de programar y fabricar.</p></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="seccion seccion--suave" id="cotizar" aria-label="Formulario de cotización empresarial">
     <div class="envoltura cotizar">
@@ -227,16 +220,6 @@
         <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
       </div>
       <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="edificios.html">Edificios</a></li>
-          <li><a href="empresarial.html">Empresarial</a></li>
-          <li><a href="modulares.html">Modulares y placares</a></li>
-          <li><a href="massone-home.html">Massone Home</a></li>
-          <li><a href="personalizada.html">Cotización personalizada</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Contacto</h2>
         <ul>
           <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
@@ -249,6 +232,7 @@
       <div>
         <h2>Cómo pedimos</h2>
         <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </div>
     <div class="pie__base">
@@ -259,7 +243,6 @@
 </footer>
 
 <script src="js/contacto.js" defer></script>
-<script src="js/cabecera.js" defer></script>
 <script src="js/menu.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/formulario.js" defer></script>

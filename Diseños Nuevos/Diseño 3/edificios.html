@@ -6,11 +6,11 @@
 <title>Massone Edificios · Carpintería Massone</title>
 <meta name="description" content="Cocinas, placares y vestidores para todas las unidades de tu edificio. Cotización a medida sobre plano.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#101C30">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&amp;family=Red+Hat+Text:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cabecera.css">
@@ -19,36 +19,41 @@
 <link rel="stylesheet" href="css/movimiento.css">
 <script src="js/activar.js"></script>
 </head>
-<body>
+<body data-linea="edificios">
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cab__barra">
     <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
       <img src="assets/img/isotipo.png" alt="" width="240" height="155">
-      <span class="cab__nombre" aria-hidden="true">Carpintería <strong>Massone</strong></span>
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista">
-        <li><a href="edificios.html" aria-current="page">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li>
-      </ul>
-      <p class="cab__extra">¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      <ul class="cab__lista"><li><a href="edificios.html" aria-current="page">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
     </nav>
     <a class="boton cab__cta" href="cotizacion.html">Realizar cotización</a>
     <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
     </button>
   </div>
 </header>
 
 <main id="contenido">
-<section class="portada sobre-azul" aria-labelledby="t-portada">
-  <div class="portada__fondo"><img src="assets/img/fotos/edificio-grande-1400.jpg" srcset="assets/img/fotos/edificio-grande-720.jpg 720w, assets/img/fotos/edificio-grande-1400.jpg 1400w" sizes="100vw" width="720" height="480" alt="" decoding="async" fetchpriority="high"></div>
-  <div class="envoltura portada__contenido">
-    <nav class="portada__ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Edificios</span></nav>
-    <nav class="pestanas-seccion" aria-label="Cambiar de sección"><a href="edificios.html" aria-current="page">Edificios</a><a href="empresarial.html">Empresarial</a><a href="modulares.html">Modulares y placares</a><a href="massone-home.html">Massone Home</a></nav>
-    <h1 id="t-portada" class="titulo-1">Massone Edificios <span class="propuesta">nombre tentativo</span></h1>
-    <p class="bajada">Cocinas, placares y vestidores para todas las unidades de tu edificio. Cotizamos sobre plano, con o sin colocación en obra.</p>
-    <div class="portada__pie"><a class="boton boton--dorado" href="#cotizar">Realizar cotización de obra</a></div>
+<section class="portada" aria-labelledby="t-portada">
+  <div class="envoltura portada__grilla">
+    <div class="portada__texto">
+      <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Edificios</span></nav>
+      <h1 id="t-portada" class="titulo-mega">Massone Edificios <span class="propuesta">nombre tentativo</span></h1>
+      <p class="bajada">Cocinas, placares y vestidores para todas las unidades de tu edificio. Cotizamos sobre plano, con o sin colocación en obra.</p>
+      <div class="portada__pie"><a class="boton boton--dorado" href="#cotizar">Realizar cotización de obra</a></div>
+    </div>
+    <figure class="portada__lamina">
+      <div class="foto portada__foto"><img src="assets/img/fotos/cocina-departamento-1400.jpg" srcset="assets/img/fotos/cocina-departamento-720.jpg 720w, assets/img/fotos/cocina-departamento-1400.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="720" height="480" alt="Cocina blanca terminada con alacenas y bajo mesada de frente liso (foto de ejemplo)" decoding="async" fetchpriority="high"></div>
+      <figcaption class="epigrafe"><strong>Unidad tipo</strong><span>Cocina · foto de ejemplo</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -59,8 +64,8 @@
         <p class="bajada">Cada obra tiene su presupuesto. Elegí el tamaño y te llevamos directo al formulario.</p>
       </div>
       <div class="obras">
-      <a class="obra sobre-foto" href="?obra=grande#cotizar" data-aparece>
-        <img src="assets/img/fotos/edificio-grande-1400.jpg" srcset="assets/img/fotos/edificio-grande-720.jpg 720w, assets/img/fotos/edificio-grande-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Dos torres de departamentos altas (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="obra" href="?obra=grande#cotizar" data-aparece>
+        <img src="assets/img/fotos/edificio-grande-1400.jpg" srcset="assets/img/fotos/edificio-grande-720.jpg 720w, assets/img/fotos/edificio-grande-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Fachada blanca de una torre de departamentos (foto de ejemplo)" loading="lazy" decoding="async">
         <span class="obra__grafico"><svg viewBox="0 0 120 96" aria-hidden="true" focusable="false"><rect class="piso" x="38.0" y="6.0" width="44" height="90" rx="2"/><rect class="piso piso--lleno" x="44.0" y="12.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="12.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="12.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="20.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="20.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="20.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="28.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="28.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="28.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="36.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="36.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="36.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="84.0" width="8" height="4"/><line class="piso" x1="8" y1="95" x2="112" y2="95"/></svg></span>
         <div class="obra__cuerpo">
           <h3>Obras grandes</h3>
@@ -69,8 +74,8 @@
           <span class="enlace-accion">Cotizar esta obra</span>
         </div>
       </a>
-      <a class="obra sobre-foto" href="?obra=mediana#cotizar" data-aparece>
-        <img src="assets/img/fotos/edificio-mediano-1400.jpg" srcset="assets/img/fotos/edificio-mediano-720.jpg 720w, assets/img/fotos/edificio-mediano-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="479" height="720" alt="Edificio de departamentos de unos diez pisos (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="obra" href="?obra=mediana#cotizar" data-aparece>
+        <img src="assets/img/fotos/edificio-mediano-1400.jpg" srcset="assets/img/fotos/edificio-mediano-720.jpg 720w, assets/img/fotos/edificio-mediano-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="479" height="720" alt="Edificio de departamentos blanco con balcones corridos (foto de ejemplo)" loading="lazy" decoding="async">
         <span class="obra__grafico"><svg viewBox="0 0 120 96" aria-hidden="true" focusable="false"><rect class="piso" x="26.0" y="38.0" width="68" height="58" rx="2"/><rect class="piso piso--lleno" x="32.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="44.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="52.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="60.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="84.0" width="8" height="4"/><line class="piso" x1="8" y1="95" x2="112" y2="95"/></svg></span>
         <div class="obra__cuerpo">
           <h3>Obras medianas</h3>
@@ -79,8 +84,8 @@
           <span class="enlace-accion">Cotizar esta obra</span>
         </div>
       </a>
-      <a class="obra sobre-foto" href="?obra=chica#cotizar" data-aparece>
-        <img src="assets/img/fotos/edificio-chico-1400.jpg" srcset="assets/img/fotos/edificio-chico-720.jpg 720w, assets/img/fotos/edificio-chico-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="576" height="720" alt="Edificio de departamentos de pocos pisos (foto de ejemplo)" loading="lazy" decoding="async">
+      <a class="obra" href="?obra=chica#cotizar" data-aparece>
+        <img src="assets/img/fotos/edificio-chico-1400.jpg" srcset="assets/img/fotos/edificio-chico-720.jpg 720w, assets/img/fotos/edificio-chico-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="576" height="720" alt="Edificio de departamentos blanco con balcones, entre árboles (foto de ejemplo)" loading="lazy" decoding="async">
         <span class="obra__grafico"><svg viewBox="0 0 120 96" aria-hidden="true" focusable="false"><rect class="piso" x="14.0" y="62.0" width="92" height="34" rx="2"/><rect class="piso piso--lleno" x="20.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="92.0" y="68.0" width="8" height="4"/><rect class="piso piso--lleno" x="20.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="92.0" y="76.0" width="8" height="4"/><rect class="piso piso--lleno" x="20.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="32.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="44.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="56.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="68.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="80.0" y="84.0" width="8" height="4"/><rect class="piso piso--lleno" x="92.0" y="84.0" width="8" height="4"/><line class="piso" x1="8" y1="95" x2="112" y2="95"/></svg></span>
         <div class="obra__cuerpo">
           <h3>Obras chicas</h3>
@@ -103,17 +108,17 @@
       </div>
       <div class="unidad">
       <article class="unidad__item">
-        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/cocina-unidad-tipo-1400.jpg" srcset="assets/img/fotos/cocina-unidad-tipo-720.jpg 720w, assets/img/fotos/cocina-unidad-tipo-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Cocina de unidad tipo con bajo mesada y alacenas blancas (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/cocina-unidad-tipo-1400.jpg" srcset="assets/img/fotos/cocina-unidad-tipo-720.jpg 720w, assets/img/fotos/cocina-unidad-tipo-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Cocina con bajo mesada de madera y alacenas blancas (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         <h3>Cocina</h3>
         <ul><li>Módulo bajo mesada</li><li>Módulo alacena</li><li>Columna para horno o heladera</li><li>Mismo diseño en todas las unidades</li></ul>
       </article>
       <article class="unidad__item">
-        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/placar-dormitorio-1400.jpg" srcset="assets/img/fotos/placar-dormitorio-720.jpg 720w, assets/img/fotos/placar-dormitorio-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="539" height="720" alt="Placar empotrado blanco de piso a techo en un dormitorio (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/placar-dormitorio-1400.jpg" srcset="assets/img/fotos/placar-dormitorio-720.jpg 720w, assets/img/fotos/placar-dormitorio-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="539" height="720" alt="Placar blanco abierto con barral, estantes y cajones (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         <h3>Placares</h3>
         <ul><li>Frente e interior a medida del vano</li><li>Cajones, estantes y barral</li><li>Puertas batientes o corredizas <span class="a-confirmar">[a confirmar]</span></li></ul>
       </article>
       <article class="unidad__item">
-        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/vestidor-1400.jpg" srcset="assets/img/fotos/vestidor-720.jpg 720w, assets/img/fotos/vestidor-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="479" height="720" alt="Vestidor con módulos de guardado, cajones y barral (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-aparece="foto"><img src="assets/img/fotos/vestidor-1400.jpg" srcset="assets/img/fotos/vestidor-720.jpg 720w, assets/img/fotos/vestidor-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="479" height="720" alt="Vestidor largo con placares de frentes vidriados (foto de ejemplo)" loading="lazy" decoding="async"></figure>
         <h3>Vestidores</h3>
         <ul><li>Módulos abiertos y cerrados</li><li>Cajoneras con correderas telescópicas</li><li>Adaptados a cada planta</li></ul>
       </article>
@@ -149,17 +154,17 @@
       </div>
       <div class="referencias">
       <article class="referencia" data-aparece>
-        <figure class="foto"><img src="assets/img/fotos/edificio-mediano-1400.jpg" srcset="assets/img/fotos/edificio-mediano-720.jpg 720w, assets/img/fotos/edificio-mediano-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="479" height="720" alt="Edificio de departamentos en esquina (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
+        <figure class="foto"><img src="assets/img/fotos/obra-ref-1-1400.jpg" srcset="assets/img/fotos/obra-ref-1-720.jpg 720w, assets/img/fotos/obra-ref-1-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Edificio de departamentos de hormigón visto desde abajo (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
         <h3><span class="a-confirmar">[nombre o dirección del edificio]</span></h3>
         <p><span class="a-confirmar">[barrio a confirmar]</span> · <span class="a-confirmar">[unidades y equipamiento a confirmar]</span></p>
       </article>
       <article class="referencia" data-aparece>
-        <figure class="foto"><img src="assets/img/fotos/edificio-chico-1400.jpg" srcset="assets/img/fotos/edificio-chico-720.jpg 720w, assets/img/fotos/edificio-chico-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="576" height="720" alt="Edificio de pocos pisos con balcones corridos (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
+        <figure class="foto"><img src="assets/img/fotos/obra-ref-2-1400.jpg" srcset="assets/img/fotos/obra-ref-2-720.jpg 720w, assets/img/fotos/obra-ref-2-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Edificio de departamentos con balcones vidriados al atardecer (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
         <h3><span class="a-confirmar">[nombre o dirección del edificio]</span></h3>
         <p><span class="a-confirmar">[barrio a confirmar]</span> · <span class="a-confirmar">[unidades y equipamiento a confirmar]</span></p>
       </article>
       <article class="referencia" data-aparece>
-        <figure class="foto"><img src="assets/img/fotos/edificio-grande-1400.jpg" srcset="assets/img/fotos/edificio-grande-720.jpg 720w, assets/img/fotos/edificio-grande-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="480" alt="Torres de departamentos vistas desde abajo (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
+        <figure class="foto"><img src="assets/img/fotos/obra-ref-3-1400.jpg" srcset="assets/img/fotos/obra-ref-3-720.jpg 720w, assets/img/fotos/obra-ref-3-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 33vw" width="720" height="960" alt="Torre de departamentos con balcones, vista desde abajo (foto de ejemplo, no es una obra de Massone)" loading="lazy" decoding="async"></figure>
         <h3><span class="a-confirmar">[nombre o dirección del edificio]</span></h3>
         <p><span class="a-confirmar">[barrio a confirmar]</span> · <span class="a-confirmar">[unidades y equipamiento a confirmar]</span></p>
       </article>
@@ -301,16 +306,6 @@
         <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
       </div>
       <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="edificios.html">Edificios</a></li>
-          <li><a href="empresarial.html">Empresarial</a></li>
-          <li><a href="modulares.html">Modulares y placares</a></li>
-          <li><a href="massone-home.html">Massone Home</a></li>
-          <li><a href="personalizada.html">Cotización personalizada</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Contacto</h2>
         <ul>
           <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
@@ -323,6 +318,7 @@
       <div>
         <h2>Cómo pedimos</h2>
         <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
       </div>
     </div>
     <div class="pie__base">
@@ -333,7 +329,6 @@
 </footer>
 
 <script src="js/contacto.js" defer></script>
-<script src="js/cabecera.js" defer></script>
 <script src="js/menu.js" defer></script>
 <script src="js/aparecer.js" defer></script>
 <script src="js/formulario.js" defer></script>
