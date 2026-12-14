@@ -229,3 +229,8 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+/* Notebooks chicas: el carrito queda en ícono y número para que el menú entre en una línea */
+@media (min-width: 1021px) and (max-width: 1240px) {
+  .cab__carrito { padding: 0 var(--e-3); }
+  .cab__carrito-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

@@ -20,7 +20,9 @@ Es HTML, CSS y JavaScript nativo, sin build ni dependencias. Lo único externo s
 
 **Inicio = cuatro separadores en columnas.** Debajo de un título corto, las cuatro líneas van **en columnas**, como los separadores de color de una carpeta de catálogo: cada una tiene su **pestaña con el público** («Para constructoras», «Para empresas», «Para particulares y profesionales», «Para tu casa»), corrida en escalera como en un juego de separadores real, una foto y un panel del color de la línea con el nombre grande. Al señalarla, el separador **se tira hacia arriba**. En celular quedan en 2 × 2 y entran las cuatro en la primera pantalla. La foto de cada una **cambia al recargar**.
 
-**Tiendas.** Modulares y placares y Massone Home son tiendas: cada mueble es una tarjeta con foto, precio, **medida en pastillas y color en muestras, a la vista**, y «Agregar al carrito». Modulares filtra por tipo (Cocina, Placares, Guardado) sin separar modulares de placares; Home tiene una columna de filtros (ambiente y medida) como una tienda grande. Las dos ordenan por precio. Cada mueble tiene su página (`producto.html?p=…`) con galería, cantidad y lo que incluye la entrega.
+**Tiendas.** Modulares y placares y Massone Home son tiendas. El listado es simple: cada tarjeta tiene foto, nombre y precio «desde», centrados, y toda la tarjeta lleva a la página del mueble. Modulares filtra por tipo (Cocina, Placares, Guardado); Home tiene una columna de filtros (ambiente y medida). Las dos ordenan por precio.
+
+**Página del mueble** (`producto.html?p=…`). La foto manda (columna ancha con miniaturas). A la derecha: línea, nombre, descripción, precio grande y, debajo del precio, cada elección en un **desplegable propio** (no el `<select>` del sistema, que cambia entre Mac y Windows; se usa con teclado, mouse y dedo). Están las especificaciones del cliente: medida, frente (cajones hasta 120 cm), cajón interno, manija vista, oculta (push) o gola, color, terminación curva en Home (no va con colores con veta), forma, radio (mínimo 20 cm) y lado del módulo curvo, tipo de puerta del placar y detalles de hasta 40 palabras. Abajo, las medidas en grande (alto y profundidad a confirmar).
 
 **Carrito y checkout.** Un solo carrito para las dos líneas, siempre en la cabecera. Cada ítem lleva la etiqueta de su línea (Massone Home o Modulares y placares), medida · color, cantidad y precio. «Finalizar pedido» lleva al checkout: nombre, apellido, empresa (opcional), mail, WhatsApp, particular o profesional, envío o retiro (la dirección se pide solo para envío), colocación (solo si hay Modulares) y comentarios. **No se paga en la web**: el pedido sale armado por WhatsApp o mail.
 
@@ -47,10 +49,10 @@ Es HTML, CSS y JavaScript nativo, sin build ni dependencias. Lo único externo s
 | `index.html` | Título corto; las 4 líneas en columnas como separadores de catálogo; carpintería mecánica (bloque azul con foto y ficha técnica); plazo promedio con regla; proceso de 7 pasos con visor de fotos fijo; preguntas frecuentes; cierre con WhatsApp y «Cotización personalizada» |
 | `edificios.html` | Portada con foto; obras grandes, medianas y chicas (gráfico de edificio en la foto); «¿Qué entregamos en cada unidad?»; colocación en tabla; plano → cotización → relevamiento; obras de referencia (solo edificios); formulario con plano obligatorio |
 | `empresarial.html` | Portada con «Pedir cotización»; índice de trabajos; una fila por trabajo (recepción, estaciones y coffee point, phone booth, lockers, a requerimiento) con foto grande, qué incluye y su botón «Cotizar…»; banda «Cómo trabajamos con empresas»; formulario con plano obligatorio |
-| `modulares.html` | Tienda: filtro Todos / Cocina / Placares / Guardado, orden por precio y 7 muebles con medida y color en la tarjeta; aviso «fuera del catálogo» |
-| `massone-home.html` | Tienda: filtros laterales por ambiente y medida, orden por precio y 4 muebles con medida y color en la tarjeta; «¿Buscás otro mueble?» |
-| `producto.html` | Página de cada mueble (`?p=home-rack`, `?p=modulares-placar-vano`…): galería, precio, medida, color, frente cuando hay opción, cantidad y «Agregar al carrito» |
-| `checkout.html` | Finalizar pedido: datos de contacto y entrega, resumen del carrito y confirmación con WhatsApp o mail |
+| `modulares.html` | Tienda: filtro Todos / Cocina / Placares / Guardado, orden por precio y 7 muebles (foto, nombre y precio); aviso «fuera del catálogo» |
+| `massone-home.html` | Tienda: filtros laterales por ambiente y medida, orden por precio y 4 muebles (foto, nombre y precio); «¿Buscás otro mueble?» |
+| `producto.html` | Página de cada mueble (`?p=home-rack`, `?p=modulares-placar-vano`…): foto grande, descripción, precio y todas las opciones en desplegables, cantidad, «Agregar al carrito» y medidas |
+| `checkout.html` | Finalizar pedido: datos de contacto, entrega y por dónde confirmamos (WhatsApp o mail); al enviar, el aviso verde reemplaza al formulario arriba de todo, con el pedido |
 | `cotizacion.html` | «Realizar cotización»: se elige la línea antes de llenar datos |
 | `personalizada.html` | Cotización personalizada: formulario abierto, plano obligatorio y aviso de que cuesta más |
 
@@ -66,7 +68,8 @@ js/    activar      marca que hay JS (sin JS no se oculta nada)
        ir-a         desplazamiento animado de «Cotizar» hasta el formulario
        productos    muebles de las dos tiendas con sus PRECIOS DE EJEMPLO
        carrito      carrito (guardado en el navegador), panel lateral y texto del pedido
-       tienda       medida y color en cada tarjeta, filtros y orden
+       tienda       filtros y orden de las tiendas
+       desplegable  desplegable propio y accesible (página del mueble y «Ordenar»)
        producto     página de cada mueble
        checkout     resumen del pedido, dirección y colocación según lo elegido
        formulario   validación, estados y envío simulado (cotizaciones y checkout)

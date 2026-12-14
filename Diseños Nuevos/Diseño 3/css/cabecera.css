@@ -68,8 +68,18 @@
   font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: -0.005em;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease;
+}
+/* Notebooks: el menú entra en una línea achicando márgenes, no partiendo nombres */
+@media (min-width: 1021px) and (max-width: 1340px) {
+  .cab__barra { gap: var(--e-4); }
+  .cab__lista a { padding: 0 var(--e-3); font-size: 1.0625rem; }
+}
+@media (min-width: 1021px) and (max-width: 1140px) {
+  .cab__barra { gap: var(--e-3); }
+  .cab__lista a { padding: 0 var(--e-2); font-size: 1rem; }
 }
 /* Página actual: filete dorado debajo, como la pestaña del catálogo abierta */
 .cab__lista a::after {

@@ -41,9 +41,11 @@ Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dor
 ## Componentes clave
 
 - **Cabecera** (`.cab`): una sola barra fija de vidrio claro (`rgb(255 255 255 / .78)` + desenfoque), marca, 4 secciones, «Realizar cotización». En celular, botón «Menú» y hoja con la lista grande, más «Cotización personalizada».
-- **Separadores del inicio** (`.separador`): las cuatro líneas en columnas, como los separadores de color de un catálogo. Cada una tiene su pestaña con el público («Para constructoras»…), corrida en escalera, una foto y un panel del color de la línea. Al señalarla se tira 12 px hacia arriba. En celular, grilla de 2 × 2.
+- **Separadores del inicio** (`.separador`): las cuatro líneas en columnas, como los separadores de color de un catálogo. Cada una tiene su pestaña con el público pegada al canto izquierdo, una foto y un panel del color de la línea; filas compartidas (`subgrid`) para que fotos y paneles queden parejos. El bloque toma el alto de la ventana con aire abajo. Al señalarla se tira 10 px hacia arriba. En celular, grilla de 2 × 2.
 - **Botón** (`.boton`): azul lleno; variantes WhatsApp (verde `#1F7A4D`), borde y borde claro. `:active` → `scale(.97)`.
-- **Tarjeta de producto** (`.producto`): foto 4:3, nombre, resumen, precio grande que cambia con la medida, medida en pastillas (`.chip`), color en muestras redondas (`.muestra`) y «Agregar al carrito» a lo ancho.
+- **Tarjeta de producto** (`.producto`): foto 4:3, nombre y precio «desde», centrados; toda la tarjeta es el enlace.
+- **Página del mueble** (`.pdp`): foto en columna ancha; a la derecha nombre, descripción, precio grande entre filetes y debajo las elecciones; abajo las cotas (`.cotas`) con filete dorado.
+- **Desplegable** (`.desplegable`): botón de 52 px con rótulo arriba, lista blanca con sombra, opciones de 48 px con tilde en la elegida, diferencia de precio a la derecha y opciones no disponibles tachadas con el motivo. Patrón combobox de WAI-ARIA.
 - **Filtros**: pastillas con `aria-pressed` en Modulares; columna lateral con casillas en Home (en celular, filas de pastillas que se deslizan).
 - **Carrito** (`dialog.carrito`): panel lateral derecho; cada ítem con foto, etiqueta de línea (`.etiqueta-linea`, con el canto de color de la línea), medida · color, cantidad y precio.
 - **Checkout**: pasos Carrito → Tus datos → Confirmación, formulario a la izquierda y resumen del pedido pegajoso a la derecha.

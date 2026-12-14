@@ -77,13 +77,40 @@ a.tarjeta:focus-visible, .tarjeta-foto:focus-visible, .obra:focus-visible { outl
 .obra__rango { font-family: var(--f-titulo); font-weight: 600; font-size: var(--fs-4); }
 .obra .enlace-accion { margin-top: var(--e-2); justify-self: start; }
 
-.unidad { display: grid; gap: var(--e-7) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.unidad__item { display: grid; gap: var(--e-4); align-content: start; }
-.unidad__item .foto { aspect-ratio: 4 / 5; }
-.unidad__item h3 { font-size: var(--fs-3); color: var(--azul); padding-top: var(--e-3); border-top: 1px solid var(--linea-fuerte); }
-.unidad__item ul { list-style: none; display: grid; gap: var(--e-2); color: var(--texto-suave); font-size: var(--fs-chico); }
-.unidad__item li { display: flex; gap: var(--e-3); }
-.unidad__item li::before { content: ""; flex: none; width: 10px; height: 2px; margin-top: 0.8em; background: var(--dorado); }
+/* Cada unidad es una ficha: foto arriba y, pegada, una hoja blanca con lo que lleva,
+   un componente por renglón (como el listado de piezas de un catálogo). */
+.unidad { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.unidad__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-3);
+  background: var(--fondo);
+}
+.unidad__item .foto { aspect-ratio: 4 / 3; border-radius: 0; }
+.unidad__item h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-5) var(--e-5) var(--e-3);
+  font-size: var(--fs-3);
+  color: var(--azul);
+}
+.unidad__item h3::before { content: ""; flex: none; width: var(--canto); height: 1.1em; border-radius: 1px; background: var(--linea-edificios); }
+.unidad__item ul { list-style: none; display: grid; padding: 0 var(--e-5) var(--e-4); }
+.unidad__item li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-3);
+  padding-block: var(--e-3);
+  border-top: 1px solid var(--linea);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--texto);
+}
+.unidad__item li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--dorado); transform: translateY(-2px); }
 
 /* Colocación: tabla de condiciones, como la hoja de especificaciones */
 .colocacion {

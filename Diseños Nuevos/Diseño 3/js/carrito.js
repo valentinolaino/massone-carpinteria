@@ -20,13 +20,17 @@
   var memoria = leer();
 
   function producto(item) { return DATOS.productos[item.p]; }
-  function unitario(item) { var p = producto(item); return p ? p.medidas[item.medida] : 0; }
+  /* El precio por unidad lo calcula la página del producto con todas las opciones */
+  function unitario(item) {
+    if (item.unitario) return item.unitario;
+    var p = producto(item); return p ? p.medidas[item.medida] : 0;
+  }
   function subtotal(item) { return unitario(item) * item.cantidad; }
   function medidaTexto(item) {
     return /^hasta/.test(item.medida) ? 'vano ' + item.medida + ' cm' : item.medida + ' cm';
   }
   function detalle(item) {
-    return [medidaTexto(item), item.color, item.frente].filter(Boolean).join(' · ');
+    return [medidaTexto(item), item.frente].concat(item.extras || [], [item.color]).filter(Boolean).join(' · ');
   }
 
   var api = {
@@ -41,10 +45,12 @@
     producto: producto,
     agregar: function (nuevo) {
       var items = memoria.slice();
-      var clave = [nuevo.p, nuevo.medida, nuevo.color, nuevo.frente].join('|');
-      var igual = items.filter(function (i) { return [i.p, i.medida, i.color, i.frente].join('|') === clave; })[0];
+      var extras = nuevo.extras || [];
+      var clave = [nuevo.p, nuevo.medida, nuevo.color, nuevo.frente || ''].concat(extras, [nuevo.detalles || '']).join('|');
+      var igual = items.filter(function (i) { return i.id === clave; })[0];
       if (igual) igual.cantidad = Math.min(99, igual.cantidad + (nuevo.cantidad || 1));
-      else items.push({ id: clave, p: nuevo.p, medida: nuevo.medida, color: nuevo.color, frente: nuevo.frente || '', cantidad: nuevo.cantidad || 1 });
+      else items.push({ id: clave, p: nuevo.p, medida: nuevo.medida, color: nuevo.color, frente: nuevo.frente || '',
+        extras: extras, detalles: nuevo.detalles || '', unitario: nuevo.unitario || 0, cantidad: nuevo.cantidad || 1 });
       guardar(items);
       return clave;
     },
@@ -61,7 +67,7 @@
       var lineas = memoria.map(function (i) {
         var p = producto(i);
         return '• [' + DATOS.lineas[p.linea].nombre + '] ' + p.nombre + ' · ' + detalle(i) +
-          ' · ' + i.cantidad + ' u. · ' + pesos(subtotal(i));
+          ' · ' + i.cantidad + ' u. · ' + pesos(subtotal(i)) + (i.detalles ? '\n  Detalles: ' + i.detalles : '');
       });
       return 'Pedido:\n' + lineas.join('\n') + '\nTotal: ' + pesos(api.total());
     }

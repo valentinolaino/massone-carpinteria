@@ -5,19 +5,23 @@
    2. Taller (bloque azul con foto y ficha técnica), plazo, proceso, preguntas.
    ========================================================================== */
 
-/* — 1. Separadores — */
+/* — 1. Separadores —
+   La primera pantalla entera: título, las cuatro columnas y aire abajo. El bloque toma el
+   alto de la ventana (sin pasarse) y la foto es la que cede alto, nunca el texto. */
 .inicio {
   display: flex;
   flex-direction: column;
-  min-height: min(calc(100svh - var(--cab-alto)), 1040px);
+  height: calc(100svh - var(--cab-alto));
+  min-height: 540px;
+  max-height: 940px;
 }
 .inicio__cabeza {
   display: grid;
   gap: var(--e-3) var(--e-8);
-  padding-block: var(--e-6) var(--e-5);
+  padding-block: clamp(20px, 4.2svh, 48px) clamp(16px, 3svh, 32px);
 }
 .inicio__titulo {
-  font-size: clamp(1.875rem, 3.4vw, 3rem);
+  font-size: clamp(1.875rem, min(3.4vw, 5.6svh), 3rem);
   letter-spacing: -0.03em;
   max-width: 22ch;
 }
@@ -27,35 +31,38 @@
   .inicio__bajada { justify-self: end; }
 }
 
-/* Las cuatro líneas como separadores de color de un catálogo: cada columna tiene
-   su pestaña, corrida en escalera como en un juego de separadores, una foto y un
-   panel del color de la línea. Al señalarla, el separador se tira hacia arriba. */
+/* Las cuatro líneas como separadores de color de un catálogo: cada columna tiene su
+   pestaña pegada al canto izquierdo, una foto y un panel del color de la línea.
+   Las filas son compartidas (subgrid): las cuatro fotos y los cuatro paneles quedan
+   del mismo alto aunque los textos midan distinto. Al señalarla, la columna se tira hacia arriba. */
 .separadores {
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--e-3);
-  min-height: 540px;
-  padding-bottom: var(--e-6);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: var(--e-3);
+  row-gap: 0;
+  padding-bottom: clamp(32px, 7svh, 72px);
 }
 .separador {
-  --i: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
   min-width: 0;
+  min-height: 0;
   color: var(--azul-900);
   text-decoration: none;
   transition: transform var(--t-panel) var(--ease-cajon);
 }
-.separador[data-linea="edificios"] { --i: 0; --canto-color: var(--linea-edificios); --tinta: #fff; --tinta-suave: var(--texto-invertido-suave); }
-.separador[data-linea="empresarial"] { --i: 1; --canto-color: var(--linea-empresarial); --tinta: #fff; --tinta-suave: #E1E7F1; }
-.separador[data-linea="modulares"] { --i: 2; --canto-color: var(--linea-modulares); --tinta: var(--azul-900); --tinta-suave: #2A2412; }
-.separador[data-linea="home"] { --i: 3; --canto-color: var(--linea-home); --tinta: var(--azul-900); --tinta-suave: #3A3018; }
+.separador[data-linea="edificios"] { --canto-color: var(--linea-edificios); --tinta: #fff; --tinta-suave: var(--texto-invertido-suave); }
+.separador[data-linea="empresarial"] { --canto-color: var(--linea-empresarial); --tinta: #fff; --tinta-suave: #E1E7F1; }
+.separador[data-linea="modulares"] { --canto-color: var(--linea-modulares); --tinta: var(--azul-900); --tinta-suave: #2A2412; }
+.separador[data-linea="home"] { --canto-color: var(--linea-home); --tinta: var(--azul-900); --tinta-suave: #3A3018; }
 
 .separador__pestana {
-  align-self: flex-start;
+  justify-self: start;
   max-width: 100%;
-  margin-left: calc(var(--i) * 14%);
   padding: var(--e-2) var(--e-4);
   border-radius: var(--r-3) var(--r-3) 0 0;
   background: var(--canto-color);
@@ -68,18 +75,17 @@
   text-overflow: ellipsis;
 }
 .separador__hoja {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-height: 0;
   overflow: hidden;
-  border-radius: var(--r-3);
+  border-radius: 0 var(--r-3) var(--r-3) var(--r-3);
   background: var(--canto-color);
 }
-.separador[data-linea="edificios"] .separador__hoja { border-top-left-radius: 0; }
 .separador__foto {
   position: relative;
-  flex: 1;
-  min-height: 160px;
+  min-height: 96px;
   margin: var(--e-2) var(--e-2) 0;
   overflow: hidden;
   border-radius: var(--r-2);
@@ -93,11 +99,10 @@
   object-fit: cover;
   transition: transform 900ms var(--ease-salida);
 }
-.separador__texto { display: grid; gap: var(--e-2); align-content: start; min-height: 12.5rem; padding: var(--e-4) var(--e-5) var(--e-5); color: var(--tinta); }
-.separador__ir { align-self: end; }
+.separador__texto { display: grid; gap: var(--e-2); align-content: start; padding: var(--e-4) var(--e-5) var(--e-5); color: var(--tinta); }
 .separador__titulo {
   font-family: var(--f-titulo);
-  font-size: clamp(1.625rem, 2.3vw, 2.25rem);
+  font-size: clamp(1.5rem, min(2.3vw, 4svh), 2.25rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.028em;
@@ -108,35 +113,48 @@
   display: inline-flex;
   align-items: center;
   gap: var(--e-2);
-  margin-top: var(--e-2);
+  margin-top: var(--e-1);
   font-family: var(--f-titulo);
   font-weight: 600;
 }
 .separador__ir .icono { width: 22px; height: 22px; transition: transform var(--t-ui) var(--ease-salida); }
-.separador:focus-visible { outline-offset: 4px; transform: translateY(-12px); }
+.separador:focus-visible { outline-offset: 4px; transform: translateY(-10px); }
 @media (hover: hover) and (pointer: fine) {
-  .separador:hover { transform: translateY(-12px); transition-delay: 40ms; }
+  .separador:hover { transform: translateY(-10px); transition-delay: 40ms; }
   .separador:hover .separador__foto img { transform: scale(1.04); }
   .separador:hover .separador__ir .icono { transform: translateX(4px); }
 }
 
-/* Tablet: las columnas se angostan; la descripción se acorta */
+/* Ventanas bajas (una notebook con el Dock a la vista): se ajusta el texto, no la composición */
+@media (min-width: 761px) and (max-height: 760px) {
+  .separador__texto { gap: var(--e-1); padding: var(--e-3) var(--e-4) var(--e-4); }
+  .separador__desc { font-size: var(--fs-mini); }
+}
+@media (min-width: 761px) and (max-height: 640px) {
+  .separador__desc { display: none; }
+}
+
+/* Tablet: las columnas se angostan */
 @media (max-width: 1100px) {
   .separador__texto { padding: var(--e-3) var(--e-4) var(--e-4); }
-  .separador__pestana { margin-left: calc(var(--i) * 8%); }
 }
 /* Celular: dos columnas por fila, las cuatro en la primera pantalla */
 @media (max-width: 760px) {
+  .inicio { height: auto; min-height: calc(100svh - var(--cab-alto)); max-height: none; }
   .inicio__cabeza { padding-block: var(--e-5) var(--e-4); }
   .inicio__titulo { font-size: 1.75rem; }
   .inicio__bajada { font-size: 1rem; }
-  .separadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4) var(--e-3); min-height: 0; padding-bottom: var(--e-5); }
-  .separador[data-linea="empresarial"], .separador[data-linea="home"] { --i: 1; }
-  .separador[data-linea="modulares"] { --i: 0; }
-  .separador[data-linea="modulares"] .separador__hoja { border-top-left-radius: 0; }
-  .separador__pestana { margin-left: calc(var(--i) * 18%); padding: 6px var(--e-3); font-size: 0.8125rem; }
+  .separadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(104px, 1fr) auto auto minmax(104px, 1fr) auto;
+    column-gap: var(--e-3);
+    padding-bottom: var(--e-6);
+  }
+  .separador:nth-child(n+3) { grid-row: 4 / span 3; }
+  .separador:nth-child(n+3) .separador__pestana { margin-top: var(--e-4); }
+  .separador__pestana { padding: 6px var(--e-3); font-size: 0.8125rem; }
   .separador__foto { min-height: 104px; margin: 6px 6px 0; }
-  .separador__texto { gap: 2px; min-height: 0; padding: var(--e-2) var(--e-3) var(--e-3); }
+  .separador__texto { gap: 2px; padding: var(--e-2) var(--e-3) var(--e-3); }
   .separador__titulo { font-size: 1.25rem; }
   .separador__desc { display: none; }
   .separador__ir { margin-top: 2px; font-size: 0.9375rem; }

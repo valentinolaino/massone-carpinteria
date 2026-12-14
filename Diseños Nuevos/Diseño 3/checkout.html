@@ -53,6 +53,23 @@
       </ol>
       <h1 id="t-checkout" class="titulo-1">Finalizar pedido</h1>
 
+      <div class="enviado enviado--pedido" id="enviado-checkout" hidden tabindex="-1">
+        <span class="enviado__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>¡Listo! Recibimos tu pedido</h2>
+        <p class="enviado__lead" data-enviado-canal>Te escribimos para confirmar disponibilidad, entrega y forma de pago.</p>
+        <p class="enviado__nota">No pagaste nada: el pago se arregla cuando confirmamos.</p>
+        <div class="enviado__pedido">
+          <h3>Tu pedido</h3>
+          <ul class="resumen-pedido__lista" data-enviado-lista></ul>
+          <dl class="resumen-pedido__total"><dt>Total</dt><dd data-enviado-total></dd></dl>
+        </div>
+        <div class="enviado__acciones">
+          <a class="boton" href="index.html">Volver al inicio</a>
+          <a class="boton boton--borde" href="massone-home.html">Seguir mirando muebles</a>
+        </div>
+        <p class="enviado__prototipo">Prototipo: el envío es simulado. <a href="https://wa.me/" data-enviado-wa data-enviado-abrir target="_blank" rel="noopener">Abrir el mensaje ya armado</a>.</p>
+      </div>
+
       <div class="checkout__vacio" data-checkout-vacio hidden>
         <p class="bajada">Tu carrito está vacío. Elegí un mueble para seguir.</p>
         <div class="checkout__vacio-acciones"><a class="boton" href="massone-home.html">Ver Massone Home</a><a class="boton boton--borde" href="modulares.html">Ver Modulares y placares</a></div>
@@ -144,6 +161,16 @@
 </div>
               </div>
             </fieldset>
+            <fieldset class="form__grupo">
+              <legend>Confirmación</legend>
+              <div class="campo" data-rotulo="¿Por dónde te confirmamos el pedido?" data-requerido>
+  <fieldset>
+    <legend class="campo__etiqueta">¿Por dónde te confirmamos el pedido?<span class="campo__req" aria-hidden="true"> *</span></legend>
+    <div class="fichas"><label class="ficha-op"><input type="radio" name="ck-canal" value="Por WhatsApp" data-clave="whatsapp" required aria-describedby="err-ck-canal"><span>Por WhatsApp</span></label><label class="ficha-op"><input type="radio" name="ck-canal" value="Por mail" data-clave="mail" aria-describedby="err-ck-canal"><span>Por mail</span></label></div>
+  </fieldset>
+  <p class="campo__error" id="err-ck-canal" aria-live="polite"></p>
+</div>
+            </fieldset>
             <div class="campo" data-rotulo="Comentarios">
               <label for="ck-comentarios">Comentarios <span class="campo__opc">(opcional)</span></label>
               <textarea class="entrada" id="ck-comentarios" name="ck-comentarios" rows="3" maxlength="400" placeholder="Horario para la entrega, medidas del vano, lo que necesites aclarar" aria-describedby="contador-ck err-ck-comentarios"></textarea>
@@ -151,22 +178,10 @@
               <p class="campo__error" id="err-ck-comentarios" aria-live="polite"></p>
             </div>
             <div class="form__acciones">
-              <button class="boton" type="submit"><span class="girando" aria-hidden="true"></span><span class="boton__texto">Confirmar pedido</span></button>
+              <button class="boton" type="submit"><span class="girando" aria-hidden="true"></span><span class="boton__texto" data-texto-enviar>Enviar pedido</span></button>
               <p class="form__nota">No pagás nada en la web. Te escribimos para confirmar disponibilidad, plazo y forma de pago.</p>
             </div>
           </form>
-          <div class="enviado" id="enviado-checkout" hidden tabindex="-1">
-            <span class="enviado__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h2>¡Listo! Recibimos tu pedido</h2>
-            <p>Te escribimos por WhatsApp o mail para confirmarlo. <strong>En este prototipo el envío es simulado:</strong> para mandarlo ahora, usá uno de estos botones.</p>
-            <div class="enviado__acciones">
-              <a class="boton boton--wa" href="https://wa.me/" data-enviado-wa target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Enviar por WhatsApp</span></a>
-              <a class="boton boton--borde" href="mailto:" data-enviado-mail>Enviar por mail</a>
-              <a class="boton boton--borde" href="index.html">Volver al inicio</a>
-            </div>
-            <p class="campo__ayuda">Esto es lo que va en el mensaje:</p>
-            <div class="enviado__detalle"></div>
-          </div>
         </div>
         <aside class="resumen-pedido" aria-labelledby="t-resumen">
           <div class="resumen-pedido__cabeza">

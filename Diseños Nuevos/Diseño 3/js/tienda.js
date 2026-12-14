@@ -1,56 +1,7 @@
-/* Tiendas de Modulares y placares y de Massone Home:
-   - cada tarjeta deja elegir medida y color a la vista, actualiza el precio y agrega al carrito;
-   - filtros (tipo, ambiente, medida) y orden por precio.
-   Sin JS, cada tarjeta lleva a la página del producto. */
+/* Tiendas de Modulares y placares y de Massone Home: filtros (tipo, ambiente, medida)
+   y orden por precio. Cada tarjeta es un enlace a la página del mueble, donde se elige todo. */
 (function () {
   'use strict';
-  var DATOS = window.MassoneProductos;
-
-  function pesos(v) { return '$\u00a0' + Math.round(v).toLocaleString('es-AR'); }
-
-  /* — Tarjetas — */
-  document.querySelectorAll('form[data-elegir]').forEach(function (form) {
-    var tarjeta = form.closest('.producto');
-    var precio = tarjeta.querySelector('[data-precio]');
-    var por = tarjeta.querySelector('[data-por]');
-    var nombreColor = form.querySelector('[data-color-nombre]');
-    var boton = form.querySelector('.elegir__agregar');
-    var texto = boton.querySelector('.boton__texto');
-    var prod = DATOS && DATOS.productos[form.getAttribute('data-elegir')];
-
-    function actualizar() {
-      var m = form.querySelector('input[name="medida"]:checked');
-      var c = form.querySelector('input[name="color"]:checked');
-      if (m) {
-        precio.textContent = pesos(Number(m.getAttribute('data-precio')));
-        por.textContent = /^hasta/.test(m.value) ? 'vano ' + m.value + ' cm' : m.value + ' cm';
-      }
-      if (c) nombreColor.textContent = c.value;
-    }
-    form.addEventListener('change', actualizar);
-    actualizar();
-
-    var reloj;
-    form.addEventListener('submit', function (e) {
-      if (!window.MassoneCarrito || !prod) return;   // sin carrito: va a la página del producto
-      e.preventDefault();
-      window.MassoneCarrito.agregar({
-        p: form.getAttribute('data-elegir'),
-        medida: form.querySelector('input[name="medida"]:checked').value,
-        color: form.querySelector('input[name="color"]:checked').value,
-        frente: "",
-        cantidad: 1
-      });
-      boton.setAttribute('data-agregado', '');
-      texto.textContent = 'Agregado';
-      window.clearTimeout(reloj);
-      reloj = window.setTimeout(function () {
-        boton.removeAttribute('data-agregado');
-        texto.textContent = 'Agregar al carrito';
-      }, 1800);
-    });
-  });
-
   /* — Filtros y orden — */
   document.querySelectorAll('[data-tienda]').forEach(function (tienda) {
     var grilla = tienda.querySelector('[data-grilla]');
@@ -106,8 +57,7 @@
         aplicar();
       });
     });
-    if (ordenar) ordenar.addEventListener('change', function () {
-      var orden = ordenar.value;
+    function ordenarPor(orden) {
       var lista = original.slice();
       if (orden !== 'destacados') {
         lista.sort(function (a, b) {
@@ -116,7 +66,22 @@
         });
       }
       lista.forEach(function (t) { grilla.appendChild(t); });
-    });
+    }
+    if (ordenar && window.MassoneDesplegable) {
+      /* El orden usa el mismo desplegable propio que la página del mueble */
+      var etiqueta = ordenar.closest('.ordenar');
+      var d = window.MassoneDesplegable.crear({
+        id: ordenar.id + '-propio',
+        rotulo: 'Ordenar',
+        opciones: Array.prototype.map.call(ordenar.options, function (o) { return { valor: o.value, texto: o.textContent }; }),
+        valor: ordenar.value,
+        alCambiar: ordenarPor
+      });
+      d.el.classList.add('desplegable--linea');
+      etiqueta.replaceWith(d.el);
+    } else if (ordenar) {
+      ordenar.addEventListener('change', function () { ordenarPor(ordenar.value); });
+    }
     aplicar();
   });
 })();

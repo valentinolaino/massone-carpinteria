@@ -214,7 +214,7 @@
           enviado.focus();
         }
         if (carrito) {
-          form.dispatchEvent(new CustomEvent('pedido-enviado'));
+          form.dispatchEvent(new CustomEvent('pedido-enviado', { detail: { texto: texto } }));
           window.MassoneCarrito.vaciar();
         }
       }, 1200);
