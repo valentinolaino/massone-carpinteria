@@ -26,7 +26,7 @@
   /* — Pestaña de índice de cada línea (como los cantos de color de un catálogo) — */
   --linea-edificios: var(--azul);
   --linea-empresarial: var(--azul-500);
-  --linea-modulares: var(--dorado);
+  --linea-modulo: var(--dorado);
   --linea-home: #CDAE63;
 
   /* — Superficies — */

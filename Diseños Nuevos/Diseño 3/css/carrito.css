@@ -188,7 +188,7 @@
   white-space: nowrap;
 }
 .etiqueta-linea::before { content: ""; width: 4px; height: 14px; border-radius: 1px; background: var(--canto-color, var(--azul)); }
-.etiqueta-linea--modulares { --canto-color: var(--linea-modulares); }
+.etiqueta-linea--modulo { --canto-color: var(--linea-modulo); }
 .etiqueta-linea--home { --canto-color: var(--linea-home); }
 
 /* — Cantidad: menos / número / más — */

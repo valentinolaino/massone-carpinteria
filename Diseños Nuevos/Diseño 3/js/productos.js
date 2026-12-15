@@ -1,11 +1,11 @@
-/* Productos de Modulares y placares y de Massone Home.
+/* Productos de Massone Módulo y de Massone Home.
    PRECIOS DE EJEMPLO, en pesos, por medida: los pidió el equipo para ver el sitio con precios.
    Se reemplazan por la lista real de Massone. */
 window.MassoneProductos = {
   "lineas": {
-    "modulares": {
-      "nombre": "Modulares y placares",
-      "pagina": "modulares.html"
+    "modulo": {
+      "nombre": "Massone Módulo",
+      "pagina": "massone-modulo.html"
     },
     "home": {
       "nombre": "Massone Home",
@@ -40,8 +40,8 @@ window.MassoneProductos = {
     }
   ],
   "productos": {
-    "modulares-bajo-mesada": {
-      "linea": "modulares",
+    "modulo-bajo-mesada": {
+      "linea": "modulo",
       "cat": "Cocina",
       "nombre": "Módulo bajo mesada",
       "foto": "modulos-bajos",
@@ -70,8 +70,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Medida",
       "alt": "Cocina con módulos bajos e isla"
     },
-    "modulares-alacena": {
-      "linea": "modulares",
+    "modulo-alacena": {
+      "linea": "modulo",
       "cat": "Cocina",
       "nombre": "Módulo alacena",
       "foto": "modulos-aereos",
@@ -96,8 +96,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Medida",
       "alt": "Alacenas blancas sobre la mesada"
     },
-    "modulares-columna": {
-      "linea": "modulares",
+    "modulo-columna": {
+      "linea": "modulo",
       "cat": "Cocina",
       "nombre": "Módulo columna",
       "foto": "modulo-columna",
@@ -120,8 +120,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Medida",
       "alt": "Módulos columna de piso a techo"
     },
-    "modulares-curvo": {
-      "linea": "modulares",
+    "modulo-curvo": {
+      "linea": "modulo",
       "cat": "Cocina",
       "nombre": "Módulo curvo",
       "foto": "canto-curvo",
@@ -150,8 +150,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Medida",
       "alt": "Mueble de cocina con esquinas curvas"
     },
-    "modulares-placar-estandar": {
-      "linea": "modulares",
+    "modulo-placar-estandar": {
+      "linea": "modulo",
       "cat": "Placares",
       "nombre": "Placar estándar",
       "foto": "placar-dormitorio",
@@ -177,8 +177,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Medida",
       "alt": "Placar blanco abierto con barral, estantes y cajones"
     },
-    "modulares-placar-vano": {
-      "linea": "modulares",
+    "modulo-placar-vano": {
+      "linea": "modulo",
       "cat": "Placares",
       "nombre": "Placar a medida de tu vano",
       "foto": "placar-pared",
@@ -204,8 +204,8 @@ window.MassoneProductos = {
       "etiquetaMedida": "Ancho del vano",
       "alt": "Placar de pared a pared con puertas corredizas"
     },
-    "modulares-guardado": {
-      "linea": "modulares",
+    "modulo-guardado": {
+      "linea": "modulo",
       "cat": "Guardado",
       "nombre": "Módulo de guardado",
       "foto": "modulos-dormitorio",

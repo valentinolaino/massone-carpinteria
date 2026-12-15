@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Secciones · Edificios, Empresarial, Modulares y placares, Massone Home,
+   Secciones · Edificios, Empresarial, Massone Módulo, Massone Home,
    Realizar cotización y Cotización personalizada.
 
    Regla del catálogo: la foto va a escuadra arriba y el texto debajo, sobre
@@ -242,7 +242,7 @@ a.tarjeta:focus-visible, .tarjeta-foto:focus-visible, .obra:focus-visible { outl
 .lineas .tarjeta { border-top: var(--canto) solid var(--canto-color, var(--azul)); padding-top: var(--e-4); }
 .lineas .tarjeta:nth-child(1) { --canto-color: var(--linea-edificios); }
 .lineas .tarjeta:nth-child(2) { --canto-color: var(--linea-empresarial); }
-.lineas .tarjeta:nth-child(3) { --canto-color: var(--linea-modulares); }
+.lineas .tarjeta:nth-child(3) { --canto-color: var(--linea-modulo); }
 .lineas .tarjeta:nth-child(4) { --canto-color: var(--linea-home); }
 .lineas .tarjeta__foto { aspect-ratio: 4 / 3; }
 .linea__dl { display: grid; gap: var(--e-3); margin: var(--e-2) 0 0; font-size: var(--fs-chico); }

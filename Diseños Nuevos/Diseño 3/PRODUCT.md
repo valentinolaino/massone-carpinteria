@@ -20,7 +20,7 @@ Prototipo estático en HTML, CSS y JavaScript nativo, sin build ni dependencias.
 
 ## Product Purpose
 
-Sitio de presentación y pedidos de Carpintería Massone. Modulares y placares y Massone Home funcionan como una tienda: se elige medida y color en cada mueble, se suma al carrito y se completa un checkout con los datos de contacto y entrega. No cobra: el pedido termina en WhatsApp o mail con quién pide, qué eligió y el precio. Edificios y Empresarial siguen siendo pedidos de cotización con planos. Éxito: pedidos completos y cotizaciones de obra con planos.
+Sitio de presentación y pedidos de Carpintería Massone. Massone Módulo y Massone Home funcionan como una tienda: se elige medida y color en cada mueble, se suma al carrito y se completa un checkout con los datos de contacto y entrega. No cobra: el pedido termina en WhatsApp o mail con quién pide, qué eligió y el precio. Edificios y Empresarial siguen siendo pedidos de cotización con planos. Éxito: pedidos completos y cotizaciones de obra con planos.
 
 ## Positioning
 
@@ -28,9 +28,9 @@ Carpintería mecánica semiindustrial con taller propio: cada mueble se programa
 
 ## Operating Context
 
-- Secciones: Edificios (nombre a confirmar; propuesta «Massone Edificios»), Empresarial, Modulares y placares, Massone Home, y una quinta entrada en segundo plano: Cotización personalizada.
-- Tiendas de Modulares y placares y de Massone Home con filtro, orden por precio y medida y color elegibles en cada tarjeta; página de producto con galería y cantidad; carrito único para las dos líneas (cada ítem lleva la etiqueta de su línea) y checkout.
-- Formularios distintos por línea: plano obligatorio en Edificios, Empresarial y Personalizada; particular / profesional en Modulares y Home.
+- Secciones: Edificios (nombre a confirmar; propuesta «Massone Edificios»), Empresarial, Massone Módulo, Massone Home, y una quinta entrada en segundo plano: Cotización personalizada.
+- Tiendas de Massone Módulo y de Massone Home con filtro, orden por precio y medida y color elegibles en cada tarjeta; página de producto con galería y cantidad; carrito único para las dos líneas (cada ítem lleva la etiqueta de su línea) y checkout.
+- Formularios distintos por línea: plano obligatorio en Edificios, Empresarial y Personalizada; particular / profesional en Massone Módulo y Home.
 
 ## Capabilities and Constraints
 

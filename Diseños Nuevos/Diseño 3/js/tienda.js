@@ -1,4 +1,4 @@
-/* Tiendas de Modulares y placares y de Massone Home: filtros (tipo, ambiente, medida)
+/* Tiendas de Massone Módulo y de Massone Home: filtros (tipo, ambiente, medida)
    y orden por precio. Cada tarjeta es un enlace a la página del mueble, donde se elige todo. */
 (function () {
   'use strict';

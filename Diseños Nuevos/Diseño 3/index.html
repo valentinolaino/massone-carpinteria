@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=6a00603b">
+<link rel="stylesheet" href="css/tokens.css?v=e0db2b9f">
 <link rel="stylesheet" href="css/base.css?v=0137fb27">
-<link rel="stylesheet" href="css/cabecera.css?v=78354e04">
-<link rel="stylesheet" href="css/carrito.css?v=ba701bcc">
-<link rel="stylesheet" href="css/inicio.css?v=6dd1a73d">
+<link rel="stylesheet" href="css/cabecera.css?v=f88df970">
+<link rel="stylesheet" href="css/carrito.css?v=44dedbaf">
+<link rel="stylesheet" href="css/inicio.css?v=0e09796c">
 <link rel="stylesheet" href="css/movimiento.css?v=a56c263c">
 <script src="js/activar.js?v=becdc57c"></script>
 </head>
@@ -28,7 +28,7 @@
       <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
     </a>
     <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
-      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="massone-modulo.html">Massone Módulo</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
       <div class="cab__extra">
         <a class="boton" href="cotizacion.html">Realizar cotización</a>
         <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
@@ -71,12 +71,12 @@
           </span>
         </span>
       </a>
-      <a class="separador" href="modulares.html" data-linea="modulares">
+      <a class="separador" href="massone-modulo.html" data-linea="modulo">
         <span class="separador__pestana">Para particulares<span class="separador__mas"> y profesionales</span></span>
         <span class="separador__hoja">
           <span class="separador__foto"><img src="assets/img/fotos/modulo-columna-1400.jpg" srcset="assets/img/fotos/modulo-columna-720.jpg 720w, assets/img/fotos/modulo-columna-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 25vw" width="720" height="1080" alt="" decoding="async" fetchpriority="high" data-alternativas="modulo-columna modulos-bajos placar-dormitorio"></span>
           <span class="separador__texto">
-            <span class="separador__titulo">Modulares y placares</span>
+            <span class="separador__titulo">Massone Módulo</span>
             <span class="separador__desc">Módulos de 60 a 180 cm y placares a medida, con precio y carrito.</span>
             <span class="separador__ir"><span>Entrar</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </span>
@@ -132,61 +132,77 @@
     </div>
   </section>
 
-  <section class="seccion seccion--suave" aria-labelledby="t-proceso">
-    <div class="envoltura">
-      <div class="cabeza-seccion cabeza-seccion--doble">
-        <h2 id="t-proceso" class="titulo-1">Del plano a la entrega, en siete pasos.</h2>
-        <p class="bajada">Con constructoras arrancamos siempre por el plano. Cada paso tiene su foto a medida que bajás.</p>
-      </div>
-      <div class="proceso">
-        <ol class="proceso__lista">
-        <li class="paso" data-paso="1">
-          <span class="paso__num" aria-hidden="true">01</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 1: </span>Plano</h3><p>Nos mandás el plano o la idea con medidas. En obras y empresas, el plano es el punto de partida.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/plano-1400.jpg" srcset="assets/img/fotos/plano-720.jpg 720w, assets/img/fotos/plano-1400.jpg 1400w" sizes="90vw" width="720" height="480" alt="Lápiz sobre un plano con cotas (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="2">
-          <span class="paso__num" aria-hidden="true">02</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 2: </span>Cotización</h3><p>Cotizamos sobre el plano. En Modulares y en Massone Home ya ves el precio en la web.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/cotizacion-1400.jpg" srcset="assets/img/fotos/cotizacion-720.jpg 720w, assets/img/fotos/cotizacion-1400.jpg 1400w" sizes="90vw" width="720" height="480" alt="Persona anotando medidas sobre una hoja en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="3">
-          <span class="paso__num" aria-hidden="true">03</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 3: </span>Relevamiento</h3><p>Medimos en la obra o en tu casa para confirmar cada medida antes de fabricar.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/relevamiento-1400.jpg" srcset="assets/img/fotos/relevamiento-720.jpg 720w, assets/img/fotos/relevamiento-1400.jpg 1400w" sizes="90vw" width="720" height="540" alt="Cinta métrica (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="4">
-          <span class="paso__num" aria-hidden="true">04</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 4: </span>Programado</h3><p>Dibujamos cada mueble con sus piezas y lo programamos para el centro de trabajo.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/diseno-pantalla-1400.jpg" srcset="assets/img/fotos/diseno-pantalla-720.jpg 720w, assets/img/fotos/diseno-pantalla-1400.jpg 1400w" sizes="90vw" width="720" height="960" alt="Escritorio de diseño con dos monitores (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="5">
-          <span class="paso__num" aria-hidden="true">05</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 5: </span>Corte</h3><p>La CNC corta cada pieza de placas de 183 × 260 cm, con la medida exacta del programa.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/cnc-placa-1400.jpg" srcset="assets/img/fotos/cnc-placa-720.jpg 720w, assets/img/fotos/cnc-placa-1400.jpg 1400w" sizes="90vw" width="720" height="480" alt="Router CNC cortando una placa (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="6">
-          <span class="paso__num" aria-hidden="true">06</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 6: </span>Armado</h3><p>Canteamos y armamos en el taller. Los modulares y los placares también pueden salir desarmados.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/armado-1400.jpg" srcset="assets/img/fotos/armado-720.jpg 720w, assets/img/fotos/armado-1400.jpg 1400w" sizes="90vw" width="720" height="1018" alt="Carpintero uniendo piezas de placa en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="paso" data-paso="7">
-          <span class="paso__num" aria-hidden="true">07</span>
-          <div class="paso__texto"><h3><span class="visualmente-oculto">Paso 7: </span>Entrega</h3><p>Te lo entregamos armado, desarmado o colocado en obra: elegís con o sin colocación.</p></div>
-          <figure class="foto paso__foto"><img src="assets/img/fotos/entrega-1400.jpg" srcset="assets/img/fotos/entrega-720.jpg 720w, assets/img/fotos/entrega-1400.jpg 1400w" sizes="90vw" width="720" height="720" alt="Persona llevando un mueble desde un camión (foto de ejemplo)" loading="lazy" decoding="async"></figure>
-        </li>
-        </ol>
-        <div class="proceso__visor" aria-hidden="true">
-          <div class="visor">
-          <figure class="foto visor__foto" data-paso="1"><img src="assets/img/fotos/plano-1400.jpg" srcset="assets/img/fotos/plano-720.jpg 720w, assets/img/fotos/plano-1400.jpg 1400w" sizes="40vw" width="720" height="480" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="2"><img src="assets/img/fotos/cotizacion-1400.jpg" srcset="assets/img/fotos/cotizacion-720.jpg 720w, assets/img/fotos/cotizacion-1400.jpg 1400w" sizes="40vw" width="720" height="480" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="3"><img src="assets/img/fotos/relevamiento-1400.jpg" srcset="assets/img/fotos/relevamiento-720.jpg 720w, assets/img/fotos/relevamiento-1400.jpg 1400w" sizes="40vw" width="720" height="540" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="4"><img src="assets/img/fotos/diseno-pantalla-1400.jpg" srcset="assets/img/fotos/diseno-pantalla-720.jpg 720w, assets/img/fotos/diseno-pantalla-1400.jpg 1400w" sizes="40vw" width="720" height="960" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="5"><img src="assets/img/fotos/cnc-placa-1400.jpg" srcset="assets/img/fotos/cnc-placa-720.jpg 720w, assets/img/fotos/cnc-placa-1400.jpg 1400w" sizes="40vw" width="720" height="480" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="6"><img src="assets/img/fotos/armado-1400.jpg" srcset="assets/img/fotos/armado-720.jpg 720w, assets/img/fotos/armado-1400.jpg 1400w" sizes="40vw" width="720" height="1018" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="foto visor__foto" data-paso="7"><img src="assets/img/fotos/entrega-1400.jpg" srcset="assets/img/fotos/entrega-720.jpg 720w, assets/img/fotos/entrega-1400.jpg 1400w" sizes="40vw" width="720" height="720" alt="" loading="lazy" decoding="async"></figure>
-          </div>
+  <section class="pasos" aria-labelledby="t-proceso" data-pasos>
+    <div class="pasos__pista">
+      <div class="pasos__escena">
+        <div class="envoltura pasos__cabeza">
+          <h2 id="t-proceso" class="titulo-2">Del plano a la entrega, en siete pasos.</h2>
+          <p class="pasos__bajada">Con constructoras arrancamos siempre por el plano.</p>
         </div>
+        <div class="pasos__ventana">
+          <ol class="envoltura pasos__lista" data-pasos-lista>
+          <li class="paso" data-paso="1">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/plano-1400.jpg" srcset="assets/img/fotos/plano-720.jpg 720w, assets/img/fotos/plano-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="480" alt="Lápiz sobre un plano con cotas (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">01</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 1 de 7: </span>Plano</h3>
+              <p class="paso__desc">Nos mandás el plano o la idea con medidas. En obras y empresas, el plano es el punto de partida.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="2">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/cotizacion-1400.jpg" srcset="assets/img/fotos/cotizacion-720.jpg 720w, assets/img/fotos/cotizacion-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="480" alt="Persona anotando medidas sobre una hoja en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">02</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 2 de 7: </span>Cotización</h3>
+              <p class="paso__desc">Cotizamos sobre el plano. En Massone Módulo y en Massone Home ya ves el precio en la web.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="3">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/relevamiento-1400.jpg" srcset="assets/img/fotos/relevamiento-720.jpg 720w, assets/img/fotos/relevamiento-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="540" alt="Cinta métrica (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">03</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 3 de 7: </span>Relevamiento</h3>
+              <p class="paso__desc">Medimos en la obra o en tu casa para confirmar cada medida antes de fabricar.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="4">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/diseno-pantalla-1400.jpg" srcset="assets/img/fotos/diseno-pantalla-720.jpg 720w, assets/img/fotos/diseno-pantalla-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="960" alt="Escritorio de diseño con dos monitores (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">04</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 4 de 7: </span>Programado</h3>
+              <p class="paso__desc">Dibujamos cada mueble con sus piezas y lo programamos para el centro de trabajo.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="5">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/cnc-placa-1400.jpg" srcset="assets/img/fotos/cnc-placa-720.jpg 720w, assets/img/fotos/cnc-placa-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="480" alt="Router CNC cortando una placa (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">05</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 5 de 7: </span>Corte</h3>
+              <p class="paso__desc">La CNC corta cada pieza de placas de 183 × 260 cm, con la medida exacta del programa.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="6">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/armado-1400.jpg" srcset="assets/img/fotos/armado-720.jpg 720w, assets/img/fotos/armado-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="1018" alt="Carpintero uniendo piezas de placa en el taller (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">06</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 6 de 7: </span>Armado</h3>
+              <p class="paso__desc">Canteamos y armamos en el taller. Los muebles de Massone Módulo también pueden salir desarmados.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="7">
+            <figure class="foto paso__foto"><img src="assets/img/fotos/entrega-1400.jpg" srcset="assets/img/fotos/entrega-720.jpg 720w, assets/img/fotos/entrega-1400.jpg 1400w" sizes="(max-width: 760px) 86vw, 50vw" width="720" height="720" alt="Persona llevando un mueble desde un camión (foto de ejemplo)" loading="lazy" decoding="async"></figure>
+            <div class="paso__texto">
+              <span class="paso__num" aria-hidden="true">07</span>
+              <h3 class="paso__titulo"><span class="visualmente-oculto">Paso 7 de 7: </span>Entrega</h3>
+              <p class="paso__desc">Te lo entregamos armado, desarmado o colocado en obra: elegís con o sin colocación.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+        <nav class="envoltura pasos__nav" aria-label="Ir a un paso" hidden>
+          <ol class="pasos__botones"><li><button type="button" class="pasos__ir" data-ir-paso="0"><span class="pasos__ir-num" aria-hidden="true">1</span><span class="pasos__ir-nombre">Plano</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="1"><span class="pasos__ir-num" aria-hidden="true">2</span><span class="pasos__ir-nombre">Cotización</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="2"><span class="pasos__ir-num" aria-hidden="true">3</span><span class="pasos__ir-nombre">Relevamiento</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="3"><span class="pasos__ir-num" aria-hidden="true">4</span><span class="pasos__ir-nombre">Programado</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="4"><span class="pasos__ir-num" aria-hidden="true">5</span><span class="pasos__ir-nombre">Corte</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="5"><span class="pasos__ir-num" aria-hidden="true">6</span><span class="pasos__ir-nombre">Armado</span></button></li><li><button type="button" class="pasos__ir" data-ir-paso="6"><span class="pasos__ir-num" aria-hidden="true">7</span><span class="pasos__ir-nombre">Entrega</span></button></li></ol>
+          <div class="pasos__barra" aria-hidden="true"><span data-pasos-barra></span></div>
+        </nav>
       </div>
     </div>
   </section>
@@ -194,7 +210,7 @@
   <section class="seccion" aria-labelledby="t-faq">
     <div class="envoltura faq__grilla">
       <h2 id="t-faq" class="titulo-1">Lo que más nos preguntan.</h2>
-      <div class="faq"><details><summary>¿Puedo comprar sin colocación?</summary><div><p>Sí. Todo se puede pedir con colocación o sin colocar. Los modulares y los placares se entregan desarmados, listos para armar. En obras definimos con cada constructora qué conviene.</p></div></details><details><summary>¿Cuánto tarda un pedido?</summary><div><p>El plazo de entrega promedio es de unos 20 días desde el relevamiento <span class="a-confirmar">[cifra a confirmar]</span>. En edificios no hay plazo fijo: depende del tamaño de la obra y de las etapas, y lo acordamos con cada obra.</p></div></details><details><summary>¿Qué tengo que mandar para cotizar una obra?</summary><div><p>El plano en PDF, que es obligatorio. Pueden ser varios archivos: planta, cortes y detalles. Con eso cotizamos y después hacemos el relevamiento.</p></div></details><details><summary>¿Se paga en la web?</summary><div><p>No. El sitio no cobra ni pide datos bancarios. Armás tu pedido, nos llega por WhatsApp o mail con lo que elegiste y el precio, y lo confirmamos con vos.</p></div></details><details><summary>¿Hacen muebles de madera maciza, mesas ratonas o sillas?</summary><div><p>No: trabajamos con placa y centro de trabajo. Mesas ratonas, sillas y madera maciza quedan fuera del catálogo. Los laqueados y lustrados a medida son una línea aparte <span class="a-confirmar">[cómo se consultan, a confirmar]</span>.</p></div></details><details><summary>¿En qué zonas trabajan?</summary><div><p>En todas las zonas. Para obras fuera de la Ciudad de Buenos Aires coordinamos la entrega y la colocación con cada caso.</p></div></details></div>
+      <div class="faq"><details><summary>¿Puedo comprar sin colocación?</summary><div><p>Sí. Todo se puede pedir con colocación o sin colocar. Los muebles de Massone Módulo se entregan desarmados, listos para armar. En obras definimos con cada constructora qué conviene.</p></div></details><details><summary>¿Cuánto tarda un pedido?</summary><div><p>El plazo de entrega promedio es de unos 20 días desde el relevamiento <span class="a-confirmar">[cifra a confirmar]</span>. En edificios no hay plazo fijo: depende del tamaño de la obra y de las etapas, y lo acordamos con cada obra.</p></div></details><details><summary>¿Qué tengo que mandar para cotizar una obra?</summary><div><p>El plano en PDF, que es obligatorio. Pueden ser varios archivos: planta, cortes y detalles. Con eso cotizamos y después hacemos el relevamiento.</p></div></details><details><summary>¿Se paga en la web?</summary><div><p>No. El sitio no cobra ni pide datos bancarios. Armás tu pedido, nos llega por WhatsApp o mail con lo que elegiste y el precio, y lo confirmamos con vos.</p></div></details><details><summary>¿Hacen muebles de madera maciza, mesas ratonas o sillas?</summary><div><p>No: trabajamos con placa y centro de trabajo. Mesas ratonas, sillas y madera maciza quedan fuera del catálogo. Los laqueados y lustrados a medida son una línea aparte <span class="a-confirmar">[cómo se consultan, a confirmar]</span>.</p></div></details><details><summary>¿En qué zonas trabajan?</summary><div><p>En todas las zonas. Para obras fuera de la Ciudad de Buenos Aires coordinamos la entrega y la colocación con cada caso.</p></div></details></div>
     </div>
   </section>
 
@@ -245,10 +261,11 @@
 
 <script src="js/contacto.js?v=43b80734" defer></script>
 <script src="js/menu.js?v=21701b07" defer></script>
-<script src="js/productos.js?v=7643d0ca" defer></script>
-<script src="js/carrito.js?v=ca4d7dcb" defer></script>
+<script src="js/productos.js?v=449b9837" defer></script>
+<script src="js/carrito.js?v=73aa58b2" defer></script>
 <script src="js/ir-a.js?v=e9d98366" defer></script>
-<script src="js/aparecer.js?v=186bc088" defer></script>
+<script src="js/aparecer.js?v=1f674ea5" defer></script>
 <script src="js/foto-azar.js?v=4491c399" defer></script>
+<script src="js/pasos.js?v=c03409b5" defer></script>
 </body>
 </html>

@@ -199,7 +199,7 @@ body[data-linea]::after {
 }
 body[data-linea="edificios"] { --indice: 0; --canto-color: var(--linea-edificios); }
 body[data-linea="empresarial"] { --indice: 1; --canto-color: var(--linea-empresarial); }
-body[data-linea="modulares"] { --indice: 2; --canto-color: var(--linea-modulares); }
+body[data-linea="modulo"] { --indice: 2; --canto-color: var(--linea-modulo); }
 body[data-linea="home"] { --indice: 3; --canto-color: var(--linea-home); }
 @media (max-width: 760px) { body[data-linea]::after { display: none; } }
 

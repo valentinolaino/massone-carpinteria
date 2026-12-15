@@ -14,13 +14,13 @@ Un catálogo técnico de muebles bien impreso, al estilo de los catálogos de he
 | Hoja | `--hoja` | `#F5F6F9` | Secciones alternas, caja de precio, pie |
 | Azul del logo | `--azul` | `#1E3152` | Títulos, botón principal, foco |
 | Azul bloque | `--azul-900` | `#121D31` | Solo dos bloques: el taller (inicio) y «Otros» (Home) |
-| Dorado del logo | `--dorado` | `#B08D38` | Reglas, cotas, filetes, pestaña de Modulares; nunca texto chico |
+| Dorado del logo | `--dorado` | `#B08D38` | Reglas, cotas, filetes, pestaña de Massone Módulo; nunca texto chico |
 | Dorado texto | `--dorado-texto` | `#765B1A` | Marcas «a confirmar» y «propuesta» (6.3:1) |
 | Texto | `--texto` | `#151F35` | 16.5:1 sobre blanco |
 | Texto suave | `--texto-suave` | `#4D5874` | 7.1:1 sobre blanco |
 | Filete | `--linea` / `--linea-fuerte` | `#DFE3EA` / `#B6BFCD` | Separadores y bordes de control |
 
-Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dorado`, Home `#CDAE63`.
+Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Massone Módulo `--dorado`, Home `#CDAE63`.
 
 ## Tipografía
 
@@ -35,7 +35,7 @@ Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dor
 - La foto va arriba y el texto debajo, sobre blanco, con un epígrafe sobre un filete (`.epigrafe`): nunca texto encima de una foto con velo.
 - Medidas estándar en **casillas fijas** (`.celdas`): siempre 60 · 90 · 120 · 180; la que falta queda rayada.
 - Fichas técnicas como tabla rótulo / valor (`.datos`).
-- Portada de sección = apertura de capítulo: ruta, título grande y bajada a la izquierda; a la derecha una lámina de foto con epígrafe, o un bloque propio (la diferencia modular / placar en Modulares, los 3 pasos en Home).
+- Portada de sección = apertura de capítulo: ruta, título grande y bajada a la izquierda; a la derecha una lámina de foto con epígrafe, o un bloque propio (la diferencia modular / placar en Massone Módulo, los 3 pasos en Home).
 - Los números solo aparecen donde hay una secuencia: el proceso de 7 pasos, plano → cotización → relevamiento y cómo se pide en Home.
 
 ## Componentes clave
@@ -49,7 +49,7 @@ Pestañas de línea: Edificios `--azul`, Empresarial `#4A6390`, Modulares `--dor
 - **Lámina de unidad** (Edificios, `.unidad__item`): foto arriba y panel azul pegado; el nombre en blanco a 28–36 px y cada componente en su renglón, blanco sobre azul, con tilde dorada.
 - **Pedido confirmado** (`.confirmado`): aviso verde a la izquierda (tilde, título, por dónde te escribimos, comprobante enviado al mail, acciones) y el detalle del pedido a la derecha (muebles, entrega y total). En celular, uno debajo del otro.
 - **Desplegable** (`.desplegable`): botón de 52 px con rótulo arriba, lista blanca con sombra, opciones de 48 px con tilde en la elegida, diferencia de precio a la derecha y opciones no disponibles tachadas con el motivo. Patrón combobox de WAI-ARIA.
-- **Filtros**: pastillas con `aria-pressed` en Modulares; columna lateral con casillas en Home (en celular, filas de pastillas que se deslizan).
+- **Filtros**: pastillas con `aria-pressed` en Massone Módulo; columna lateral con casillas en Home (en celular, filas de pastillas que se deslizan).
 - **Carrito** (`dialog.carrito`): panel lateral derecho; cada ítem con foto, etiqueta de línea (`.etiqueta-linea`, con el canto de color de la línea), medida · color, cantidad y precio.
 - **Checkout**: pasos Carrito → Tus datos → Confirmación, formulario a la izquierda y resumen del pedido pegajoso a la derecha.
 - **Empresarial** (`.servicio`): una fila por trabajo, foto grande y texto alternados, con su botón «Cotizar…».
@@ -61,7 +61,7 @@ Curvas: `--ease-salida` `cubic-bezier(.23,1,.32,1)` para respuestas y `--ease-ca
 1. Un solo momento armado: la entrada del inicio (los cuatro separadores suben 36 px a su lugar, escalonados 0/60/110/150 ms, sin partir de opacidad cero).
 2. Fotos que asoman al bajar con un recorte de 14 % que se abre (`clip-path`).
 3. Regla del plazo que marca 20/30 al aparecer.
-4. Proceso: el visor fijo cambia por fundido a la foto del paso actual.
+4. Siete pasos: la sección se fija y el scroll hace girar un carrusel horizontal, un paso por tramo (440 ms, `--ease-cajon`); la barra dorada sigue el scroll. Con movimiento reducido es una lista.
 5. Carrito: entra desde la derecha en 400 ms con `--ease-cajon` y sale en 260 ms; el número de la cabecera late una vez al agregar; el botón confirma «Agregado» en verde durante 1,8 s.
 6. «Cotizar»: desplazamiento hasta el formulario con `cubic-bezier(.77,0,.175,1)`, de 450 a 950 ms según la distancia; se corta si la persona usa la rueda, el dedo o el teclado.
 

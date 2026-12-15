@@ -57,7 +57,7 @@
 }
 .separador[data-linea="edificios"] { --canto-color: var(--linea-edificios); --tinta: #fff; --tinta-suave: var(--texto-invertido-suave); }
 .separador[data-linea="empresarial"] { --canto-color: var(--linea-empresarial); --tinta: #fff; --tinta-suave: #E1E7F1; }
-.separador[data-linea="modulares"] { --canto-color: var(--linea-modulares); --tinta: var(--azul-900); --tinta-suave: #2A2412; }
+.separador[data-linea="modulo"] { --canto-color: var(--linea-modulo); --tinta: var(--azul-900); --tinta-suave: #2A2412; }
 .separador[data-linea="home"] { --canto-color: var(--linea-home); --tinta: var(--azul-900); --tinta-suave: #3A3018; }
 
 .separador__pestana {
@@ -229,50 +229,142 @@
 .plazo__obras { padding-top: var(--e-4); border-top: 1px solid var(--linea); color: var(--texto-suave); max-width: 56ch; }
 .plazo__obras strong { color: var(--texto); }
 
-/* — Proceso: lista de pasos y, en escritorio, un visor fijo que cambia de foto — */
-.proceso { display: grid; gap: var(--e-7); }
-.proceso__lista { list-style: none; display: grid; }
+/* — Del plano a la entrega: los siete pasos —
+   Base (sin JavaScript o con movimiento reducido): una lista de láminas, foto y texto.
+   Guiado (.pasos--guiado, lo activa pasos.js): la sección se fija en pantalla y el scroll
+   hace girar un carrusel horizontal, un paso por tramo. Cada lámina entra entera, con aire
+   arriba y abajo, también a 1288 × 620. */
+.pasos { background: var(--hoja); border-block: 1px solid var(--linea); }
+.pasos__escena { display: grid; gap: var(--e-6); padding-block: var(--seccion); }
+.pasos__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-6); }
+.pasos__cabeza .titulo-2 { color: var(--azul); max-width: 22ch; text-wrap: balance; }
+.pasos__bajada { color: var(--texto-suave); max-width: 44ch; }
+.pasos__lista { list-style: none; display: grid; gap: var(--e-5); }
 .paso {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  gap: var(--e-2) var(--e-5);
-  padding-block: var(--e-6);
-  border-top: 1px solid var(--linea-fuerte);
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--fondo);
+  box-shadow: 0 1px 2px rgb(18 29 49 / 0.06), 0 8px 24px -12px rgb(18 29 49 / 0.18);
 }
-.paso:last-child { border-bottom: 1px solid var(--linea-fuerte); }
+.paso__foto { aspect-ratio: 16 / 10; border-radius: 0; }
+.paso__foto img { width: 100%; height: 100%; object-fit: cover; }
+.paso__texto {
+  display: grid;
+  align-content: center;
+  gap: var(--e-3);
+  padding: clamp(20px, 3vw, 40px);
+}
 .paso__num {
+  font-family: var(--f-titulo);
+  font-size: clamp(2.75rem, min(6vw, 11svh), 5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dorado);
+}
+.paso__titulo { font-size: var(--fs-2); line-height: 1.05; color: var(--azul); }
+.paso__desc { font-size: var(--fs-lead); line-height: 1.5; color: var(--texto); max-width: 34ch; }
+@media (min-width: 900px) {
+  .paso { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .paso__foto { aspect-ratio: auto; min-height: 320px; }
+}
+
+/* — Modo guiado por el scroll — */
+.pasos--guiado {
+  /* Cada paso ocupa un tramo de scroll; la pista es la escena más seis tramos */
+  --escena: calc(100svh - var(--cab-alto));
+  --tramo: 62svh;
+  border-block: 0;
+}
+.pasos--guiado .pasos__pista { height: calc(var(--escena) + 6 * var(--tramo)); }
+.pasos--guiado .pasos__escena {
+  position: sticky;
+  top: var(--cab-alto);
+  height: var(--escena);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 3svh, 28px);
+  padding-block: clamp(20px, 5svh, 48px) clamp(24px, 6svh, 56px);
+  overflow: hidden;
+}
+.pasos--guiado .pasos__ventana { min-height: 0; overflow: hidden; }
+.pasos--guiado .pasos__lista {
+  display: flex;
+  gap: var(--e-5);
+  height: 100%;
+  transition: transform var(--t-panel) var(--ease-cajon);
+  will-change: transform;
+}
+.pasos--guiado .paso {
+  flex: 0 0 min(84%, 1040px);
+  height: 100%;
+  transition: opacity var(--t-panel) var(--ease-cajon), transform var(--t-panel) var(--ease-cajon);
+}
+.pasos--guiado .paso:not(.actual) { opacity: 0.38; transform: scale(0.96); }
+/* Lo ya recorrido sale por la izquierda y no deja un canto suelto en el borde */
+.pasos--guiado .paso.pasado { opacity: 0; }
+.pasos--guiado .paso__foto { min-height: 0; height: 100%; aspect-ratio: auto; }
+@media (min-width: 900px) {
+  .pasos--guiado .paso { grid-template-rows: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .pasos--guiado { --tramo: 58svh; }
+  .pasos--guiado .paso { flex-basis: 86%; grid-template-rows: minmax(0, 1fr) auto; }
+  .pasos--guiado .paso__texto { align-content: start; gap: var(--e-2); padding: var(--e-4) var(--e-5) var(--e-5); }
+  .pasos--guiado .paso__num { font-size: 2.25rem; }
+  .pasos--guiado .paso__titulo { font-size: 1.5rem; }
+  .pasos--guiado .paso__desc { font-size: 1rem; }
+}
+/* Pantallas bajas: se resigna la bajada antes que el aire */
+@media (max-height: 720px) {
+  .pasos--guiado .pasos__bajada { display: none; }
+}
+
+/* Navegación de pasos: cada botón lleva al tramo de su paso; la barra sigue el scroll */
+.pasos__nav { display: grid; gap: var(--e-2); }
+.pasos__nav[hidden] { display: none; }
+.pasos__botones { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--e-1); }
+.pasos__ir {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--e-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-chico);
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: color var(--t-ui) ease;
+}
+.pasos__ir-num {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  flex: none;
+  width: 28px;
+  height: 28px;
   border: 1.5px solid var(--linea-fuerte);
-  border-radius: var(--r-2);
-  font-family: var(--f-titulo);
-  font-size: 1.125rem;
+  border-radius: 50%;
+  font-size: var(--fs-mini);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--texto-suave);
   transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease, color var(--t-ui) ease;
 }
-.paso__texto h3 { font-size: var(--fs-3); color: var(--azul); }
-.paso__texto p { margin-top: var(--e-2); max-width: 52ch; color: var(--texto-suave); }
-.paso__foto { grid-column: 2; margin-top: var(--e-4); aspect-ratio: 16 / 10; }
-.paso.activo .paso__num { background: var(--azul); border-color: var(--azul); color: #fff; }
-
-.proceso__visor { display: none; }
-@media (min-width: 1000px) {
-  .proceso { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: var(--e-9); align-items: start; }
-  .paso__foto { display: none; }
-  .paso { padding-block: var(--e-7); }
-  .paso__texto { transition: opacity var(--t-ui) ease; }
-  .js .proceso[data-activo] .paso:not(.actual) .paso__texto { opacity: 0.55; }
-  .proceso__visor { display: block; position: sticky; top: calc(var(--cab-alto) + var(--e-7)); }
-  .visor { position: relative; aspect-ratio: 4 / 5; }
-  .visor__foto { position: absolute; inset: 0; transition: opacity var(--t-panel) ease; }
-  .js .visor__foto { opacity: 0; }
-  .js .visor__foto:first-child,
-  .js .proceso[data-activo] .visor__foto.actual { opacity: 1; }
-  .js .proceso[data-activo] .visor__foto:first-child:not(.actual) { opacity: 0; }
+.pasos__ir-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pasos__ir.hecho .pasos__ir-num { border-color: var(--azul); color: var(--azul); }
+.pasos__ir[aria-current="step"] { color: var(--azul); font-weight: 600; }
+.pasos__ir[aria-current="step"] .pasos__ir-num { background: var(--azul); border-color: var(--azul); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .pasos__ir:hover { color: var(--azul); }
+}
+.pasos__barra { height: 3px; border-radius: 2px; background: var(--linea); overflow: hidden; }
+.pasos__barra span { display: block; height: 100%; background: var(--dorado); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 899px) {
+  .pasos__ir { justify-content: center; padding: 0; }
+  .pasos__ir-nombre { display: none; }
 }
 
 /* — Preguntas frecuentes — */

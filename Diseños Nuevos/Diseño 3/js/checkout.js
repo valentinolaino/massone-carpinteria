@@ -1,5 +1,5 @@
 /* Checkout: resumen del carrito, dirección solo para envío, colocación solo si hay
-   Modulares y placares, y el canal de confirmación (WhatsApp o mail) dentro del formulario.
+   Massone Módulo, y el canal de confirmación (WhatsApp o mail) dentro del formulario.
    La validación y el envío simulado los hace formulario.js (form[data-carrito]).
    Al confirmar, el aviso verde reemplaza al formulario arriba de todo. */
 (function () {
@@ -14,7 +14,7 @@
   var vacio = document.querySelector('[data-checkout-vacio]');
   var grilla = document.querySelector('[data-checkout-grilla]');
   var direccion = form.querySelector('[data-direccion]');
-  var soloMod = form.querySelector('[data-solo-modulares]');
+  var soloMod = form.querySelector('[data-solo-modulo]');
   var textoEnviar = form.querySelector('[data-texto-enviar]');
   var enviado = false;
 
@@ -53,7 +53,7 @@
     lista.innerHTML = '';
     items.forEach(function (i) { itemHTML(i, lista); });
     total.textContent = C.pesos(C.total());
-    var hayMod = C.tieneLinea('modulares');
+    var hayMod = C.tieneLinea('modulo');
     soloMod.hidden = !hayMod;
     requerir(soloMod, hayMod);
   }

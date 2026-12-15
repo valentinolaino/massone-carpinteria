@@ -28,7 +28,7 @@
     caja.innerHTML = '<h1 class="titulo-1">No encontramos ese mueble</h1>' +
       '<p class="bajada">Puede que el enlace esté incompleto. Elegilo desde el catálogo:</p>' +
       '<div class="checkout__vacio-acciones"><a class="boton" href="massone-home.html">Massone Home</a>' +
-      '<a class="boton boton--borde" href="modulares.html">Modulares y placares</a></div>';
+      '<a class="boton boton--borde" href="massone-modulo.html">Massone Módulo</a></div>';
     return;
   }
 

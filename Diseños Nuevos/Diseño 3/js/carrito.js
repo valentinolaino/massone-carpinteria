@@ -1,4 +1,4 @@
-/* Carrito: guarda lo elegido en Massone Home y en Modulares y placares (en el navegador),
+/* Carrito: guarda lo elegido en Massone Home y en Massone Módulo (en el navegador),
    muestra el panel lateral y arma el texto del pedido para WhatsApp o mail.
    No hay pagos: el pedido se confirma por WhatsApp o mail desde el checkout. */
 (function () {
@@ -10,7 +10,16 @@
 
   function pesos(v) { return '$\u00a0' + Math.round(v).toLocaleString('es-AR'); }
   function leer() {
-    try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { return []; }
+    var items;
+    try { items = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { return []; }
+    /* Carritos guardados antes del cambio de nombre de la línea: se pasan a los ids nuevos */
+    return items.map(function (i) {
+      if (i && typeof i.p === 'string' && i.p.indexOf('modula' + 'res-') === 0) {
+        i.p = 'modulo-' + i.p.slice(10);
+        if (typeof i.id === 'string') i.id = 'modulo-' + i.id.slice(10);
+      }
+      return i;
+    });
   }
   function guardar(items) {
     try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch (e) { /* sin almacenamiento: dura la visita */ }
@@ -114,7 +123,7 @@
       '<div class="carrito__vacio" data-carrito-vacio>' +
         '<p>Todavía no elegiste nada.</p>' +
         '<a class="boton boton--borde boton--ancho" href="massone-home.html">Ver Massone Home</a>' +
-        '<a class="boton boton--borde boton--ancho" href="modulares.html">Ver Modulares y placares</a>' +
+        '<a class="boton boton--borde boton--ancho" href="massone-modulo.html">Ver Massone Módulo</a>' +
       '</div>' +
       '<div class="carrito__pie" data-carrito-pie>' +
         '<dl class="carrito__total"><dt>Total</dt><dd data-carrito-total></dd></dl>' +
