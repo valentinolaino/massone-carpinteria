@@ -262,7 +262,7 @@
   line-height: 0.9;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--dorado);
+  color: var(--dorado-texto); /* dorado oscuro: 6.3:1 sobre blanco */
 }
 .paso__titulo { font-size: var(--fs-2); line-height: 1.05; color: var(--azul); }
 .paso__desc { font-size: var(--fs-lead); line-height: 1.5; color: var(--texto); max-width: 34ch; }
