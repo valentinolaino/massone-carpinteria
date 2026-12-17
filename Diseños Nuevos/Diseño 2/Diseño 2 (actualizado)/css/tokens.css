@@ -1,0 +1,57 @@
+/* Tokens del sistema de diseño · Massone, Diseño 2.
+   Los valores de color son de REFERENCIA: el Pantone oficial del logo está pendiente. */
+:root {
+  /* Color */
+  --azul: #1E3152;
+  --azul-900: #14223C;
+  --azul-700: #2D3E5B;
+  --azul-100: #E6EAF1;
+  --dorado: #AE8C37;          /* trazos y gráfica */
+  --dorado-btn: #C9A227;      /* fondo de botón (texto azul encima) */
+  --dorado-claro: #E0C27A;    /* texto dorado sobre azul */
+  --dorado-texto: #7A6120;    /* texto dorado sobre fondo claro (AA) */
+  --fondo: #F7F5F0;
+  --fondo-2: #EFECE4;
+  --papel: #FFFFFF;
+  --tinta: #1B2335;
+  --tinta-2: #4A5468;
+  --linea: #D9D4C7;
+  --ok: #1F6B45;
+  --error: #A3261F;
+  --wa: #1B6E45;
+  --foco: var(--azul);
+
+  /* Tipografía (propuesta, sin confirmar): Jost + Albert Sans */
+  --f-titulo: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-texto: "Albert Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  --t-3xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+
+  /* Espacios */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Forma */
+  --r: 6px;
+  --r-lg: 10px;
+  --sombra: 0 10px 30px rgba(20, 34, 60, 0.14);
+  --sombra-sm: 0 2px 8px rgba(20, 34, 60, 0.12);
+
+  /* Layout */
+  --ancho: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+@media (min-width: 1080px) { :root { --nav-h: 80px; } }

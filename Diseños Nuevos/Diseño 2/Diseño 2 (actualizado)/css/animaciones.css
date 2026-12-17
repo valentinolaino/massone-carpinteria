@@ -1,0 +1,47 @@
+/* Microanimaciones interactivas (se apagan con "reducir movimiento" desde base.css) */
+.btn { position: relative; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20,34,60,.18); }
+}
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.onda { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); animation: onda .6s ease-out forwards; pointer-events: none; }
+@keyframes onda { to { transform: scale(1); opacity: 0; } }
+
+@media (hover: hover) and (pointer: fine) { .tile:hover .tile__tag { transform: translateY(-3px); } }
+.tile__tag { transition: transform .3s var(--ease), background-color .3s; }
+
+/* Contador de Mis muebles */
+.nav__carrito { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border-radius: var(--r); color: #fff; text-decoration: none; font: 600 var(--t-base) var(--f-titulo); }
+.nav__carrito:hover { background: rgba(255,255,255,.14); }
+.nav__carrito svg { width: 26px; height: 26px; flex: none; transition: transform .3s var(--ease); }
+.nav__carrito:hover svg { transform: rotate(-8deg) scale(1.08); }
+.nav__badge { position: absolute; top: 2px; left: 28px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--dorado-btn); color: var(--azul-900); font: 700 12px/20px var(--f-texto); text-align: center; }
+.nav__badge.bump { animation: bump .5s var(--ease); }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+.nav__carrito-t { display: inline; }
+@media (min-width: 1080px) and (max-width: 1329px) { .nav__carrito-t { display: none; } }
+
+/* Opciones del configurador */
+.segmentos input:checked + span { animation: pop .3s var(--ease); }
+.muestras input:checked + span { animation: pop .35s var(--ease); }
+@keyframes pop { 0% { transform: scale(.88); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.destello-fila { animation: destello 1s ease-out; }
+@keyframes destello { from { background-color: rgba(201,162,39,.45); } to { background-color: transparent; } }
+
+/* Aviso al agregar */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; display: flex; gap: var(--s-4); align-items: center; padding: 14px 20px; border-radius: var(--r-lg); background: var(--azul-900); color: #fff; box-shadow: var(--sombra); transform: translate(-50%, 140%); opacity: 0; transition: transform .45s var(--ease), opacity .3s; --foco: #fff; max-width: calc(100vw - 32px); }
+.toast.visible { transform: translate(-50%, 0); opacity: 1; }
+.toast a { color: var(--dorado-claro); font-weight: 700; white-space: nowrap; }
+@media (max-width: 759px) { .toast { bottom: 84px; } }
+
+/* Preguntas frecuentes y proceso */
+.faq details[open] > p { animation: despliega .4s var(--ease); }
+@keyframes despliega { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.faq summary { transition: background-color .2s; border-radius: var(--r); }
+.faq summary:hover { background: var(--azul-100); }
+.faq summary::after { transition: transform .3s var(--ease); }
+.js .paso.activo .paso__n { animation: pulso .9s var(--ease); }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(201,162,39,.7); } 100% { box-shadow: 0 0 0 16px rgba(201,162,39,0); } }
+.paso__foto img { transition: transform .8s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .paso:hover .paso__foto img { transform: scale(1.06); } .paso:hover .paso__n { transform: scale(1.1); } }
+.paso__n { transition: transform .3s var(--ease), background-color .4s, color .4s; }
