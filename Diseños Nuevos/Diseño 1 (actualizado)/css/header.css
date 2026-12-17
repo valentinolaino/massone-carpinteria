@@ -1,0 +1,411 @@
+/* ==========================================================================
+   CARPINTERÍA MASSONE · DISEÑO 1
+   Header Horizontal Claro y Traslúcido sobre Foto
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: rgba(250, 247, 240, 0.84);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1px solid rgba(22, 41, 78, 0.14);
+  box-shadow: 0 2px 12px rgba(14, 27, 54, 0.05);
+  transition:
+    background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header.scrolled {
+  background-color: rgba(250, 247, 240, 0.93);
+  border-bottom-color: rgba(201, 162, 39, 0.36);
+  box-shadow: 0 8px 26px rgba(14, 27, 54, 0.1);
+}
+
+/* Contenedor principal del encabezado */
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82px;
+  gap: var(--space-4);
+}
+
+/* Logotipo limpio sin caja ni recorte artificial para logos transparentes */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-navy-dark);
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--color-gold-deep);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Navegación horizontal grande y clara */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 0.95rem;
+  right: 0.95rem;
+  height: 2.5px;
+  background-color: var(--color-gold);
+  border-radius: var(--radius-full);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link.active {
+  color: var(--color-navy-dark);
+}
+
+.nav-link.active::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--color-navy);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Quinta entrada discreta en el menú: Cotización personalizada */
+.nav-link-custom {
+  color: var(--color-navy);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px dashed rgba(22, 41, 78, 0.36);
+  background-color: rgba(255, 255, 255, 0.55);
+  margin-left: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  transition:
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-custom::after {
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 3px;
+}
+
+.nav-link-custom.active {
+  border-color: var(--color-gold-deep);
+  color: var(--color-navy-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-custom:hover {
+    border-color: var(--color-gold-deep);
+    color: var(--color-navy-dark);
+  }
+}
+
+/* Acciones en el header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.header-actions .btn-quote-desktop {
+  border-color: rgba(14, 27, 54, 0.18);
+  font-weight: 800;
+}
+
+.header-cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.52rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(22, 41, 78, 0.24);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-cart-link:hover {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-color: var(--color-gold-deep);
+  }
+}
+
+.header-cart-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-navy);
+  color: #faf7f0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+
+.header-cart-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-navy-dark);
+  display: block;
+}
+
+/* Botón hamburguesa móvil */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(22, 41, 78, 0.24);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 10px 8px;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-navy-dark);
+  border-radius: 2px;
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.menu-toggle[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Menú móvil desplegable */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(14, 27, 54, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 99;
+  padding: 96px var(--space-6) var(--space-8);
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mobile-nav-link.active {
+  color: var(--color-gold);
+}
+
+.mobile-nav-tag {
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.mobile-menu-footer {
+  margin-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .nav-link,
+  .nav-link::after,
+  .nav-link-custom,
+  .header-cart-link,
+  .menu-toggle span {
+    transition: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-text-block {
+    display: none;
+  }
+
+  .header-main {
+    min-height: 68px;
+    gap: var(--space-2);
+  }
+
+  .brand-logo-img {
+    height: 30px;
+  }
+
+  .header-actions {
+    gap: var(--space-2);
+  }
+
+  .header-cart-label {
+    display: none;
+  }
+
+  .header-cart-link {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .header-actions .btn-quote-desktop {
+    padding: 0.52rem 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 8px 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-header .container-wide {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .header-actions .btn-quote-desktop {
+    padding: 0.48rem 0.58rem;
+    font-size: 0.72rem;
+  }
+}

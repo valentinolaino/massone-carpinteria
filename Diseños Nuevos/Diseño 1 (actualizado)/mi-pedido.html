@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#16294E" />
+    <title>Mi pedido · Carpintería Massone</title>
+    <meta
+      name="description"
+      content="Revisá los muebles acumulados de Modulares y Massone Home y enviá tu consulta por WhatsApp o correo."
+    />
+    <link rel="icon" href="assets/img/isotipo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/configurator.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header" id="top">
+      <div class="container-wide header-main">
+        <a
+          class="brand-link"
+          href="index.html"
+          aria-label="Carpintería Massone, inicio"
+        >
+          <span class="brand-emblem">
+            <img
+              src="assets/img/isotipo.png"
+              alt="Isotipo Carpintería Massone"
+              class="brand-logo-img"
+              width="48"
+              height="34"
+            />
+          </span>
+          <span class="brand-text-block">
+            <span class="brand-name">Carpintería Massone</span>
+            <span class="brand-sub">Carpintería mecánica · CNC</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="edificios.html">Edificios</a>
+          <a class="nav-link" href="empresarial.html">Empresarial</a>
+          <a class="nav-link" href="modulares.html">Modulares y placares</a>
+          <a class="nav-link" href="home.html">Massone Home</a>
+          <a class="nav-link nav-link-custom" href="personalizada.html"
+            >Realización personalizada</a
+          >
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-cart-link active"
+            href="mi-pedido.html"
+            aria-current="page"
+            aria-label="Ver mi pedido"
+          >
+            <span class="header-cart-label">Mi pedido</span>
+            <span class="header-cart-wrapper">
+              <span class="header-cart-count" id="header-cart-count">0</span>
+              <svg
+                class="header-cart-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </span>
+          </a>
+          <a
+            class="btn btn-primary btn-sm btn-quote-desktop"
+            href="cotizacion.html"
+            >Realizar cotización</a
+          >
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+      <ul class="mobile-nav-list">
+        <li>
+          <a class="mobile-nav-link" href="edificios.html"
+            ><span>Edificios</span
+            ><span class="mobile-nav-tag">Constructoras</span></a
+          >
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="empresarial.html"
+            ><span>Empresarial</span
+            ><span class="mobile-nav-tag">Empresas</span></a
+          >
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="modulares.html"
+            ><span>Modulares y placares</span
+            ><span class="mobile-nav-tag">Serie y vano</span></a
+          >
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="home.html"
+            ><span>Massone Home</span
+            ><span class="mobile-nav-tag">Hogar</span></a
+          >
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="personalizada.html"
+            ><span>Realización personalizada</span
+            ><span class="mobile-nav-tag">A medida</span></a
+          >
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="mi-pedido.html"
+            ><span>Mi pedido</span
+            ><span class="mobile-nav-tag">Resumen</span></a
+          >
+        </li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a class="btn btn-primary btn-lg" href="producto.html"
+          >Seguir configurando</a
+        >
+        <a class="btn btn-outline-light" href="index.html">Volver al inicio</a>
+      </div>
+    </nav>
+
+    <main id="contenido">
+      <section
+        class="page-hero page-hero-compact"
+        aria-labelledby="pedido-titulo"
+      >
+        <img
+          class="page-hero-bg"
+          src="assets/img/modulos-bajos.jpg"
+          alt="Módulos configurados en Carpintería Massone (foto de ejemplo)"
+          width="1600"
+          height="1067"
+          fetchpriority="high"
+        />
+        <div class="page-hero-overlay" aria-hidden="true"></div>
+        <div class="container">
+          <div class="page-hero-inner">
+            <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+              <ol class="breadcrumb-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li aria-hidden="true">/</li>
+                <li>Mi pedido</li>
+              </ol>
+            </nav>
+            <span class="eyebrow eyebrow-light"
+              ><span class="eyebrow-dot"></span> Vista dedicada · Sin cobro
+              online</span
+            >
+            <h1 id="pedido-titulo">Mi <em>pedido.</em></h1>
+            <p class="page-hero-lead">
+              Acá se acumulan los muebles que vayas sumando desde el
+              configurador (Modulares y Massone Home) mientras navegás por el
+              sitio.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="resumen-pedido-titulo">
+        <div class="container">
+          <div class="general-order-box" id="pedido-general">
+            <div class="general-order-head">
+              <div>
+                <span class="eyebrow"
+                  ><span class="eyebrow-dot"></span> Resumen acumulado</span
+                >
+                <h2 id="resumen-pedido-titulo">Muebles en tu pedido</h2>
+              </div>
+              <div>
+                <span class="product-price-label"
+                  >Total de referencia (sin cobro)</span
+                >
+                <div class="product-price-val" id="general-order-total">
+                  <span class="tbd">[dato a confirmar]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="general-order-list" id="general-order-list"></div>
+
+            <div class="order-notes-wrap" style="margin-top: 1.25rem">
+              <label class="config-group-label" for="order-page-client-name"
+                >Tu nombre o estudio (opcional)</label
+              >
+              <input
+                class="compact-select"
+                id="order-page-client-name"
+                type="text"
+                maxlength="60"
+                placeholder="Ej: Juan Pérez / Estudio..."
+              />
+            </div>
+
+            <div class="order-notes-wrap" style="margin-top: 0.75rem">
+              <label class="config-group-label" for="order-page-notes"
+                >Detalles adicionales para la consulta</label
+              >
+              <textarea
+                class="order-notes-textarea"
+                id="order-page-notes"
+                rows="2"
+                placeholder="Ej: zona de entrega, sin colocar o con colocación..."
+              ></textarea>
+            </div>
+
+            <div class="general-order-actions">
+              <a
+                class="btn btn-whatsapp"
+                id="btn-general-whatsapp"
+                href="#pedido-general"
+                >Enviar pedido por WhatsApp ↗</a
+              >
+              <a
+                class="btn btn-outline"
+                id="btn-general-email"
+                href="#pedido-general"
+                >Enviar pedido por Mail ↗</a
+              >
+              <a class="btn btn-navy btn-sm" href="producto.html"
+                >+ Configurar otro mueble</a
+              >
+              <button
+                class="btn btn-sm btn-outline"
+                id="btn-clear-general-order"
+                type="button"
+              >
+                Vaciar pedido
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <a class="footer-brand-logo" href="index.html">
+              <span class="brand-emblem">
+                <img
+                  src="assets/img/isotipo.png"
+                  alt="Logo Carpintería Massone"
+                  class="footer-logo-img"
+                  width="48"
+                  height="34"
+                />
+              </span>
+              <div>
+                <div class="footer-brand-title">Carpintería Massone</div>
+                <div class="footer-brand-sub">Carpintería mecánica · CNC</div>
+              </div>
+            </a>
+            <p class="footer-tagline">
+              Consulta sin pagos online. Todo pedido se confirma por WhatsApp o
+              mail.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Líneas</h3>
+            <ul class="footer-links">
+              <li>
+                <a class="footer-link" href="edificios.html">Edificios</a>
+              </li>
+              <li>
+                <a class="footer-link" href="empresarial.html">Empresarial</a>
+              </li>
+              <li>
+                <a class="footer-link" href="modulares.html"
+                  >Modulares y placares</a
+                >
+              </li>
+              <li><a class="footer-link" href="home.html">Massone Home</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Herramientas</h3>
+            <ul class="footer-links">
+              <li>
+                <a class="footer-link" href="producto.html">Configurador</a>
+              </li>
+              <li>
+                <a class="footer-link" href="cotizacion.html"
+                  >Realizar cotización</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer-link footer-link-special"
+                  href="personalizada.html"
+                  >Realización personalizada</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contacto</h3>
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">WhatsApp</span
+                ><span class="footer-contact-val"
+                  >+54 9 11 0000-0000
+                  <span class="tbd">[dato a confirmar]</span></span
+                >
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">Correo</span
+                ><span class="footer-contact-val"
+                  >presupuestos@carpinteriamassone.com
+                  <span class="tbd">[dato a confirmar]</span></span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>Prototipo Diseño 1 · Carpintería Massone.</span>
+        <a class="back-to-top" href="#top">Volver arriba ↑</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/configurator.js" defer></script>
+  </body>
+</html>
