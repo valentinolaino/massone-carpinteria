@@ -1,0 +1,972 @@
+/* ==========================================================================
+   CARPINTERÍA MASSONE · DISEÑO 1
+   Secciones Especiales: Taller CNC, Proceso 7 Pasos, Escalas y Módulos
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Presentación del Taller Mecánico (Debajo del Inicio)
+   -------------------------------------------------------------------------- */
+.workshop-section {
+  background-color: var(--color-navy);
+  color: var(--color-text-light);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.workshop-bg-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  filter: grayscale(40%) contrast(120%);
+}
+
+.workshop-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.workshop-header-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-10);
+  align-items: center;
+  margin-bottom: var(--space-12);
+}
+
+.workshop-headline h2 {
+  color: #ffffff;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.workshop-lead {
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+/* Plazo de Entrega Promedio */
+.delivery-metric-card {
+  background: rgba(14, 27, 54, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: var(--shadow-xl);
+}
+
+.delivery-metric-header {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-2);
+}
+
+.delivery-metric-val {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.delivery-number {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.delivery-unit {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.delivery-metric-note {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: var(--space-3);
+  line-height: 1.5;
+}
+
+/* Grilla de especificaciones del taller */
+.workshop-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.workshop-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.workshop-spec-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+}
+
+.workshop-spec-desc {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Proceso Paso a Paso (7 Pasos con Foto Animados con Scroll)
+   -------------------------------------------------------------------------- */
+.process-section {
+  background-color: var(--color-bg);
+}
+
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+  position: relative;
+}
+
+.process-step-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+.process-step-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-step-visual {
+  position: relative;
+  height: 180px;
+  background-color: var(--color-navy-dark);
+  overflow: hidden;
+}
+
+.process-step-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-step-card:hover .process-step-visual img {
+    transform: scale(1.05);
+  }
+}
+
+.process-step-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--color-navy);
+  color: var(--color-gold);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.process-step-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.process-step-title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-navy-dark);
+}
+
+.process-step-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Diferencia Modular vs. Placar en Primera Plana
+   -------------------------------------------------------------------------- */
+.difference-banner {
+  background-color: var(--color-navy-dark);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-bottom: var(--space-12);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  box-shadow: var(--shadow-lg);
+}
+
+.difference-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto var(--space-8);
+}
+
+.difference-header h2 {
+  color: #ffffff;
+  margin-top: var(--space-2);
+}
+
+.difference-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.difference-col {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.difference-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.difference-title {
+  color: #ffffff;
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.difference-desc {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.difference-desc strong {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Escalas de Edificios (Grande, Mediana, Chica con Ícono + Foto de Fondo)
+   -------------------------------------------------------------------------- */
+.scale-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.scale-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 360px;
+  background-color: var(--color-navy-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-6);
+  border: 1px solid rgba(22, 41, 78, 0.15);
+  box-shadow: var(--shadow-md);
+}
+
+.scale-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  transition: transform var(--transition-normal);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scale-card:hover .scale-card-bg {
+    transform: scale(1.04);
+  }
+}
+
+.scale-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 27, 54, 0.35) 0%,
+    rgba(14, 27, 54, 0.68) 40%,
+    rgba(14, 27, 54, 0.96) 100%
+  );
+}
+
+.scale-card-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.scale-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(201, 162, 39, 0.2);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.scale-card-title {
+  color: #ffffff;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.scale-card-desc {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.45;
+  margin-bottom: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Bloque "¿Qué entregamos en cada unidad?"
+   -------------------------------------------------------------------------- */
+.unit-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.unit-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.unit-card-img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.unit-card-body {
+  padding: var(--space-6);
+}
+
+.unit-card-title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+}
+
+.unit-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.unit-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.unit-feature-item::before {
+  content: '✓';
+  color: var(--color-gold-deep);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Obras de Referencia (Solo Edificios, Sin Marcas ni Constructoras)
+   -------------------------------------------------------------------------- */
+.references-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.reference-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.reference-card img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.reference-card-body {
+  padding: var(--space-5);
+}
+
+.reference-card-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold-deep);
+  font-weight: 700;
+}
+
+.reference-card-name {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  margin-top: 4px;
+  margin-bottom: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Preguntas Frecuentes (FAQ Acordeón)
+   -------------------------------------------------------------------------- */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-button {
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  text-align: left;
+  cursor: pointer;
+  gap: var(--space-4);
+}
+
+.faq-icon {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-gold-deep);
+  transition: transform var(--transition-fast);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-content {
+  display: none;
+  padding: 0 var(--space-6) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-item.active .faq-content {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Responsividad de Secciones
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .workshop-header-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .workshop-specs-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .difference-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-cards-grid,
+  .unit-delivery-grid,
+  .references-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-card {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workshop-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .difference-banner,
+  .other-furniture-card {
+    padding: var(--space-5);
+  }
+
+  .unit-card-body,
+  .reference-card-body,
+  .option-photo-body {
+    padding: var(--space-4);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Azul Marino con Foto de Fondo para Secciones Internas
+   -------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  background-color: var(--color-navy-dark);
+  color: #ffffff;
+  padding-top: calc(var(--header-height) + var(--space-10));
+  padding-bottom: var(--space-12);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.25);
+}
+
+.page-hero-compact {
+  padding-top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: var(--space-8);
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 27, 54, 0.95) 0%,
+    rgba(14, 27, 54, 0.82) 55%,
+    rgba(14, 27, 54, 0.55) 100%
+  );
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.page-hero h1 {
+  color: #ffffff;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.page-hero h1 em {
+  color: var(--color-gold);
+}
+
+.page-hero-lead {
+  font-size: var(--text-lg);
+  color: rgba(250, 247, 240, 0.92);
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+}
+
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.breadcrumb-nav {
+  margin-bottom: var(--space-4);
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: rgba(250, 247, 240, 0.82);
+}
+
+.breadcrumb-list a {
+  color: var(--color-gold);
+}
+
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Pestañas y Filtros con Foto (Se mantienen diseño y funcionamiento)
+   -------------------------------------------------------------------------- */
+.photo-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.photo-tab-btn {
+  position: relative;
+  height: 120px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  background-color: var(--color-navy-dark);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.photo-tab-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.68;
+  transition:
+    transform var(--transition-normal),
+    opacity var(--transition-fast);
+}
+
+.photo-tab-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 27, 54, 0.25) 0%,
+    rgba(14, 27, 54, 0.9) 100%
+  );
+}
+
+.photo-tab-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.photo-tab-sub {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  margin-top: 2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.photo-tab-btn[aria-pressed='true'],
+.photo-tab-btn.active {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.photo-tab-btn[aria-pressed='true']::after,
+.photo-tab-btn.active::after {
+  content: '✓';
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold);
+  color: var(--color-navy-dark);
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo-tab-btn:hover {
+    border-color: var(--color-navy);
+    transform: translateY(-2px);
+  }
+
+  .photo-tab-btn:hover img {
+    transform: scale(1.05);
+    opacity: 0.82;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mosaico de Opciones con Foto + Descripción (Empresarial y Modulares)
+   -------------------------------------------------------------------------- */
+.options-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.option-photo-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.option-photo-card.is-featured {
+  grid-column: span 2;
+}
+
+.option-photo-visual {
+  position: relative;
+  height: 215px;
+  background-color: var(--color-navy-dark);
+  overflow: hidden;
+}
+
+.option-photo-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.option-photo-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.option-photo-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold-deep);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.option-photo-title {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-navy-dark);
+}
+
+.option-photo-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Tarjeta "¿Buscás otro mueble?" en Massone Home */
+.other-furniture-card {
+  margin-top: var(--space-8);
+  background: linear-gradient(
+    135deg,
+    var(--color-navy-dark) 0%,
+    var(--color-navy) 100%
+  );
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+
+.other-furniture-copy {
+  max-width: 640px;
+}
+
+.other-furniture-copy h3 {
+  color: #ffffff;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.other-furniture-copy p {
+  color: rgba(250, 247, 240, 0.88);
+}
+
+/* Aviso de alcance del catálogo (Laqueados aparte, fuera de catálogo) */
+.catalog-scope-banner {
+  margin-top: var(--space-8);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.scope-block h4 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-1);
+}
+
+.scope-block p {
+  font-size: var(--text-sm);
+}
+
+/* Barra de secuencia del proceso de 7 pasos */
+.process-sequence-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  padding: var(--space-4);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.process-seq-pill {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  background-color: var(--color-bg-alt);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+}
+
+.process-seq-arrow {
+  color: var(--color-gold-deep);
+  font-weight: 800;
+}
+
+/* Aviso de trabajos personalizados más costosos */
+.custom-pricing-notice {
+  background-color: rgba(201, 162, 39, 0.14);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-navy-dark);
+}
+
+@media (max-width: 960px) {
+  .options-mosaic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-photo-card.is-featured {
+    grid-column: span 1;
+  }
+
+  .catalog-scope-banner {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-hero {
+    padding-top: 86px;
+    padding-bottom: var(--space-8);
+  }
+
+  .page-hero-actions .btn {
+    width: 100%;
+  }
+
+  .photo-tabs-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .photo-tab-btn {
+    height: 104px;
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 380px) {
+  .photo-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
