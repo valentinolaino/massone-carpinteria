@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresarial · Carpintería Massone</title>
+<meta name="description" content="Recepción corporativa, estaciones de trabajo, coffee point, phone booth y lockers a medida.">
+<meta name="theme-color" content="#1E3152">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Jost:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/secciones.css">
+<link rel="stylesheet" href="css/animaciones.css">
+<script src="js/marca-js.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav" data-nav>
+  <div class="nav__in">
+    <a class="nav__logo" href="index.html" aria-label="Carpintería Massone, ir al inicio"><img src="img/logo-claro.png" alt="Carpintería Massone" width="700" height="401"></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
+    <nav class="nav__menu" id="menu" aria-label="Principal">
+      <ul class="nav__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html" aria-current="page">Empresarial</a></li><li><a href="modulares.html">Modulares y placares</a></li><li><a href="home.html">Massone Home</a></li></ul>
+      <a class="nav__carrito" href="mis-muebles.html" data-carrito-link aria-label="Mis muebles"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav__carrito-t">Mis muebles</span><span class="nav__badge" data-carrito-n hidden>0</span></a>
+      <details class="cta">
+        <summary class="btn btn--oro">Realizar cotización</summary>
+        <div class="cta__panel">
+          <a href="cotizar-edificios.html"><strong>Edificios</strong><span>Cotización a medida, con planos</span></a>
+          <a href="cotizar-empresarial.html"><strong>Empresarial</strong><span>Cotización a medida, con planos</span></a>
+          <a href="modulares.html"><strong>Modulares y placares</strong><span>Armá tu pedido con precio</span></a>
+          <a href="home.html"><strong>Massone Home</strong><span>Elegí tu mueble y consultá por WhatsApp</span></a>
+          <a class="cta__aparte" href="cotizacion-personalizada.html"><strong>Cotización personalizada</strong><span>Solo para trabajos fuera de lo estándar</span></a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <section class="cabecera on-dark">
+  <img src="img/oficina-corporativa.jpg" alt="" width="1400" height="934" decoding="async">
+  <div class="wrap">
+    <p class="migas"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Empresarial</p>
+    
+    <h1>Muebles a medida para oficinas, recepciones y estudios</h1>
+    
+  </div>
+</section>
+  <section class="sec" aria-labelledby="t-op">
+    <div class="wrap">
+      <div class="cabeza-sec"><h2 class="titulo-sec" id="t-op">¿Qué necesita tu <em class="oro">empresa</em>?</h2><p class="lead">Cada trabajo se cotiza a medida a partir de tus planos en PDF.</p></div>
+      <div class="opciones opciones--mosaico"><a class="card d0" href="cotizar-empresarial.html?trabajo=recepcion"><div class="card__foto"><img src="img/recepcion-corporativa.jpg" alt="Recepción corporativa con mostrador de madera visto de frente (foto de ejemplo)" width="1400" height="1050" decoding="async"></div>
+        <div class="card__cuerpo"><h3>Recepción corporativa</h3><p>Mostradores y frentes de recepción diseñados para tu espacio.</p><span class="card__ir">Cotizar <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div></a><a class="card d1" href="cotizar-empresarial.html?trabajo=estaciones"><div class="card__foto"><img src="img/puestos-trabajo.jpg" alt="Puestos de trabajo en línea con escritorios blancos y cajoneras (foto de ejemplo)" width="1400" height="932" decoding="async"></div>
+        <div class="card__cuerpo"><h3>Estaciones de trabajo y coffee point</h3><p>Puestos de trabajo en línea con cajoneras, y bajo mesadas y alacenas para el coffee point.</p><span class="card__ir">Cotizar <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div></a><a class="card reveal d2" href="cotizar-empresarial.html?trabajo=phone-booth"><div class="card__foto"><img src="img/phone-booth.jpg" alt="Phone booth: cabinas vidriadas para llamadas dentro de una oficina abierta (foto de ejemplo)" width="1400" height="934" loading="lazy" decoding="async"></div>
+        <div class="card__cuerpo"><h3>Phone booth</h3><p>Cabinas para llamadas y reuniones cortas dentro de la oficina abierta.</p><span class="card__ir">Cotizar <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div></a><a class="card reveal d0" href="cotizar-empresarial.html?trabajo=lockers"><div class="card__foto"><img src="img/lockers.jpg" alt="Lockers de madera numerados con cerradura (foto de ejemplo)" width="1400" height="987" loading="lazy" decoding="async"></div>
+        <div class="card__cuerpo"><h3>Lockers</h3><p>Lockers para el personal, con la numeración y el tamaño que necesite tu equipo.</p><span class="card__ir">Cotizar <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div></a><a class="card reveal d1" href="cotizar-empresarial.html?trabajo=requerimiento"><div class="card__foto"><img src="img/sala-reuniones.jpg" alt="Sala de reuniones con mesa ovalada de madera y paredes revestidas en madera (foto de ejemplo)" width="1400" height="934" loading="lazy" decoding="async"></div>
+        <div class="card__cuerpo"><h3>Trabajos específicos a requerimiento</h3><p>¿Algo puntual que no está en la lista? Lo diseñamos con vos a partir de tus planos.</p><span class="card__ir">Cotizar <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div></a></div>
+      <p class="aviso reveal">Instalación y plazos: se definen al cotizar. <span class="pend">[dato a confirmar]</span></p>
+    </div>
+  </section>
+  <section class="cierre sec"><div class="wrap reveal"><h2>¿Ya tenés los planos?</h2><div class="cierre__btns"><a class="btn btn--azul" href="cotizar-empresarial.html">Realizar cotización</a></div></div></section>
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__grid">
+      <div><img src="img/logo-claro.png" alt="Carpintería Massone" width="700" height="401"><p>Carpintería mecánica semiindustrial. Diseñamos cada mueble y lo cortamos en CNC. Fabricamos por pedido.</p></div>
+      <div><h2>Secciones</h2><ul>
+        <li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li>
+        <li><a href="modulares.html">Modulares y placares</a></li><li><a href="home.html">Massone Home</a></li>
+        <li><a href="cotizacion-personalizada.html">Cotización personalizada</a></li><li><a href="mis-muebles.html">Mis muebles</a></li></ul></div>
+      <div><h2>Contacto</h2><ul>
+        <li>Teléfono / WhatsApp: <span class="pend">[dato a confirmar]</span></li><li>Mail: <span class="pend">[dato a confirmar]</span></li><li>Instagram: <span class="pend">[dato a confirmar]</span></li><li>Zona de trabajo: todas</li></ul></div>
+    </div>
+    <div class="pie__nota">
+      <details><summary>Prototipo de diseño: decisiones sin definir</summary><ul>
+        <li><strong>Tipografía:</strong> propuesta Jost (títulos) + Albert Sans (texto). A confirmar con el cliente.</li>
+        <li><strong>Nombre de Edificios:</strong> «Massone Edificios» es tentativo.</li>
+        <li><strong>Plazo promedio:</strong> «20 días» es una referencia, no está confirmado.</li>
+        <li><strong>Moneda:</strong> se muestra en pesos como propuesta; falta definir pesos o dólares.</li>
+        <li><strong>Mis muebles y pago:</strong> el carrito junta Modulares y Home. Métodos de pago, datos de cobro y entrega son simulados y están sin definir.</li>
+        <li><strong>Paleta:</strong> valores de referencia; el Pantone oficial del logo está pendiente.</li>
+      </ul></details>
+      <p>Las fotos son de ejemplo (Unsplash y otras fuentes libres) y no son obras de Massone. Fuentes en <code>CREDITOS.md</code>. Precios, plazos, teléfono, mail e Instagram marcados como <span class="pend">[dato a confirmar]</span> todavía no existen.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/contacto.js" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/animaciones.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/aparicion.js" defer></script>
+</body>
+</html>
