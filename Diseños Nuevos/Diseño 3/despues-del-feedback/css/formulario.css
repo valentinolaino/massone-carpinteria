@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Formularios de cotización · campos grandes, recuadro azul «¿Preferís escribir directo?»,
+   validación con mensajes propios y estados (error, enviando, enviado)
+   ========================================================================== */
+.cotizar {
+  display: grid;
+  gap: var(--e-6);
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .cotizar { grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.6fr); gap: var(--e-7); }
+  .directo { position: sticky; top: calc(var(--cab-alto) + 16px); }
+}
+
+/* — Recuadro azul a un costado — */
+.directo {
+  display: grid;
+  gap: var(--e-4);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--r-3);
+  background: var(--azul);
+  color: #fff;
+}
+.directo h2 { font-size: var(--fs-3); font-weight: 600; }
+.directo p { color: var(--texto-invertido-suave); font-size: var(--fs-chico); }
+.directo__acciones { display: grid; gap: var(--e-3); margin-top: var(--e-2); }
+.directo__dato {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding-top: var(--e-4);
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: var(--fs-chico);
+}
+.directo__dato > span:first-child { font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0; color: var(--texto-invertido-suave); }
+
+/* — Tarjeta del formulario — */
+.form {
+  position: relative;
+  display: grid;
+  gap: var(--e-6);
+  padding: clamp(20px, 3.4vw, 48px);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-3);
+  background: var(--papel);
+  box-shadow: var(--sombra-1);
+}
+.form__cabeza { display: grid; gap: var(--e-3); }
+.form__cabeza h2 { font-size: var(--fs-2); }
+.form__cabeza p { color: var(--texto-suave); font-size: var(--fs-chico); }
+.form__grupo { display: grid; gap: var(--e-5); }
+.form__grupo > legend {
+  margin-bottom: var(--e-4);
+  font-family: var(--f-titulo);
+  font-size: var(--fs-4);
+  font-weight: 600;
+}
+.form__fila { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+.campo { display: grid; gap: var(--e-2); align-content: start; }
+.campo > label, .campo__etiqueta {
+  font-weight: 600;
+  font-size: var(--fs-chico);
+  color: var(--texto);
+}
+.campo__req { color: var(--error); font-weight: 700; }
+.campo__ayuda { font-size: var(--fs-mini); color: var(--texto-suave); }
+
+.entrada {
+  width: 100%;
+  min-height: var(--control-alto);
+  padding: 12px 16px;
+  border: var(--control-borde) solid var(--linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--papel);
+  font-size: var(--fs-base);
+  line-height: 1.4;
+  transition: border-color var(--t-rapido) ease, box-shadow var(--t-rapido) ease;
+}
+textarea.entrada { min-height: 140px; resize: vertical; }
+.entrada:focus { outline: none; border-color: var(--azul); box-shadow: var(--control-anillo); }
+.entrada::placeholder { color: #6B7280; }
+.campo[data-error] .entrada { border-color: var(--error); background: var(--error-fondo); }
+.campo__error {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--error);
+  font-size: var(--fs-chico);
+  font-weight: 600;
+}
+.campo__error::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--error);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+.campo[data-error] .campo__error { display: inline-flex; }
+.contador { justify-self: end; font-size: var(--fs-mini); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.contador[data-limite] { color: var(--error); font-weight: 700; }
+
+/* Opciones grandes (radio/checkbox como fichas) */
+.fichas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.ficha-op { position: relative; }
+.ficha-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ficha-op span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--control-alto);
+  padding: 0 var(--e-4);
+  border: var(--control-borde) solid var(--linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--papel);
+  font-weight: 500;
+  font-size: var(--fs-chico);
+  transition: border-color var(--t-rapido) ease, background-color var(--t-rapido) ease;
+}
+.ficha-op input:checked + span { border-color: var(--azul); background: var(--azul); color: #fff; }
+.ficha-op input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+.campo[data-error] .ficha-op span { border-color: var(--error); }
+
+/* Adjuntar planos (PDF, varios) */
+.adjuntar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--e-2);
+  padding: var(--e-6) var(--e-5);
+  border: 2px dashed var(--linea-fuerte);
+  border-radius: var(--r-2);
+  background: var(--fondo);
+  text-align: center;
+  transition: border-color var(--t-rapido) ease, background-color var(--t-rapido) ease;
+}
+.adjuntar input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.adjuntar:focus-within { border-color: var(--azul); box-shadow: 0 0 0 4px rgb(30 49 82 / 0.16); }
+.adjuntar[data-arrastre] { border-color: var(--azul); background: var(--azul-100); }
+.adjuntar svg { width: 36px; height: 36px; color: var(--azul); }
+.adjuntar strong { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; color: var(--azul); }
+.adjuntar span { font-size: var(--fs-chico); color: var(--texto-suave); }
+.campo[data-error] .adjuntar { border-color: var(--error); background: var(--error-fondo); }
+.archivos { list-style: none; display: grid; gap: var(--e-2); }
+.archivos li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: 10px 14px;
+  border-radius: var(--r-1);
+  background: var(--azul-100);
+  font-size: var(--fs-chico);
+}
+.archivos li span:last-child { color: var(--texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.archivos__nombre { overflow-wrap: anywhere; font-weight: 600; }
+
+/* Aviso de obligatoriedad del plano */
+.plano-obligatorio {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  padding: var(--e-4);
+  border-radius: var(--r-2);
+  background: var(--dorado-100);
+  color: var(--texto);
+  font-size: var(--fs-chico);
+}
+.plano-obligatorio svg { width: 22px; height: 22px; flex: none; color: var(--dorado-texto); margin-top: 2px; }
+
+/* — Acciones y estados — */
+.form__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.form__nota { font-size: var(--fs-mini); color: var(--texto-suave); }
+.resumen-errores {
+  display: none;
+  padding: var(--e-4) var(--e-5);
+  border: 1px solid #E2B5AE;
+  border-radius: var(--r-2);
+  background: var(--error-fondo);
+  color: var(--error);
+  font-weight: 600;
+}
+.resumen-errores:not(:empty) { display: block; }
+
+.boton .girando {
+  display: none;
+  width: 18px; height: 18px;
+  border: 2.5px solid rgb(255 255 255 / 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 800ms linear infinite;
+}
+.form[data-estado="enviando"] .boton[type="submit"] .girando { display: inline-block; }
+.form[data-estado="enviando"] .boton[type="submit"] { pointer-events: none; opacity: 0.85; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.enviado {
+  display: grid;
+  gap: var(--e-4);
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: var(--r-3);
+  background: var(--ok-fondo);
+  border: 1px solid #BFD8CA;
+}
+.enviado[hidden] { display: none; }
+.enviado__icono {
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+}
+.enviado__icono svg { width: 28px; height: 28px; }
+.enviado h2 { font-size: var(--fs-2); color: var(--ok); }
+.enviado p { color: var(--texto); }
+.enviado__acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.enviado__detalle {
+  padding: var(--e-4);
+  border-radius: var(--r-1);
+  background: var(--papel);
+  font-size: var(--fs-chico);
+  white-space: pre-line;
+  color: var(--texto-suave);
+  max-height: 260px;
+  overflow: auto;
+}
+.eleccion__contacto[data-estado="enviando"] button[type="submit"] .girando { display: inline-block; }
+.eleccion__contacto[data-estado="enviando"] button[type="submit"] { pointer-events: none; opacity: 0.85; }
+.eleccion__contacto[hidden] { display: none; }

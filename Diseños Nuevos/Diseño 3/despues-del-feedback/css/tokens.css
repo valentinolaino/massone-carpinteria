@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Tokens · Diseño 3 «Catálogo técnico»
+   Una sola fuente de verdad para color, tipografía, espacios, forma y movimiento.
+
+   Idea: el sitio se lee como un catálogo técnico de muebles bien impreso.
+   Páginas blancas, la foto del mueble como protagonista, cada foto con su
+   epígrafe, medidas en tablas con cifras alineadas y una pestaña de color por
+   línea en el borde, como el índice de un catálogo.
+
+   Paleta del logo (Recursos/Logo.png). El Pantone oficial está pendiente:
+   estos valores son de referencia, no oficiales.
+   ========================================================================== */
+:root {
+  /* — Marca — */
+  --azul: #1E3152;            /* azul del logo: títulos, botón principal, bloques */
+  --azul-900: #121D31;        /* fondo de los bloques azules */
+  --azul-700: #2B4471;        /* hover del botón azul */
+  --azul-500: #4A6390;        /* pestaña de Empresarial */
+  --azul-200: #C5CEDD;
+  --azul-100: #E4E9F1;
+  --dorado: #B08D38;          /* dorado del logo: marcas, reglas, pestañas (no texto chico) */
+  --dorado-claro: #D9B656;    /* dorado sobre azul (8.8:1) */
+  --dorado-texto: #765B1A;    /* dorado para texto chico sobre blanco (6.3:1) */
+  --dorado-100: #F7F1E1;
+
+  /* — Pestaña de índice de cada línea (como los cantos de color de un catálogo) — */
+  --linea-edificios: var(--azul);
+  --linea-empresarial: var(--azul-500);
+  --linea-modulo: var(--dorado);
+  --linea-home: #CDAE63;
+
+  /* — Superficies — */
+  --fondo: #FFFFFF;           /* página blanca: el color dominante */
+  --hoja: #F5F6F9;            /* hoja apenas tintada de azul, para alternar secciones */
+  --linea: #DFE3EA;           /* filete fino */
+  --linea-fuerte: #B6BFCD;
+  --papel: #FFFFFF;           /* superficie de tarjetas y campos (formularios y fichas) */
+  --piedra: var(--hoja);      /* fondo de controles agrupados (fichas) */
+
+  /* — Texto — */
+  --texto: #151F35;           /* 16.5:1 sobre blanco */
+  --texto-suave: #4D5874;     /* 7.1:1 sobre blanco, 6.6:1 sobre --hoja */
+  --texto-invertido: #FFFFFF;
+  --texto-invertido-suave: #BAC5D8;  /* 9.7:1 sobre azul-900 */
+
+  /* — Estados — */
+  --error: #A3362A;
+  --error-fondo: #FBEDEA;
+  --error-borde: #E2B5AE;
+  --ok: #2E5E46;
+  --ok-fondo: #E8F1EC;
+  --wa: #1F7A4D;              /* verde WhatsApp oscurecido para AA con blanco (5.3:1) */
+  --wa-hover: #17633E;
+  --foco: #1E3152;
+  --foco-invertido: #D9B656;
+  --seleccion: rgb(176 141 56 / 0.28);
+
+  /* — Muestras de color de placa (ejemplo: la paleta real de placas está a confirmar) — */
+  --placa-blanco: #F4F3EF;
+  --placa-gris: #B9B8B2;
+  --placa-grafito: #4A4C50;
+  --placa-roble: #C9A57A;
+  --placa-nogal: #7A5236;
+  --placa-azul: #2D3E5B;
+
+  /* — Tipografía (propuesta, a confirmar con el cliente) —
+     Funnel Display en títulos: grotesca de curvas blandas y terminaciones
+     prolijas, «no tan recta, tampoco firulete». Funnel Sans en el texto: la
+     misma familia, abierta y legible en tamaño grande, con cifras tabulares
+     para las medidas. */
+  --f-titulo: "Funnel Display", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-texto: "Funnel Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-mega: clamp(2.75rem, 5.6vw, 5rem);       /* 44 → 80 */
+  --fs-1: clamp(2.25rem, 4vw, 3.5rem);          /* 36 → 56 */
+  --fs-2: clamp(1.75rem, 2.6vw, 2.375rem);      /* 28 → 38 */
+  --fs-3: clamp(1.375rem, 1.7vw, 1.625rem);     /* 22 → 26 */
+  --fs-4: 1.25rem;                              /* 20 */
+  --fs-lead: clamp(1.125rem, 1.3vw, 1.25rem);   /* 18 → 20 */
+  --fs-base: 1.125rem;                          /* 18: público mayor, todo grande y claro */
+  --fs-chico: 1rem;                             /* 16 */
+  --fs-mini: 0.875rem;                          /* 14: epígrafes y rótulos */
+
+  --lh-titulo: 1.04;
+  --lh-texto: 1.6;
+  --peso-titulo: 600;
+  --peso-sub: 600;
+  --tracking-titulo: -0.025em;
+
+  /* — Espacios (base 4) — */
+  --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px; --e-5: 24px;
+  --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px; --e-10: 128px;
+  --margen: clamp(20px, 4vw, 56px);
+  --ancho: 1320px;
+  --ancho-texto: 62ch;
+  --seccion: clamp(72px, 8.5vw, 128px);
+
+  /* — Forma: como un impreso. Fotos a escuadra, controles con esquina apenas suave — */
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --r-control: 6px;
+  /* Controles de formulario: campos de texto, desplegables y fichas miden y se ven igual en todo el sitio */
+  --control-alto: 52px;
+  --control-borde: 1.5px;
+  --control-anillo: 0 0 0 3px rgb(30 49 82 / 0.16);
+  --canto: 6px;               /* ancho de la pestaña de color de cada línea */
+  --sombra-1: 0 1px 2px rgb(18 29 49 / 0.06), 0 3px 8px rgb(18 29 49 / 0.05);
+  --sombra-2: 0 2px 6px rgb(18 29 49 / 0.06), 0 18px 40px rgb(18 29 49 / 0.12);
+
+  /* — Cabecera: una sola barra, fija arriba, de vidrio claro — */
+  --cab-alto: 76px;
+  --cab-vidrio: rgb(255 255 255 / 0.78);
+
+  /* — Movimiento: «cierre suave» —
+     Todo entra como un cajón con cierre suave: arranca rápido y frena al final.
+     Nada rebota. Las salidas son más cortas que las entradas. */
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);   /* respuesta a una acción */
+  --ease-cajon: cubic-bezier(0.32, 0.72, 0, 1);    /* paneles que se abren */
+  --t-presion: 120ms;
+  --t-rapido: 160ms;
+  --t-ui: 220ms;
+  --t-panel: 440ms;
+  --t-aparece: 680ms;
+  --canto-pegado: 3px;        /* grosor del canto dorado que se pega al señalar (movimiento.css) */
+}
+
+@media (max-width: 760px) {
+  :root {
+    --cab-alto: 64px;
+    --fs-base: 1.0625rem;
+  }
+}

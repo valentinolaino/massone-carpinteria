@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Movimiento · «cierre suave» y «canto»
+
+   Dos gestos, los dos del taller:
+   - Cierre suave: lo que se abre o se corre arranca rápido y frena como un cajón.
+   - Canto: al señalar algo que se puede tocar, se le pega un filete dorado de izquierda a
+     derecha, como el tapacanto en el borde de una placa. Es la misma respuesta en el menú,
+     los botones y las tarjetas de producto.
+
+   Lo único que se mueve solo es el carrusel del inicio: un pase cada 7 segundos y el canto
+   que marca ese tiempo, con pausa (carrusel.js).
+   Todo lo demás responde a algo que hace la persona:
+   1. Canto y presión.       2. Fotos que asoman al bajar (pedido del cliente).
+   3. Regla del plazo.       4. Datos que cambian: precio, cantidad, filtros, preguntas, errores.
+   5. Movimiento reducido.
+   El carrito (carrito.css), los siete pasos (pasos.js), «Cotizar» (ir-a.js) y el carrusel
+   del inicio (carrusel.js) tienen lo suyo aparte.
+   Todo parte de un estado ya visible. Sin JS no se oculta nada.
+   ========================================================================== */
+
+/* — 1. Canto: el filete dorado que se pega al señalar — */
+.boton, .producto__foto { position: relative; }
+.boton { overflow: hidden; }
+.boton::after, .producto__foto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--canto-pegado);
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 280ms var(--ease-salida);
+  pointer-events: none;
+}
+.sobre-azul .boton::after { background: var(--dorado-claro); }
+.sobre-azul .boton--dorado::after { background: var(--azul); }
+.boton--wa::after, .boton[data-agregado]::after { background: rgb(255 255 255 / 0.7); }
+@media (hover: hover) and (pointer: fine) {
+  .boton:not(:disabled, [aria-disabled="true"]):hover::after,
+  .producto__enlace:hover .producto__foto::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+
+/* Presión: todo lo que se toca cede apenas, en el momento del toque */
+.ficha-op span, .pdp__mini, .desplegable__boton, .cantidad button, .linea-carrito__quitar, .pasos__ir {
+  transition: transform var(--t-presion) var(--ease-salida), border-color var(--t-rapido) ease, background-color var(--t-rapido) ease, color var(--t-rapido) ease, box-shadow var(--t-rapido) ease;
+}
+.ficha-op:active span, .pdp__mini:active, .linea-carrito__quitar:active { transform: scale(0.97); }
+.desplegable__boton:active { transform: scale(0.99); }
+.cantidad button:not(:disabled):active { transform: scale(0.88); }
+
+/* — 2. Fotos que asoman al bajar —
+   La foto ya se ve; le falta una franja de abajo que se abre como un cajón,
+   mientras la imagen se asienta. */
+.js [data-aparece] .foto,
+.js [data-aparece] > img {
+  clip-path: inset(0 0 14% 0 round var(--r-1));
+  transition: clip-path var(--t-aparece) var(--ease-cajon);
+}
+.js [data-aparece] img {
+  transform: scale(1.05);
+  transform-origin: 50% 0;
+  transition: transform 1000ms var(--ease-cajon);
+}
+.js [data-aparece].visible .foto,
+.js [data-aparece].visible > img { clip-path: inset(0 0 0 0 round var(--r-1)); }
+.js [data-aparece].visible img { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .js [data-aparece].visible:hover > img,
+  .js a[data-aparece].visible:hover .foto img { transform: scale(1.025); }
+}
+
+/* En grillas, las fotos de una misma fila entran escalonadas, con poco tiempo. */
+.js [data-aparece].visible:nth-child(3n + 2) :is(img, .foto) { transition-delay: 60ms; }
+.js [data-aparece].visible:nth-child(3n + 3) :is(img, .foto) { transition-delay: 110ms; }
+
+/* — 3. Plazo: la barra dorada marca 20 de 30 días cuando la regla aparece — */
+.js .plazo:not(.visible) .plazo__relleno { transform: scaleX(0); }
+.plazo__relleno { transition: transform 1100ms var(--ease-cajon) 120ms; }
+
+/* — 4. Datos que cambian — */
+/* Preguntas: la respuesta se abre como un cajón (donde el navegador lo permite; si no, abre directo) */
+@supports (interpolate-size: allow-keywords) {
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 280ms var(--ease-cajon), content-visibility 280ms allow-discrete;
+  }
+  .faq details[open]::details-content { height: auto; }
+}
+/* Errores del formulario: el mensaje baja desde su campo */
+.campo[data-error] .campo__error { animation: aviso-baja 200ms var(--ease-salida); }
+.pdp__aviso:not(:empty) { animation: aviso-baja 200ms var(--ease-salida); }
+@keyframes aviso-baja { from { opacity: 0; transform: translateY(-6px); } }
+/* Pedido enviado: la tilde se dibuja. Pasa una sola vez y confirma lo más importante del sitio */
+.enviado__icono path { stroke-dasharray: 24; animation: tilde 480ms var(--ease-salida) 160ms backwards; }
+@keyframes tilde { from { stroke-dashoffset: 24; } }
+
+/* — 5. Accesibilidad: movimiento reducido —
+   Se quitan los desplazamientos, recortes y cambios de tamaño. Quedan los cambios
+   de color y opacidad, que explican estados (activo, abierto, enviado). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-property: color, background-color, border-color, opacity, text-decoration-color, box-shadow !important;
+    transition-duration: 160ms !important;
+    transition-delay: 0ms !important;
+  }
+  *:not(.girando), *::before, *::after { animation: none !important; }
+  .girando { animation-duration: 1600ms !important; }
+
+  .js [data-aparece] img, .js [data-aparece] .foto, .js [data-aparece] > img { clip-path: none; transform: none; }
+  .js .plazo .plazo__relleno, .plazo__relleno { transform: scaleX(0.6667); }
+  .tarjeta__foto img, .producto__foto img { transform: none !important; }
+  .boton:active, .filtro-chip:active, .cab__abrir:active, .cab__carrito:active { transform: none; }
+  .boton::after, .producto__foto::after { transition-duration: 0ms !important; }
+  .ficha-op span, .pdp__mini, .desplegable__boton,
+  .producto__enlace, .cantidad button, .linea-carrito__quitar, .plano__esquina::before, .plano-mini { transform: none !important; }
+}

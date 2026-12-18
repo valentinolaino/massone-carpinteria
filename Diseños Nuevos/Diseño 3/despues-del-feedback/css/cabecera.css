@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Cabecera, índice de líneas, portada de cada sección y pie
+
+   La cabecera es una sola barra horizontal, fija arriba desde el principio:
+   vidrio claro que deja ver la foto que pasa por debajo (no es una barra cerrada
+   ni opaca). No hay una segunda barra que aparezca al bajar, y la página le
+   reserva su alto, así que nunca tapa las opciones de la primera pantalla.
+   ========================================================================== */
+.cab {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cab-vidrio);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 1px solid rgb(30 49 82 / 0.1);
+  color: var(--azul);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cab { background: rgb(255 255 255 / 0.96); }
+}
+
+.cab__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--e-6);
+  height: var(--cab-alto);
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.cab__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  flex: none;
+  color: var(--azul);
+  text-decoration: none;
+}
+.cab__marca img { width: 62px; height: auto; }
+.cab__nombre {
+  display: grid;
+  font-family: var(--f-titulo);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.cab__nombre strong { font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.02em; }
+
+.cab__nav { margin-left: auto; }
+.cab__lista {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+  list-style: none;
+}
+.cab__lista a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  border-radius: var(--r-control);
+  color: var(--texto);
+  font-family: var(--f-titulo);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease;
+}
+/* Notebooks: el menú entra en una línea achicando márgenes, no partiendo nombres */
+@media (min-width: 1021px) and (max-width: 1340px) {
+  .cab__barra { gap: var(--e-4); }
+  .cab__lista a { padding: 0 var(--e-3); font-size: 1.0625rem; }
+}
+@media (min-width: 1021px) and (max-width: 1140px) {
+  .cab__barra { gap: var(--e-3); }
+  .cab__lista a { padding: 0 var(--e-2); font-size: 1rem; }
+}
+/* Página actual: filete dorado debajo, como la pestaña del catálogo abierta */
+.cab__lista a::after {
+  content: "";
+  position: absolute;
+  left: var(--e-4);
+  right: var(--e-4);
+  bottom: 6px;
+  height: 2px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-ui) var(--ease-salida);
+}
+.cab__lista a[aria-current="page"] { color: var(--azul); font-weight: 600; }
+.cab__lista a[aria-current="page"]::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .cab__lista a:hover::after { transform: scaleX(1); }
+}
+
+/* «Cotización personalizada» vive solo en el menú del celular y en el pie: hay que ir a buscarla */
+.cab__extra { display: none; }
+
+.cab__cta { flex: none; min-height: 48px; }
+
+.cab__abrir {
+  display: none;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  margin-left: auto;
+  padding: 0 var(--e-4) 0 var(--e-3);
+  border: 1.5px solid var(--linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--fondo);
+  color: var(--azul);
+  font-family: var(--f-titulo);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  touch-action: manipulation;
+  transition: transform var(--t-presion) var(--ease-salida);
+}
+.cab__abrir:active { transform: scale(0.97); }
+.cab__abrir svg { width: 24px; height: 24px; }
+/* Las dos rayas del menú giran hasta ser la cruz: los dos dibujos comparten el lugar */
+.cab__abrir { display: none; grid-template-columns: 24px auto; }
+.cab__abrir svg { grid-area: 1 / 1; transition: transform var(--t-ui) var(--ease-salida), opacity var(--t-rapido) ease; }
+.cab__abrir .icono-cerrar { opacity: 0; transform: rotate(-45deg); }
+.cab[data-abierto] .cab__abrir .icono-abrir { opacity: 0; transform: rotate(45deg); }
+.cab[data-abierto] .cab__abrir .icono-cerrar { opacity: 1; transform: none; }
+
+/* — Celular y tablet: botón «Menú» y hoja con la lista grande — */
+@media (max-width: 1020px) {
+  .cab__abrir:not([hidden]) { display: inline-grid; }
+  .cab__cta { display: none; }
+  .js .cab__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: calc(100svh - var(--cab-alto));
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--e-2) var(--margen) var(--e-6);
+    background: var(--fondo);
+    border-bottom: 1px solid var(--linea);
+    box-shadow: var(--sombra-2);
+  }
+  .js .cab[data-abierto] .cab__nav { display: block; }
+  .cab__lista { display: grid; gap: 0; }
+  .cab__lista li + li { border-top: 1px solid var(--linea); }
+  .cab__lista a {
+    width: 100%;
+    min-height: 60px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 1.375rem;
+  }
+  .cab__lista a::after { left: 0; right: auto; width: 40px; bottom: 10px; }
+  .cab__extra {
+    display: grid;
+    gap: var(--e-3);
+    margin-top: var(--e-5);
+    padding-top: var(--e-5);
+    border-top: 1px solid var(--linea);
+    color: var(--texto-suave);
+  }
+  .cab__extra .boton { width: 100%; }
+  /* Sin JS, la lista queda visible debajo de la marca */
+  html:not(.js) .cab__barra { flex-wrap: wrap; height: auto; padding-block: var(--e-3); }
+  html:not(.js) .cab__nav { width: 100%; }
+}
+@media (max-width: 760px) {
+  .cab__barra { gap: var(--e-3); }
+  .cab__marca img { width: 48px; }
+  .cab__nombre { font-size: 0.9375rem; }
+  .cab__nombre strong { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .cab[data-abierto] .cab__nav { animation: hoja-entra var(--t-ui) var(--ease-salida); }
+}
+@keyframes hoja-entra {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   Índice de líneas: una pestaña de color fija en el canto derecho, a la altura
+   que le toca a cada línea, como el índice al canto de un catálogo impreso.
+   ========================================================================== */
+body[data-linea]::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  z-index: 40;
+  width: var(--canto);
+  height: 12vh;
+  top: calc(var(--cab-alto) + 6vh + var(--indice, 0) * 14vh);
+  background: var(--canto-color, var(--azul));
+  pointer-events: none;
+}
+body[data-linea="edificios"] { --indice: 0; --canto-color: var(--linea-edificios); }
+body[data-linea="empresarial"] { --indice: 1; --canto-color: var(--linea-empresarial); }
+body[data-linea="modulo"] { --indice: 2; --canto-color: var(--linea-modulo); }
+body[data-linea="home"] { --indice: 3; --canto-color: var(--linea-home); }
+@media (max-width: 760px) { body[data-linea]::after { display: none; } }
+
+/* ==========================================================================
+   Portada de cada sección: la apertura de capítulo del catálogo.
+   Texto a la izquierda sobre blanco, lámina de foto a la derecha con su epígrafe.
+   ========================================================================== */
+.portada {
+  padding: var(--e-7) 0 var(--e-8);
+  border-bottom: 1px solid var(--linea);
+}
+.portada__grilla {
+  display: grid;
+  gap: var(--e-6) var(--e-8);
+  align-items: end;
+}
+.portada__texto { display: grid; gap: var(--e-5); align-content: start; }
+.portada__texto .titulo-mega { max-width: 14ch; }
+.portada__linea {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  font-size: var(--fs-chico);
+  color: var(--texto-suave);
+}
+.portada__linea::before {
+  content: "";
+  width: 28px;
+  height: var(--canto);
+  background: var(--canto-color, var(--azul));
+}
+.portada__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4) var(--e-6);
+  margin-top: var(--e-2);
+}
+.portada__foto { aspect-ratio: 4 / 3; }
+.portada__foto + .epigrafe { margin-top: var(--e-3); }
+
+@media (min-width: 900px) {
+  /* La portada entra entera en la primera pantalla, con aire abajo, también en notebooks
+     bajas (1288 × 620): los márgenes y la foto se miden contra el alto de la ventana. */
+  .portada {
+    --portada-arriba: clamp(24px, 6svh, 64px);
+    --portada-abajo: clamp(40px, 9svh, 96px);
+    padding: var(--portada-arriba) 0 var(--portada-abajo);
+  }
+  .portada__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
+  .portada__grilla--sin-foto { grid-template-columns: minmax(0, 1fr); }
+  .portada__texto { gap: clamp(12px, 3svh, 24px); }
+  .portada__texto .titulo-mega { font-size: clamp(2.5rem, min(5.6vw, 10svh), 5rem); }
+  .portada__foto {
+    aspect-ratio: auto;
+    height: clamp(260px, calc(100svh - var(--cab-alto) - var(--portada-arriba) - var(--portada-abajo) - 40px), 600px);
+  }
+}
+@media (max-width: 760px) {
+  .portada { padding: var(--e-5) 0 var(--e-6); }
+  .portada__texto { gap: var(--e-4); }
+  .portada__foto { aspect-ratio: 16 / 10; }
+  .portada .bajada { font-size: 1.0625rem; }
+}
+
+/* ==========================================================================
+   Pie: el colofón del catálogo
+   ========================================================================== */
+.pie {
+  /* En celulares con barra de inicio, el pie deja libre la zona segura de abajo */
+  padding: var(--e-8) 0 calc(var(--e-7) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linea);
+  background: var(--hoja);
+  font-size: var(--fs-chico);
+  color: var(--texto-suave);
+}
+.pie__grilla {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.pie__marca img { width: 150px; }
+.pie__marca p { margin-top: var(--e-4); max-width: 32ch; }
+.pie h2 {
+  margin-bottom: var(--e-4);
+  font-size: var(--fs-chico);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--texto);
+}
+.pie ul { list-style: none; display: grid; gap: var(--e-2); }
+.pie a { color: var(--azul); }
+.pie__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-4);
+  margin-top: var(--e-8);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--linea);
+  font-size: var(--fs-mini);
+}

@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Secciones · Edificios, Empresarial, Massone Módulo, Massone Home,
+   Realizar cotización y Cotización personalizada.
+
+   Regla del catálogo: la foto va a escuadra arriba y el texto debajo, sobre
+   blanco. Nunca texto encima de una foto con velo oscuro.
+   ========================================================================== */
+
+/* Las opciones arrancan apenas termina la portada */
+.opciones-sec { padding-bottom: var(--seccion); }
+
+/* — Ficha de catálogo genérica: foto arriba, texto abajo — */
+.tarjeta,
+.tarjeta-foto,
+.obra {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  color: var(--texto);
+  text-decoration: none;
+}
+.tarjeta__foto,
+.tarjeta-foto > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-1);
+  background: var(--hoja);
+}
+.tarjeta__foto img,
+.tarjeta-foto > img,
+.obra__foto img,
+.item__foto img { transition: transform 700ms var(--ease-salida); }
+.tarjeta__cuerpo { display: flex; flex: 1; flex-direction: column; gap: var(--e-3); padding-top: var(--e-2); }
+.tarjeta__cuerpo h2, .tarjeta__cuerpo h3 { color: var(--azul); }
+.tarjeta__cuerpo p { color: var(--texto-suave); font-size: var(--fs-chico); }
+.tarjeta__pie { margin-top: auto; padding-top: var(--e-3); }
+.tarjeta-foto h3, .obra__cuerpo h3 { font-size: var(--fs-3); color: var(--azul); }
+.tarjeta-foto p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 46ch; }
+.tarjeta-foto h3 { margin-top: var(--e-2); }
+.tarjeta-foto .enlace-accion { margin-top: var(--e-2); align-self: flex-start; }
+a.tarjeta:focus-visible, .tarjeta-foto:focus-visible, .obra:focus-visible { outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  a.tarjeta:hover .tarjeta__foto img,
+  .tarjeta-foto:hover > img,
+  .obra:hover .obra__foto img { transform: scale(1.025); }
+  .tarjeta__foto, .tarjeta-foto, .obra { overflow: visible; }
+}
+/* La foto se recorta en su propio marco para que el zoom no se salga */
+.tarjeta__foto { overflow: hidden; }
+.tarjeta-foto, .obra { isolation: isolate; }
+.tarjeta-foto > img { clip-path: inset(0 round var(--r-1)); }
+
+.grilla-3 { display: grid; gap: var(--e-6) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+
+/* ============ EDIFICIOS ============ */
+/* Cada obra es una ficha: la foto real arriba y, unido a ella, un panel claro con el texto y el
+   edificio parado a la derecha. El dibujo nunca pisa la foto ni el texto: sobre el panel se lee
+   entero, con sus azules. Los tres miden lo mismo de base (--edificio), así que están a la misma
+   escala y apoyados a la misma altura: el tamaño de la obra se compara de un vistazo.
+   La altura de la foto sale de lo que queda de pantalla, para que la ficha entre completa. */
+.opciones-sec { --edificio: 128px; --foto-obra: clamp(120px, calc(100svh - var(--cab-alto) - 340px), 320px); padding-top: clamp(18px, 3.6svh, 56px); }
+.opciones-sec .cabeza-seccion { margin-bottom: clamp(14px, 2.8svh, 36px); }
+@media (min-width: 761px) {
+  .opciones-sec .cabeza-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-1) var(--e-6); }
+  .opciones-sec .bajada { max-width: 46ch; font-size: 1.0625rem; line-height: 1.45; }
+}
+.obras { display: grid; gap: var(--e-5); }
+.obra { gap: 0; border-radius: var(--r-3); background: var(--panel-obra); --panel-obra: #EDF0F6; }
+.obra__foto { display: block; height: var(--foto-obra); border-radius: var(--r-3) var(--r-3) 0 0; }
+.obra__foto img { width: 100%; height: 100%; object-fit: cover; }
+.obra__panel {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--edificio);
+  column-gap: var(--e-2);
+  min-height: calc(var(--edificio) * 1.55 + 20px); /* lo que mide la torre */
+  padding: 0 var(--e-3) 0 var(--e-5);
+}
+.obra__cuerpo { display: grid; align-content: start; gap: var(--e-1); padding-block: var(--e-4); }
+.obra__grafico { align-self: end; padding-bottom: 10px; }
+.obra__grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
+.obra__grafico .v-izq.v-suelo { fill: var(--azul-500); }
+.obra__grafico .v-der.v-suelo { fill: var(--azul); }
+.obra__grafico .v-techo.v-suelo { fill: var(--azul-200); }
+@media (min-width: 1101px) { .obras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablet: fichas acostadas, la foto a la izquierda */
+@media (min-width: 640px) and (max-width: 1100px) {
+  .opciones-sec { --edificio: 102px; }
+  .obras { gap: 14px; }
+  .obra__cuerpo { align-content: center; padding-block: var(--e-3); }
+  .obra { flex-direction: row; }
+  .obra__foto { flex: none; width: 38%; height: auto; border-radius: var(--r-3) 0 0 var(--r-3); position: relative; }
+  .obra__foto img { position: absolute; inset: 0; }
+  .obra__panel { min-height: calc(var(--edificio) * 1.55 + 14px); padding-right: var(--e-5); }
+}
+@media (max-width: 639px) {
+  .opciones-sec { --edificio: 112px; --foto-obra: clamp(130px, 23svh, 200px); }
+  .obra__panel { padding-inline: var(--e-4) var(--e-2); }
+}
+.v-izq { fill: var(--azul-700); }
+.v-der { fill: var(--azul-900); }
+.v-techo { fill: var(--azul-200); }
+.v-izq.v-suelo { fill: var(--azul-200); }
+.v-der.v-suelo { fill: var(--linea-fuerte); }
+.v-techo.v-suelo { fill: var(--azul-100); }
+.v-izq.v-losa { fill: var(--azul-200); }
+.v-der.v-losa { fill: var(--azul-500); }
+.v-techo.v-losa { fill: #fff; }
+.v-vidrio { fill: var(--azul-500); }
+.v-luz-i { fill: var(--dorado-claro); }
+.v-luz-d { fill: var(--dorado); }
+.v-tronco { fill: none; stroke: var(--azul); stroke-width: 1.2; }
+.v-copa { fill: var(--dorado); }
+.v-copa-luz { fill: var(--dorado-claro); }
+.obra__grafico .piso { opacity: 0; transition: opacity var(--t-ui) ease; transition-delay: calc(var(--p) * 28ms); }
+.obra:focus-visible .piso { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .obra:hover .piso { opacity: 1; } }
+/* En pantallas táctiles no hay «señalar»: se encienden cuando la obra aparece */
+@media (hover: none) { .obra.visible .piso { opacity: 1; transition-delay: calc(400ms + var(--p) * 45ms); } }
+.obra__cuerpo h3 { font-size: 1.5rem; white-space: nowrap; }
+.obra__cuerpo p { color: var(--texto-suave); font-size: 0.9375rem; line-height: 1.42; }
+.obra__rango { font-family: var(--f-titulo); font-weight: 600; font-size: var(--fs-4); }
+.obra .enlace-accion { margin-top: var(--e-1); justify-self: start; }
+
+/* Cada unidad es una lámina del catálogo: la foto arriba y, pegado, el panel azul de la
+   línea Edificios (como las láminas del inicio). El nombre va grande en blanco y lo que
+   lleva, un componente por renglón, en blanco sobre azul con la tilde dorada. */
+.unidad { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.unidad__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--azul);
+  color: #fff;
+}
+.unidad__item .foto { aspect-ratio: 1; max-height: calc(100svh - var(--cab-alto) - 340px); border-radius: 0; }   /* cuadrada, como las tarjetas de la tienda */
+.unidad__item h3 {
+  padding: var(--e-5) var(--e-5) var(--e-3);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.unidad__item ul { list-style: none; display: grid; padding: 0 var(--e-5) var(--e-5); }
+.unidad__item li {
+  position: relative;
+  padding-block: var(--e-3);
+  padding-left: calc(20px + var(--e-3));
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
+}
+.unidad__item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--e-3) + 2px);
+  width: 20px;
+  height: 20px;
+  background: var(--dorado-claro);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.unidad__item li .a-confirmar { margin-left: var(--e-1); white-space: nowrap; }
+
+/* Colocación: tabla de condiciones, como la hoja de especificaciones */
+.colocacion {
+  display: grid;
+  margin-top: var(--e-8);
+  border-top: 1px solid var(--linea-fuerte);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.colocacion > div { padding: var(--e-5) var(--e-5) var(--e-5) 0; border-bottom: 1px solid var(--linea); }
+.colocacion h3 { font-size: var(--fs-4); margin-bottom: var(--e-2); color: var(--azul); }
+.colocacion p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 36ch; }
+
+.referencias { display: grid; gap: var(--e-7) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.referencia { display: grid; gap: var(--e-3); align-content: start; }
+.referencia .foto { aspect-ratio: 1; max-height: calc(100svh - var(--cab-alto) - 200px); }
+.referencia h3 { font-size: var(--fs-4); padding-top: var(--e-3); border-top: 1px solid var(--linea); }
+.referencia p { font-size: var(--fs-chico); color: var(--texto-suave); }
+
+/* Mini proceso de obra (plano → cotización → relevamiento): es una secuencia, lleva número */
+.pasos-obra {
+  list-style: none;
+  display: grid;
+  border-top: 2px solid var(--azul);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  counter-reset: po;
+}
+.pasos-obra li {
+  counter-increment: po;
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  padding: var(--e-5) var(--e-5) var(--e-5) 0;
+}
+.pasos-obra li::before {
+  content: counter(po, decimal-leading-zero);
+  font-family: var(--f-titulo);
+  font-size: var(--fs-mini);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dorado-texto);
+}
+.pasos-obra h3 { font-size: var(--fs-3); color: var(--azul); }
+.pasos-obra p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 34ch; }
+
+/* ============ EMPRESARIAL ============
+   Lo que hacemos para tu oficina: una muestra de trabajos hechos, como las láminas de obra de un
+   catálogo. La foto manda; debajo, solo el nombre del mueble y la empresa.
+   Tres salas de una pantalla, con ritmo: angosta y ancha, una entera a todo el ancho, ancha y
+   angosta. Las fotos de cada sala tienen el mismo alto y los epígrafes quedan en la misma línea.
+   En celular, una pieza debajo de la otra, alternando apaisada y vertical. */
+.muestra {
+  --util: calc(100svh - var(--cab-alto) - 1px);
+  --contenido: min(100vw - 2 * var(--margen), var(--ancho));
+  --calle: clamp(20px, 2.6vw, 44px);
+  --aire: clamp(20px, 4.6svh, 64px);
+  --nombre: clamp(1.375rem, min(1.9vw, 3.8svh), 1.875rem);   /* 22 → 30 */
+  --empresa: clamp(1rem, min(1.25vw, 2.6svh), 1.125rem);       /* 16 → 18 */
+  /* Pie: margen y aire (24), nombre, separación (4) y empresa */
+  --pie: calc(24px + var(--nombre) * 1.15 + 4px + var(--empresa) * 1.4 + 4px);
+  /* Alto de las fotos: lo que deja la pantalla, sin volverlas más altas que anchas */
+  --alto: min(var(--util) - 2 * var(--aire) - var(--pie), (var(--contenido) - var(--calle)) * 0.6667 * 0.8);
+}
+.muestra__titulo { max-width: 12ch; font-size: clamp(1.875rem, min(3.4vw, 6.4svh), 3.25rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.pieza { margin: 0; scroll-margin-top: var(--cab-alto); }
+.pieza__foto .foto { height: 100%; }
+.pieza__foto img { position: absolute; inset: 0; }
+/* Pie de obra: el nombre del mueble en el título del sitio y, debajo, la empresa */
+.pieza__pie {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 4px;
+  min-height: calc(var(--pie) - 12px);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linea);
+}
+.pieza__pie strong {
+  font-family: var(--f-titulo);
+  font-size: var(--nombre);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+.pieza__pie .a-confirmar { font-size: var(--empresa); line-height: 1.4; }
+
+.sala { padding-block: var(--aire); }
+@media (min-width: 701px) {
+  .sala { display: grid; column-gap: var(--calle); align-items: end; }
+  .sala--abre { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto; }
+  .sala--abre .muestra__titulo { grid-column: 1; grid-row: 1; align-self: start; }
+  .sala--abre .pieza--angosta { grid-column: 1; grid-row: 2; }
+  .sala--abre .pieza--ancha { grid-column: 2; grid-row: 1 / 3; }
+  .sala--cierra { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .pieza--ancha .pieza__foto, .pieza--entera .pieza__foto { height: var(--alto); }
+  /* La angosta de la primera sala comparte el alto con el título; termina a la par de la ancha */
+  .sala--abre .pieza--angosta .pieza__foto { height: calc(var(--alto) * 0.62); }
+  .sala--cierra .pieza--angosta .pieza__foto { height: calc(var(--alto) * 0.78); }
+  .sala--entera { padding-top: 0; }
+  .pieza--entera .pieza__foto { height: min(var(--alto), var(--contenido) / 2.1); }
+}
+@media (max-width: 700px) {
+  .muestra { --aire: clamp(16px, 3svh, 28px); }
+  .muestra__titulo { margin-bottom: 4px; font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  /* Las salas se disuelven: queda una sola columna de piezas, cada una menor que la pantalla */
+  .muestra > .envoltura { display: grid; gap: clamp(24px, 4.4svh, 40px); padding-block: clamp(32px, 6svh, 48px); }
+  .sala { display: contents; }
+  .pieza__foto { aspect-ratio: 4 / 3; max-height: calc(var(--util) - var(--pie) - 32px); }
+  .pieza--angosta .pieza__foto { aspect-ratio: 4 / 5; width: 82%; }
+  .sala--cierra .pieza--angosta { justify-self: end; width: 100%; }
+  .sala--cierra .pieza--angosta .pieza__foto { margin-left: auto; }
+}
+
+/* Cómo trabajamos: la única banda azul de la página, antes del formulario */
+.garantias { padding: var(--e-8) 0; background: var(--azul-900); color: #fff; }
+.garantias .titulo-2 { color: #fff; }
+.garantias__lista {
+  list-style: none;
+  display: grid;
+  gap: var(--e-5) var(--e-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin-top: var(--e-6);
+}
+.garantias__lista li { display: grid; gap: var(--e-2); padding-top: var(--e-4); border-top: 1px solid rgb(255 255 255 / 0.22); }
+.garantias__lista strong { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; color: var(--dorado-claro); }
+.garantias__lista span { font-size: var(--fs-chico); color: var(--texto-invertido-suave); }
+
+/* ============ REALIZAR COTIZACIÓN: elegir la línea ============ */
+.lineas { display: grid; gap: var(--e-7) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lineas .tarjeta { border-top: var(--canto) solid var(--canto-color, var(--azul)); padding-top: var(--e-4); }
+.lineas .tarjeta:nth-child(1) { --canto-color: var(--linea-edificios); }
+.lineas .tarjeta:nth-child(2) { --canto-color: var(--linea-empresarial); }
+.lineas .tarjeta:nth-child(3) { --canto-color: var(--linea-modulo); }
+.lineas .tarjeta:nth-child(4) { --canto-color: var(--linea-home); }
+.lineas .tarjeta__foto { aspect-ratio: 1; max-height: calc(100svh - var(--cab-alto) - 340px); }
+.linea__dl { display: grid; gap: var(--e-3); margin: var(--e-2) 0 0; font-size: var(--fs-chico); }
+.linea__dl div { display: grid; gap: 2px; padding-top: var(--e-3); border-top: 1px solid var(--linea); }
+.linea__dl dt { font-size: var(--fs-mini); color: var(--texto-suave); }
+.linea__dl dd { color: var(--texto); }
+.linea-secundaria {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-8);
+  padding: var(--e-6);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--r-2);
+}
+@media (min-width: 900px) {
+  .linea-secundaria { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+.linea-secundaria h2 { font-size: var(--fs-3); color: var(--azul); }
+.linea-secundaria p { color: var(--texto-suave); font-size: var(--fs-chico); max-width: 70ch; }
+
+@media (max-width: 760px) {
+  .opciones-sec .cabeza-seccion { margin-bottom: var(--e-5); gap: var(--e-2); }
+}
