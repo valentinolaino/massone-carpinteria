@@ -963,6 +963,25 @@
     height: 104px;
     padding: var(--space-3);
   }
+
+  .process-sequence-strip {
+    overflow-x: auto;
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    scrollbar-width: none;
+  }
+
+  .process-sequence-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .process-seq-pill {
+    flex-shrink: 0;
+  }
+
+  .process-seq-arrow {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 380px) {
