@@ -905,6 +905,14 @@
       const el = document.createElement('div');
       el.className = 'general-order-item';
       el.innerHTML = `
+        <img
+          src="${item.img || 'assets/img/modulos-bajos.jpg'}"
+          alt="${item.typeName}"
+          class="general-order-item-img"
+          loading="lazy"
+          width="64"
+          height="64"
+        />
         <div>
           <strong>${item.typeName}</strong> (${itemLine === 'home' ? 'Home' : 'Modulares'})<br>
           <span>${item.height}×${item.width}×${item.depth} cm · ${item.color}</span><br>

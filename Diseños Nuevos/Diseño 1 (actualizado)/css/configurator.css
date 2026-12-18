@@ -540,12 +540,12 @@
 
 /* Carrito / Lista general de pedido */
 .general-order-box {
-  margin-top: var(--space-10);
+  margin-top: var(--space-12);
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
   border-top: 4px solid var(--color-navy);
   border-radius: var(--radius-md);
-  padding: var(--space-6);
+  padding: var(--space-8);
   box-shadow: var(--shadow-sm);
 }
 
@@ -555,28 +555,45 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 
 .general-order-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
 }
 
 .general-order-item {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: var(--text-xs);
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.general-order-item:hover {
+  border-color: var(--color-gold-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.general-order-item-img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  background-color: #ffffff;
 }
 
 .general-order-actions {
@@ -584,6 +601,14 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
+  margin-top: var(--space-2);
+}
+
+.general-order-actions .btn {
+  padding: 0.875rem 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 48px;
 }
 
 .tab-remove-icon {
@@ -732,6 +757,20 @@
   gap: var(--space-3);
 }
 
+/* Botón "Sumar al pedido general" con mayor jerarquía visual */
+#btn-add-general-order {
+  background-color: var(--color-gold);
+  color: var(--color-navy-dark);
+  border: 1px solid var(--color-gold-deep);
+  box-shadow: 0 2px 8px rgba(201, 162, 39, 0.3);
+}
+
+#btn-add-general-order:hover {
+  background-color: var(--color-gold-hover);
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.4);
+  transform: translateY(-1px);
+}
+
 .summary-disclaimer {
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
@@ -790,6 +829,22 @@
 
   .general-order-list {
     grid-template-columns: 1fr;
+  }
+
+  .general-order-item {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .general-order-item-img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .general-order-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

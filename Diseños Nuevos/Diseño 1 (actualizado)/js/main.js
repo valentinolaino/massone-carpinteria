@@ -199,7 +199,7 @@ window.MassoneUI = {
   updateHeaderCartBadge
 };
 
-/* Volver arriba real: el ancla apunta al header position:fixed,
+/* Volver arriba real (footer): el ancla apunta al header position:fixed,
    por lo que el fragmento #top no mueve la página. Scroll directo al tope. */
 document.addEventListener('DOMContentLoaded', () => {
   const backToTop = document.querySelector('.back-to-top');
