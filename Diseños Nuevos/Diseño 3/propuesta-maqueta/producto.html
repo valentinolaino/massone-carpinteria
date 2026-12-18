@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mueble · Carpintería Massone</title>
+<meta name="description" content="Elegí medida y color y sumalo al carrito.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=8ac773fc">
+<link rel="stylesheet" href="css/base.css?v=b35c19e2">
+<link rel="stylesheet" href="css/cabecera.css?v=65e41c7f">
+<link rel="stylesheet" href="css/carrito.css?v=44dedbaf">
+<link rel="stylesheet" href="css/tienda.css?v=2f00119c">
+<link rel="stylesheet" href="css/formulario.css?v=6e68bf2c">
+<link rel="stylesheet" href="css/movimiento.css?v=b388d7d4">
+<script src="js/activar.js?v=b791568f"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__barra">
+    <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
+      <img src="assets/img/isotipo.png" alt="" width="240" height="155">
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
+    </a>
+    <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="massone-modulo.html">Massone Módulo</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </nav>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
+    <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="ficha-prod" aria-live="polite" data-producto-pagina>
+    <div class="envoltura">
+      <noscript><p class="aviso">Para elegir medida y color y sumar al carrito hace falta JavaScript. Podés consultar por WhatsApp desde <a href="massone-home.html">Massone Home</a> o <a href="massone-modulo.html">Massone Módulo</a>.</p></noscript>
+      <p class="ficha-prod__cargando" data-cargando>Cargando el mueble…</p>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__grilla">
+      <div class="pie__marca">
+        <img src="assets/img/logo-massone.png" alt="Carpintería Massone" width="640" height="370" loading="lazy">
+        <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Mail: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Instagram: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Taller: <span class="a-confirmar">[dirección a confirmar]</span></li>
+          <li>Trabajamos en todas las zonas.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cómo pedimos</h2>
+        <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© Carpintería Massone · Propuesta de diseño 3 para revisión</span>
+      <span>Fotos de ejemplo con licencia libre: no son obras de Massone (ver CREDITOS.md).</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/contacto.js?v=43b80734" defer></script>
+<script src="js/menu.js?v=21701b07" defer></script>
+<script src="js/productos.js?v=449b9837" defer></script>
+<script src="js/carrito.js?v=291d1428" defer></script>
+<script src="js/ir-a.js?v=e9d98366" defer></script>
+<script src="js/desplegable.js?v=0bc62c6e" defer></script>
+<script src="js/producto.js?v=3446b199" defer></script>
+</body>
+</html>

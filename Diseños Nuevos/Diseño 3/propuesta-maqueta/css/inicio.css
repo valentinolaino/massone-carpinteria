@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Inicio
+   1. La lámina de la manzana: una maqueta con las cuatro líneas a la vista y
+      sus llamados, como en un catálogo técnico.
+   2. Taller (bloque azul con foto y ficha técnica), plazo, proceso, preguntas.
+   ========================================================================== */
+
+/* — 1. Las cuatro líneas: la primera pantalla entera, con aire abajo — */
+.inicio { overflow-x: clip; }
+.inicio__titulo { font-size: clamp(1.875rem, min(3vw, 5.8svh), 2.75rem); letter-spacing: -0.03em; }
+.inicio__bajada { color: var(--texto-suave); font-size: 1.0625rem; line-height: 1.5; }
+
+/* La lámina de la manzana: una maqueta en axonometría con las cuatro líneas construidas en el
+   mismo terreno, y cada una señalada con su línea de referencia, su nombre y su foto, como en
+   una lámina de catálogo técnico. Tres columnas: llamados, maqueta, llamados.
+   El dibujo sale de herramientas/maqueta.py; el movimiento, de js/manzana.js. */
+.manzana {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 296px) minmax(0, 1fr) minmax(0, 296px);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "titulo lamina bajada" "a lamina c" "b lamina d";
+  column-gap: var(--e-5);
+  row-gap: clamp(14px, 3svh, 36px);
+  height: calc(100svh - var(--cab-alto));
+  min-height: 520px;
+  max-height: 900px;
+  padding-block: clamp(20px, 4.4svh, 52px) clamp(24px, 5svh, 56px);
+}
+.manzana .inicio__titulo { grid-area: titulo; position: relative; z-index: 2; white-space: nowrap; }
+@media (max-width: 900px) { .manzana .inicio__titulo { white-space: normal; } }
+.manzana .inicio__bajada { grid-area: bajada; align-self: start; padding-top: 0.2em; }
+.manzana__nav, .manzana__lineas { display: contents; list-style: none; }
+.manzana__item:nth-child(1) { grid-area: a; }
+.manzana__item:nth-child(2) { grid-area: b; }
+.manzana__item:nth-child(3) { grid-area: c; }
+.manzana__item:nth-child(4) { grid-area: d; }
+.manzana__item { position: relative; z-index: 2; align-self: center; min-width: 0; }
+
+.manzana__lamina { grid-area: lamina; position: relative; min-width: 0; min-height: 0; }
+.manzana__dibujo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(118%, 780px);
+  height: 100%;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+.manzana__guias { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.manzana__guias path { fill: none; stroke: var(--azul-500); stroke-width: 1.5; transition: stroke var(--t-ui) ease; }
+.manzana__guias circle { fill: var(--fondo); stroke: var(--azul-500); stroke-width: 1.5; transition: fill var(--t-ui) ease, stroke var(--t-ui) ease; }
+.manzana__guias [data-activa] path { stroke: var(--dorado); stroke-width: 2.5; }
+.manzana__guias [data-activa] circle { fill: var(--dorado-claro); stroke: var(--dorado); stroke-width: 2.5; }
+
+/* El llamado: nombre sobre el filete que sigue hasta el dibujo; debajo, la foto real y qué es */
+.llamado {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: var(--e-3) var(--e-4);
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+.llamado__nombre {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-bottom: var(--e-2);
+  border-bottom: 1.5px solid var(--azul-500);
+  color: var(--azul);
+  font-family: var(--f-titulo);
+  font-size: clamp(1.5rem, min(2.1vw, 4.2svh), 1.875rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.llamado__nombre::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 280ms var(--ease-salida);
+}
+.manzana__item:nth-child(n+3) .llamado__nombre::after { transform-origin: 100% 50%; }
+.llamado[data-activa] .llamado__nombre::after { transform: scaleX(1); }
+.llamado__nombre .icono { width: 22px; height: 22px; transition: transform var(--t-ui) var(--ease-salida); }
+.llamado[data-activa] .llamado__nombre .icono { transform: translateX(4px); }
+.llamado__foto { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-2); background: var(--hoja); }
+.llamado__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-salida); }
+.llamado[data-activa] .llamado__foto img { transform: scale(1.06); }
+.llamado__texto { font-size: 0.9375rem; line-height: 1.4; }
+.llamado__texto strong { color: var(--texto); }
+.llamado:active { transform: scale(0.985); }
+.llamado { transition: transform var(--t-presion) var(--ease-salida); }
+.llamado:focus-visible { outline-offset: 8px; }
+
+/* — Maqueta: cada lote se levanta de la mesa cuando su línea está señalada — */
+.lote { cursor: pointer; outline: none; }
+.lote__alza { transition: transform var(--t-panel) var(--ease-cajon), opacity var(--t-ui) ease; }
+.lote[data-activa] .lote__alza { transform: translateY(-9px); }
+.manzana[data-elegida] .lote:not([data-activa]) .lote__alza { opacity: 0.42; }
+.lote[data-activa] .piso { opacity: 1; transition-delay: calc(60ms + var(--p) * 40ms); }
+.lote__pin { fill: none; }
+.piso { opacity: 0; transition: opacity var(--t-ui) ease; }
+.lote[data-linea="edificios"] { --l1: var(--azul-500); --l2: var(--azul); }
+.lote[data-linea="empresarial"] { --l1: #7089B4; --l2: var(--azul-500); }
+.lote[data-linea="modulo"] { --l1: var(--dorado); --l2: #8A6D27; }
+.lote[data-linea="home"] { --l1: var(--dorado-claro); --l2: var(--dorado); }
+.v-izq { fill: var(--azul-700); }
+.v-der { fill: var(--azul-900); }
+.v-techo { fill: var(--azul-200); }
+.v-izq.v-lote { fill: var(--l1); }
+.v-der.v-lote { fill: var(--l2); }
+.v-techo.v-lote { fill: #fff; }
+.v-izq.v-mesa { fill: var(--azul-200); }
+.v-der.v-mesa { fill: var(--linea-fuerte); }
+.v-techo.v-mesa { fill: var(--azul-100); }
+.v-izq.v-muro { fill: #D5DDE9; }
+.v-der.v-muro { fill: #C0CADB; }
+.v-techo.v-muro { fill: var(--azul); }
+.v-izq.v-claro { fill: #fff; }
+.v-der.v-claro { fill: var(--azul-200); }
+.v-techo.v-claro { fill: #fff; }
+.v-izq.v-madera { fill: var(--linea-home); }
+.v-der.v-madera { fill: var(--dorado); }
+.v-techo.v-madera { fill: #EBD9A6; }
+.v-izq.v-camion { fill: #fff; }
+.v-der.v-camion { fill: var(--azul-200); }
+.v-techo.v-camion { fill: #fff; }
+.v-camion { stroke: var(--azul); stroke-width: 0.5; stroke-linejoin: round; }
+.v-piso-azul { fill: #EEF1F6; }
+.v-piso-madera { fill: var(--dorado-100); }
+.v-alfombra { fill: var(--azul-200); }
+.v-vidrio { fill: var(--azul-500); }
+.v-frente { fill: var(--azul-100); }
+.v-hueco { fill: var(--azul-900); }
+.v-cajon { fill: var(--azul-500); }
+.v-tirador { fill: var(--dorado); }
+.v-luz-i { fill: var(--dorado-claro); }
+.v-luz-d { fill: var(--dorado); }
+.v-rueda { fill: var(--azul-900); }
+.v-tronco { fill: none; stroke: var(--azul); stroke-width: 1.2; }
+.v-copa { fill: var(--dorado); }
+.v-copa-luz { fill: var(--dorado-claro); }
+.v-calle { fill: none; stroke: #fff; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.v-cota { fill: var(--azul); font-family: var(--f-titulo); font-size: 5.6px; font-weight: 700; text-anchor: middle; }
+.v-cota-linea { fill: none; stroke: var(--azul); stroke-width: 0.6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lote__entra { animation: lote-entra 620ms var(--ease-cajon) backwards; }
+  .lote[data-linea="empresarial"] .lote__entra { animation-delay: 70ms; }
+  .lote[data-linea="modulo"] .lote__entra { animation-delay: 110ms; }
+  .lote[data-linea="home"] .lote__entra { animation-delay: 170ms; }
+}
+@keyframes lote-entra { from { transform: translateY(-26px); } }
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .manzana { grid-template-columns: minmax(0, 240px) minmax(0, 1fr) minmax(0, 240px); column-gap: var(--e-4); }
+  .manzana .inicio__titulo { font-size: 1.75rem; }
+  .llamado { grid-template-columns: 76px minmax(0, 1fr); gap: var(--e-2) var(--e-3); }
+  .llamado__texto { font-size: 0.875rem; }
+}
+/* Celular y tablet: la maqueta arriba y los cuatro llamados en lista debajo. Una ficha del
+   color del lote une cada renglón con su lugar en el dibujo. */
+@media (max-width: 900px) {
+  .manzana {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "titulo" "bajada" "lamina" "lista";
+    row-gap: var(--e-2);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-block: var(--e-4) var(--e-5);
+  }
+  .inicio__titulo { font-size: 1.75rem; }
+  .inicio__bajada { font-size: 1rem; line-height: 1.4; }
+  /* 512px es lo que ocupan la cabecera, el título y los cuatro renglones */
+  .manzana__lamina { height: clamp(160px, calc(100svh - 512px), 360px); }
+  .inicio__elegi { display: none; }
+  .manzana__dibujo { width: 100%; }
+  .manzana__nav { grid-area: lista; display: block; }
+  .manzana__lineas { display: grid; }
+  .manzana__item { grid-area: auto !important; border-top: 1px solid var(--linea); }
+  .manzana__guias { display: none; }
+  .llamado { grid-template-columns: 76px minmax(0, 1fr); gap: 0 var(--e-3); align-items: center; padding-block: 6px; touch-action: manipulation; }
+  .llamado__foto { grid-row: 1 / span 2; }
+  .llamado__nombre { grid-column: 2; align-self: end; padding: 0; border: 0; font-size: 1.1875rem; }
+  .llamado__nombre::after { display: none; }
+  .llamado__nombre .icono { flex: none; color: var(--azul-500); }
+  .llamado__texto { grid-column: 2; align-self: start; font-size: 0.875rem; line-height: 1.3; }
+  .llamado__texto strong { font-weight: 400; color: var(--texto-suave); }
+  .llamado__desc { display: none; }
+  .llamado__nombre > span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 2px;
+    background: var(--ficha);
+    transform: rotate(45deg);
+  }
+  .llamado[data-linea="edificios"] { --ficha: var(--azul); }
+  .llamado[data-linea="empresarial"] { --ficha: #7089B4; }
+  .llamado[data-linea="modulo"] { --ficha: #8A6D27; }
+  .llamado[data-linea="home"] { --ficha: var(--dorado-claro); }
+}
+@media (min-width: 560px) and (max-width: 900px) {
+  .manzana__lamina { height: clamp(230px, 36svh, 440px); }
+  .manzana__lineas { grid-template-columns: 1fr 1fr; column-gap: var(--e-5); }
+}
+
+/* — 2. Taller: bloque azul con foto y ficha técnica — */
+.taller {
+  padding-block: var(--seccion);
+  background: var(--azul-900);
+  color: var(--texto-invertido);
+}
+.taller__grilla { display: grid; gap: var(--e-7) var(--e-8); align-items: center; }
+.taller__texto { display: grid; gap: var(--e-5); }
+.taller__texto .titulo-1 { max-width: 18ch; }
+.taller__datos { margin-top: var(--e-3); }
+.taller__foto { aspect-ratio: 4 / 3; background: var(--azul); }
+.taller .epigrafe { border-color: rgb(255 255 255 / 0.16); color: var(--texto-invertido-suave); }
+.taller .epigrafe strong { color: #fff; }
+@media (min-width: 960px) {
+  .taller__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .taller__foto { aspect-ratio: 5 / 4; }
+}
+
+.taller__datos .celdas { font-size: 1rem; }
+
+/* — Plazo: la regla mide 20 de 30 días — */
+.plazo__grilla { display: grid; gap: var(--e-7) var(--e-9); align-items: center; }
+@media (min-width: 960px) { .plazo__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.plazo__cifra { display: flex; align-items: baseline; gap: var(--e-3); color: var(--azul); }
+.plazo__numero {
+  font-family: var(--f-titulo);
+  font-size: clamp(6rem, 15vw, 12rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.plazo__unidad { font-family: var(--f-titulo); font-size: var(--fs-2); font-weight: 600; color: var(--texto-suave); }
+/* La regla es un instrumento de medida: las rayas marcan cada día */
+.plazo__regla {
+  position: relative;
+  height: 28px;
+  margin-top: var(--e-6);
+  border-bottom: 2px solid var(--azul);
+  background: repeating-linear-gradient(90deg, var(--linea-fuerte) 0 1px, transparent 1px calc(100% / 30));
+  background-size: 100% 10px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+.plazo__relleno {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 8px;
+  background: var(--dorado);
+  transform: scaleX(0.6667);
+  transform-origin: left;
+}
+.plazo__escala {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--e-2);
+  font-size: var(--fs-mini);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.plazo__texto { display: grid; gap: var(--e-4); }
+.plazo__obras { padding-top: var(--e-4); border-top: 1px solid var(--linea); color: var(--texto-suave); max-width: 56ch; }
+.plazo__obras strong { color: var(--texto); }
+
+/* — Del plano a la entrega: los siete pasos —
+   Base (sin JavaScript o con movimiento reducido): una lista de láminas, foto y texto.
+   Guiado (.pasos--guiado, lo activa pasos.js): la sección se fija en pantalla y el scroll
+   hace girar un carrusel horizontal, un paso por tramo. Cada lámina entra entera, con aire
+   arriba y abajo, también a 1288 × 620. */
+.pasos { background: var(--hoja); border-block: 1px solid var(--linea); }
+.pasos__escena { display: grid; gap: var(--e-6); padding-block: var(--seccion); }
+.pasos__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-6); }
+.pasos__cabeza .titulo-2 { color: var(--azul); max-width: 22ch; text-wrap: balance; }
+.pasos__bajada { color: var(--texto-suave); max-width: 44ch; }
+.pasos__lista { list-style: none; display: grid; gap: var(--e-5); }
+.paso {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--fondo);
+  box-shadow: 0 1px 2px rgb(18 29 49 / 0.06), 0 8px 24px -12px rgb(18 29 49 / 0.18);
+}
+.paso__foto { aspect-ratio: 16 / 10; border-radius: 0; }
+.paso__foto img { width: 100%; height: 100%; object-fit: cover; }
+.paso__texto {
+  display: grid;
+  align-content: center;
+  gap: var(--e-3);
+  padding: clamp(20px, 3vw, 40px);
+}
+.paso__num {
+  font-family: var(--f-titulo);
+  font-size: clamp(2.75rem, min(6vw, 11svh), 5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dorado-texto); /* dorado oscuro: 6.3:1 sobre blanco */
+}
+.paso__titulo { font-size: var(--fs-2); line-height: 1.05; color: var(--azul); }
+.paso__desc { font-size: var(--fs-lead); line-height: 1.5; color: var(--texto); max-width: 34ch; }
+@media (min-width: 900px) {
+  .paso { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .paso__foto { aspect-ratio: auto; min-height: 320px; }
+}
+
+/* — Modo guiado por el scroll — */
+.pasos--guiado {
+  /* Cada paso ocupa un tramo de scroll; la pista es la escena más seis tramos */
+  --escena: calc(100svh - var(--cab-alto));
+  --tramo: 62svh;
+  border-block: 0;
+}
+.pasos--guiado .pasos__pista { height: calc(var(--escena) + 6 * var(--tramo)); }
+.pasos--guiado .pasos__escena {
+  position: sticky;
+  top: var(--cab-alto);
+  height: var(--escena);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 3svh, 28px);
+  padding-block: clamp(20px, 5svh, 48px) clamp(24px, 6svh, 56px);
+  overflow: hidden;
+}
+.pasos--guiado .pasos__ventana { min-height: 0; overflow: hidden; }
+.pasos--guiado .pasos__lista {
+  display: flex;
+  gap: var(--e-5);
+  height: 100%;
+  transition: transform var(--t-panel) var(--ease-cajon);
+  will-change: transform;
+}
+.pasos--guiado .paso {
+  flex: 0 0 min(84%, 1040px);
+  height: 100%;
+  transition: opacity var(--t-panel) var(--ease-cajon), transform var(--t-panel) var(--ease-cajon);
+}
+.pasos--guiado .paso:not(.actual) { opacity: 0.38; transform: scale(0.96); }
+/* Lo ya recorrido sale por la izquierda y no deja un canto suelto en el borde */
+.pasos--guiado .paso.pasado { opacity: 0; }
+.pasos--guiado .paso__foto { min-height: 0; height: 100%; aspect-ratio: auto; }
+@media (min-width: 900px) {
+  .pasos--guiado .paso { grid-template-rows: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .pasos--guiado { --tramo: 58svh; }
+  .pasos--guiado .paso { flex-basis: 86%; grid-template-rows: minmax(0, 1fr) auto; }
+  .pasos--guiado .paso__texto { align-content: start; gap: var(--e-2); padding: var(--e-4) var(--e-5) var(--e-5); }
+  .pasos--guiado .paso__num { font-size: 2.25rem; }
+  .pasos--guiado .paso__titulo { font-size: 1.5rem; }
+  .pasos--guiado .paso__desc { font-size: 1rem; }
+}
+/* Pantallas bajas: se resigna la bajada antes que el aire */
+@media (max-height: 720px) {
+  .pasos--guiado .pasos__bajada { display: none; }
+}
+
+/* Navegación de pasos: cada botón lleva al tramo de su paso; la barra sigue el scroll */
+.pasos__nav { display: grid; gap: var(--e-2); }
+.pasos__nav[hidden] { display: none; }
+.pasos__botones { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--e-1); }
+.pasos__ir {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--e-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-chico);
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: color var(--t-ui) ease;
+}
+.pasos__ir-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--linea-fuerte);
+  border-radius: 50%;
+  font-size: var(--fs-mini);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease, color var(--t-ui) ease;
+}
+.pasos__ir-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pasos__ir.hecho .pasos__ir-num { border-color: var(--azul); color: var(--azul); }
+.pasos__ir[aria-current="step"] { color: var(--azul); font-weight: 600; }
+.pasos__ir[aria-current="step"] .pasos__ir-num { background: var(--azul); border-color: var(--azul); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .pasos__ir:hover { color: var(--azul); }
+}
+.pasos__barra { height: 3px; border-radius: 2px; background: var(--linea); overflow: hidden; }
+.pasos__barra span { display: block; height: 100%; background: var(--dorado); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 899px) {
+  .pasos__ir { justify-content: center; padding: 0; }
+  .pasos__ir-nombre { display: none; }
+}
+
+/* — Preguntas frecuentes — */
+.faq__grilla { display: grid; gap: var(--e-7); }
+@media (min-width: 960px) {
+  .faq__grilla { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: start; }
+}
+.faq { border-top: 1px solid var(--linea-fuerte); }
+.faq details { border-bottom: 1px solid var(--linea-fuerte); }
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 72px;
+  padding: var(--e-4) 0;
+  font-family: var(--f-titulo);
+  font-size: var(--fs-4);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--azul);
+  list-style: none;
+  touch-action: manipulation;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* Más / menos: dos trazos, el vertical se acuesta al abrir */
+.faq summary:active { color: var(--azul-700); }
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--azul), var(--azul)) center / 18px 2px no-repeat,
+    linear-gradient(var(--azul), var(--azul)) center / 2px 18px no-repeat;
+  transition: background-size var(--t-ui) var(--ease-salida);
+}
+.faq details[open] summary::after { background-size: 18px 2px, 2px 0; }
+.faq details > div { padding: 0 0 var(--e-5); color: var(--texto-suave); max-width: 62ch; }
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover { color: var(--azul-700); }
+}
+
+/* — Cierre — */
+.cierre {
+  display: grid;
+  gap: var(--e-5) var(--e-8);
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-2);
+  background: var(--hoja);
+}
+.cierre .bajada { margin-top: var(--e-3); }
+@media (min-width: 900px) {
+  .cierre { grid-template-columns: minmax(0, 1.4fr) auto; align-items: center; }
+}
+.cierre__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); }

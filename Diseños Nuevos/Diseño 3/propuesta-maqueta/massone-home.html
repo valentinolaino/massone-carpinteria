@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massone Home · Carpintería Massone</title>
+<meta name="description" content="Rack de TV, vajillero, cajonera y mesa de luz. Elegí medida y color y sumalo al carrito.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=8ac773fc">
+<link rel="stylesheet" href="css/base.css?v=b35c19e2">
+<link rel="stylesheet" href="css/cabecera.css?v=65e41c7f">
+<link rel="stylesheet" href="css/carrito.css?v=44dedbaf">
+<link rel="stylesheet" href="css/tienda.css?v=2f00119c">
+<link rel="stylesheet" href="css/movimiento.css?v=b388d7d4">
+<script src="js/activar.js?v=b791568f"></script>
+</head>
+<body data-linea="home">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__barra">
+    <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
+      <img src="assets/img/isotipo.png" alt="" width="240" height="155">
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
+    </a>
+    <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="massone-modulo.html">Massone Módulo</a></li><li><a href="massone-home.html" aria-current="page">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </nav>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
+    <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="tienda-cabeza" aria-labelledby="t-portada">
+    <div class="envoltura tienda-cabeza__grilla">
+      <div>
+        <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Massone Home</span></nav>
+        <h1 id="t-portada" class="titulo-1">Massone Home</h1>
+        <p class="bajada">Muebles para tu casa. Elegí medida y color en cada uno y sumalo al carrito.</p>
+      </div>
+      <ul class="ventajas"><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Llega armado, sin instalación</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Elegís medida y color</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sin pagos en la web</span></li></ul>
+    </div>
+  </section>
+
+  <section class="tienda" aria-label="Catálogo de Massone Home" data-tienda>
+    <div class="envoltura tienda--lateral">
+      <aside class="lateral" aria-labelledby="t-filtros">
+        <div class="lateral__cabeza">
+          <h2 id="t-filtros" class="lateral__titulo">Filtrar</h2>
+          <button class="lateral__limpiar" type="button" data-limpiar hidden>Limpiar</button>
+        </div>
+        <fieldset class="lateral__grupo"><legend>Ambiente</legend><label class="filtro-op"><input type="checkbox" value="Living" data-filtro-cat-op><span>Living</span><span class="filtro-op__n">1</span></label><label class="filtro-op"><input type="checkbox" value="Comedor" data-filtro-cat-op><span>Comedor</span><span class="filtro-op__n">1</span></label><label class="filtro-op"><input type="checkbox" value="Dormitorio" data-filtro-cat-op><span>Dormitorio</span><span class="filtro-op__n">2</span></label></fieldset>
+        <fieldset class="lateral__grupo"><legend>Medida</legend><label class="filtro-op"><input type="checkbox" value="60" data-filtro-medida><span>60 cm</span></label><label class="filtro-op"><input type="checkbox" value="90" data-filtro-medida><span>90 cm</span></label><label class="filtro-op"><input type="checkbox" value="120" data-filtro-medida><span>120 cm</span></label><label class="filtro-op"><input type="checkbox" value="180" data-filtro-medida><span>180 cm</span></label></fieldset>
+      </aside>
+      <div class="tienda__principal">
+        <div class="tienda__barra">
+          <p class="tienda__cuenta" aria-live="polite" data-cuenta-resultados>4 muebles</p>
+          <label class="ordenar" for="ordenar-home"><span>Ordenar</span>
+          <select class="entrada entrada--chica" id="ordenar-home" data-ordenar>
+            <option value="destacados">Destacados</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select></label>
+        </div>
+        <p class="nota-precios">Precios de ejemplo para revisar el diseño. Sin pagos en la web: confirmás el pedido por WhatsApp o mail.</p>
+        <div class="grilla-productos grilla-productos--home" data-grilla>
+<article class="producto" data-producto="home-rack" data-cat="Living" data-medidas="60 90 120 180" data-precio-min="168000">
+  <a class="producto__enlace" href="producto.html?p=home-rack">
+    <span class="producto__foto"><img src="assets/img/fotos/rack-tv-1400.jpg" srcset="assets/img/fotos/rack-tv-720.jpg 720w, assets/img/fotos/rack-tv-1400.jpg 1400w" sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 30vw" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
+    <span class="producto__cuerpo">
+      <h3 class="producto__nombre">Rack de TV</h3>
+      <span class="producto__precio"><span class="producto__desde">Desde</span> <strong>$&nbsp;168.000</strong></span>
+    </span>
+  </a>
+</article>
+<article class="producto" data-producto="home-vajillero" data-cat="Comedor" data-medidas="60 90 120 180" data-precio-min="198000">
+  <a class="producto__enlace" href="producto.html?p=home-vajillero">
+    <span class="producto__foto"><img src="assets/img/fotos/vajillero-1400.jpg" srcset="assets/img/fotos/vajillero-720.jpg 720w, assets/img/fotos/vajillero-1400.jpg 1400w" sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 30vw" width="720" height="1080" alt="" loading="lazy" decoding="async"></span>
+    <span class="producto__cuerpo">
+      <h3 class="producto__nombre">Vajillero</h3>
+      <span class="producto__precio"><span class="producto__desde">Desde</span> <strong>$&nbsp;198.000</strong></span>
+    </span>
+  </a>
+</article>
+<article class="producto" data-producto="home-cajonera" data-cat="Dormitorio" data-medidas="60 90 120" data-precio-min="176000">
+  <a class="producto__enlace" href="producto.html?p=home-cajonera">
+    <span class="producto__foto"><img src="assets/img/fotos/cajonera-1400.jpg" srcset="assets/img/fotos/cajonera-720.jpg 720w, assets/img/fotos/cajonera-1400.jpg 1400w" sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 30vw" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
+    <span class="producto__cuerpo">
+      <h3 class="producto__nombre">Cajonera</h3>
+      <span class="producto__precio"><span class="producto__desde">Desde</span> <strong>$&nbsp;176.000</strong></span>
+    </span>
+  </a>
+</article>
+<article class="producto" data-producto="home-mesa-luz" data-cat="Dormitorio" data-medidas="60 90" data-precio-min="89000">
+  <a class="producto__enlace" href="producto.html?p=home-mesa-luz">
+    <span class="producto__foto"><img src="assets/img/fotos/mesa-de-luz-1400.jpg" srcset="assets/img/fotos/mesa-de-luz-720.jpg 720w, assets/img/fotos/mesa-de-luz-1400.jpg 1400w" sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 30vw" width="720" height="1079" alt="" loading="lazy" decoding="async"></span>
+    <span class="producto__cuerpo">
+      <h3 class="producto__nombre">Mesa de luz</h3>
+      <span class="producto__precio"><span class="producto__desde">Desde</span> <strong>$&nbsp;89.000</strong></span>
+    </span>
+  </a>
+</article>
+        </div>
+        <p class="tienda__vacio" data-vacio hidden>No hay muebles con esos filtros. <button type="button" class="enlace-boton" data-limpiar>Limpiar filtros</button></p>
+        <div class="otro sobre-azul">
+          <div>
+            <h2 class="titulo-2">¿Buscás otro mueble?</h2>
+            <p class="bajada">Estamos sumando muebles para recepción, cuarto y living. Si el que buscás no está, consultanos.</p>
+          </div>
+          <div class="otro__acciones">
+            <a class="boton boton--wa" href="https://wa.me/" data-wa="Hola Massone, busco un mueble que no está en Massone Home." target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.6-.5.9-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1.3 1.8 2.4 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.3.7-2.3.5-1.6-.4-3.5-1.7-4.6-3.3-.8-1.1-1.3-2.4-1.1-3.4.1-.5.3-.9.6-1.3z" fill="currentColor"/></svg><span>Consultar por WhatsApp</span></a>
+            <a class="boton boton--borde-claro" href="personalizada.html">Cotización personalizada</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__grilla">
+      <div class="pie__marca">
+        <img src="assets/img/logo-massone.png" alt="Carpintería Massone" width="640" height="370" loading="lazy">
+        <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Mail: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Instagram: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Taller: <span class="a-confirmar">[dirección a confirmar]</span></li>
+          <li>Trabajamos en todas las zonas.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cómo pedimos</h2>
+        <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© Carpintería Massone · Propuesta de diseño 3 para revisión</span>
+      <span>Fotos de ejemplo con licencia libre: no son obras de Massone (ver CREDITOS.md).</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/contacto.js?v=43b80734" defer></script>
+<script src="js/menu.js?v=21701b07" defer></script>
+<script src="js/productos.js?v=449b9837" defer></script>
+<script src="js/carrito.js?v=291d1428" defer></script>
+<script src="js/ir-a.js?v=e9d98366" defer></script>
+<script src="js/desplegable.js?v=0bc62c6e" defer></script>
+<script src="js/tienda.js?v=755f2ae6" defer></script>
+</body>
+</html>

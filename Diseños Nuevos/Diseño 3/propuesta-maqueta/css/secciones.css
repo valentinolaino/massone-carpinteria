@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Secciones · Edificios, Empresarial, Massone Módulo, Massone Home,
+   Realizar cotización y Cotización personalizada.
+
+   Regla del catálogo: la foto va a escuadra arriba y el texto debajo, sobre
+   blanco. Nunca texto encima de una foto con velo oscuro.
+   ========================================================================== */
+
+/* Las opciones arrancan apenas termina la portada */
+.opciones-sec { padding-bottom: var(--seccion); }
+
+/* — Ficha de catálogo genérica: foto arriba, texto abajo — */
+.tarjeta,
+.tarjeta-foto,
+.obra {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  color: var(--texto);
+  text-decoration: none;
+}
+.tarjeta__foto,
+.tarjeta-foto > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-1);
+  background: var(--hoja);
+}
+.tarjeta__foto img,
+.tarjeta-foto > img,
+.obra__foto img,
+.item__foto img { transition: transform 700ms var(--ease-salida); }
+.tarjeta__cuerpo { display: flex; flex: 1; flex-direction: column; gap: var(--e-3); padding-top: var(--e-2); }
+.tarjeta__cuerpo h2, .tarjeta__cuerpo h3 { color: var(--azul); }
+.tarjeta__cuerpo p { color: var(--texto-suave); font-size: var(--fs-chico); }
+.tarjeta__pie { margin-top: auto; padding-top: var(--e-3); }
+.tarjeta-foto h3, .obra__cuerpo h3 { font-size: var(--fs-3); color: var(--azul); }
+.tarjeta-foto p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 46ch; }
+.tarjeta-foto h3 { margin-top: var(--e-2); }
+.tarjeta-foto .enlace-accion { margin-top: var(--e-2); align-self: flex-start; }
+a.tarjeta:focus-visible, .tarjeta-foto:focus-visible, .obra:focus-visible { outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  a.tarjeta:hover .tarjeta__foto img,
+  .tarjeta-foto:hover > img,
+  .obra:hover .obra__foto img { transform: scale(1.025); }
+  .tarjeta__foto, .tarjeta-foto, .obra { overflow: visible; }
+}
+/* La foto se recorta en su propio marco para que el zoom no se salga */
+.tarjeta__foto { overflow: hidden; }
+.tarjeta-foto, .obra { isolation: isolate; }
+.tarjeta-foto > img { clip-path: inset(0 round var(--r-1)); }
+
+.grilla-3 { display: grid; gap: var(--e-6) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+
+/* ============ EDIFICIOS ============ */
+.opciones-sec { --foto-obra: clamp(210px, calc(100svh - var(--cab-alto) - 316px), 340px); padding-top: clamp(20px, 4svh, 56px); }
+.opciones-sec .cabeza-seccion { margin-bottom: clamp(16px, 3svh, 36px); }
+@media (min-width: 761px) {
+  .opciones-sec .cabeza-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-1) var(--e-6); }
+  .opciones-sec .bajada { max-width: 46ch; font-size: 1.0625rem; line-height: 1.45; }
+}
+/* La altura de la foto sale de lo que queda de pantalla: título, foto, texto y enlace se ven
+   juntos, sin cortes. 316px es lo que ocupan el título, el texto y los márgenes. */
+.obras { display: grid; gap: var(--e-7) var(--e-5); }
+@media (min-width: 761px) { .obras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* El marco: a la izquierda la placa azul con el edificio y, pegada, la foto. El dibujo nunca
+   pisa la foto, así que se lee igual sobre cualquier fachada. Las tres placas miden lo mismo y
+   los tres edificios están a la misma escala y sobre el mismo piso: el tamaño se compara de un
+   vistazo. Es de noche: las ventanas doradas son unidades equipadas, y al señalar la obra se
+   encienden las que faltan, piso por piso. */
+.obra__marco {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  height: var(--foto-obra);
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--azul-900);
+}
+.obra__foto { order: 2; display: block; min-height: 0; height: 100%; border-radius: 0; }
+.obra__foto img { width: 100%; height: 100%; object-fit: cover; }
+.obra__grafico { display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding: var(--e-4) var(--e-2); }
+/* 120 × 186 es el dibujo de la torre, la más alta: de su medida salen las tres */
+.obra__grafico svg { width: min(100%, calc((var(--foto-obra) - 2 * var(--e-4)) * 120 / 186)); height: auto; overflow: visible; }
+@media (max-width: 760px) { .opciones-sec { --foto-obra: clamp(220px, 34svh, 270px); } }
+.obra__grafico .v-izq { fill: #7089B4; }
+.obra__grafico .v-der { fill: var(--azul-500); }
+.obra__grafico .v-techo { fill: #fff; }
+.obra__grafico .v-vidrio { fill: var(--azul); }
+.obra__grafico .v-izq.v-suelo { fill: var(--azul-700); }
+.obra__grafico .v-der.v-suelo { fill: var(--azul); }
+.obra__grafico .v-techo.v-suelo { fill: var(--azul-500); }
+.obra__grafico .v-tronco { stroke: var(--azul-200); }
+.v-izq { fill: var(--azul-700); }
+.v-der { fill: var(--azul-900); }
+.v-techo { fill: var(--azul-200); }
+.v-izq.v-suelo { fill: var(--azul-200); }
+.v-der.v-suelo { fill: var(--linea-fuerte); }
+.v-techo.v-suelo { fill: var(--azul-100); }
+.v-izq.v-losa { fill: var(--azul-200); }
+.v-der.v-losa { fill: var(--azul-500); }
+.v-techo.v-losa { fill: #fff; }
+.v-vidrio { fill: var(--azul-500); }
+.v-luz-i { fill: var(--dorado-claro); }
+.v-luz-d { fill: var(--dorado); }
+.v-tronco { fill: none; stroke: var(--azul); stroke-width: 1.2; }
+.v-copa { fill: var(--dorado); }
+.v-copa-luz { fill: var(--dorado-claro); }
+.obra__grafico .piso { opacity: 0; transition: opacity var(--t-ui) ease; transition-delay: calc(var(--p) * 28ms); }
+.obra:focus-visible .piso { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .obra:hover .piso { opacity: 1; } }
+/* En pantallas táctiles no hay «señalar»: se encienden cuando la obra aparece */
+@media (hover: none) { .obra.visible .piso { opacity: 1; transition-delay: calc(400ms + var(--p) * 45ms); } }
+.obra__cuerpo { display: grid; gap: var(--e-1); }
+.obra__cuerpo h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.obra__cuerpo p { color: var(--texto-suave); font-size: var(--fs-chico); }
+.obra__rango { font-family: var(--f-titulo); font-weight: 600; font-size: var(--fs-4); }
+.obra .enlace-accion { margin-top: var(--e-1); justify-self: start; }
+
+/* Cada unidad es una lámina del catálogo: la foto arriba y, pegado, el panel azul de la
+   línea Edificios (como las láminas del inicio). El nombre va grande en blanco y lo que
+   lleva, un componente por renglón, en blanco sobre azul con la tilde dorada. */
+.unidad { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.unidad__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--azul);
+  color: #fff;
+}
+.unidad__item .foto { aspect-ratio: 4 / 3; border-radius: 0; }
+.unidad__item h3 {
+  padding: var(--e-5) var(--e-5) var(--e-3);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.unidad__item ul { list-style: none; display: grid; padding: 0 var(--e-5) var(--e-5); }
+.unidad__item li {
+  position: relative;
+  padding-block: var(--e-3);
+  padding-left: calc(20px + var(--e-3));
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
+}
+.unidad__item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--e-3) + 2px);
+  width: 20px;
+  height: 20px;
+  background: var(--dorado-claro);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.unidad__item li .a-confirmar { margin-left: var(--e-1); white-space: nowrap; }
+
+/* Colocación: tabla de condiciones, como la hoja de especificaciones */
+.colocacion {
+  display: grid;
+  margin-top: var(--e-8);
+  border-top: 1px solid var(--linea-fuerte);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.colocacion > div { padding: var(--e-5) var(--e-5) var(--e-5) 0; border-bottom: 1px solid var(--linea); }
+.colocacion h3 { font-size: var(--fs-4); margin-bottom: var(--e-2); color: var(--azul); }
+.colocacion p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 36ch; }
+
+.referencias { display: grid; gap: var(--e-7) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.referencia { display: grid; gap: var(--e-3); align-content: start; }
+.referencia .foto { aspect-ratio: 4 / 5; }
+.referencia h3 { font-size: var(--fs-4); padding-top: var(--e-3); border-top: 1px solid var(--linea); }
+.referencia p { font-size: var(--fs-chico); color: var(--texto-suave); }
+
+/* Mini proceso de obra (plano → cotización → relevamiento): es una secuencia, lleva número */
+.pasos-obra {
+  list-style: none;
+  display: grid;
+  border-top: 2px solid var(--azul);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  counter-reset: po;
+}
+.pasos-obra li {
+  counter-increment: po;
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  padding: var(--e-5) var(--e-5) var(--e-5) 0;
+}
+.pasos-obra li::before {
+  content: counter(po, decimal-leading-zero);
+  font-family: var(--f-titulo);
+  font-size: var(--fs-mini);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dorado-texto);
+}
+.pasos-obra h3 { font-size: var(--fs-3); color: var(--azul); }
+.pasos-obra p { font-size: var(--fs-chico); color: var(--texto-suave); max-width: 34ch; }
+
+/* ============ EMPRESARIAL ============
+   El directorio del hall: como el cartel que ordena un edificio de oficinas. Los cinco
+   trabajos se leen enteros, en grande, sobre azul; el que está abierto muestra qué incluye
+   y su foto ocupa todo el lado izquierdo, hasta el borde de la ventana.
+   Sin JS están los cinco abiertos. En celular cada uno se abre con su foto adentro. */
+.servicios-sec { position: relative; background: var(--azul-900); color: var(--texto-invertido); }
+.servicios { padding-block: clamp(40px, 8svh, 88px); }
+.servicios__titulo { margin-bottom: clamp(16px, 3.4svh, 32px); font-size: var(--fs-2); color: var(--texto-invertido); }
+.servicio { border-top: 1px solid rgb(255 255 255 / 0.18); scroll-margin-top: calc(var(--cab-alto) + var(--e-5)); }
+.servicio:last-child { border-bottom: 1px solid rgb(255 255 255 / 0.18); }
+.servicio__boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  width: 100%;
+  min-height: clamp(52px, 9svh, 72px);
+  padding: var(--e-2) 0;
+  border: 0;
+  background: none;
+  color: var(--texto-invertido-suave);
+  font-family: var(--f-titulo);
+  font-size: clamp(1.375rem, min(2.5vw, 4.6svh), 2.125rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: left;
+  touch-action: manipulation;
+  transition: color var(--t-ui) ease;
+}
+.servicio__nombre { transform-origin: 0 50%; transition: transform var(--t-ui) var(--ease-salida); }
+.servicio[data-abierto] .servicio__boton { color: #fff; }
+.servicio__boton:active .servicio__nombre { transform: scale(0.985); }
+/* Más / menos: el trazo vertical se acuesta al abrir */
+.servicio__signo { position: relative; flex: none; width: 22px; height: 22px; color: var(--dorado-claro); }
+.servicio__signo::before, .servicio__signo::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--t-ui) var(--ease-salida);
+}
+.servicio__signo::after { transform: rotate(90deg); }
+.servicio[data-abierto] .servicio__signo::after { transform: rotate(0deg); }
+html:not(.js) .servicio__signo { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .servicio__boton:hover { color: #fff; }
+  .servicio:not([data-abierto]) .servicio__boton:hover .servicio__nombre { transform: translateX(10px); }
+}
+.servicio__panel { display: grid; grid-template-rows: 1fr; }
+.js .servicio__panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--t-panel) var(--ease-cajon), visibility 0s linear var(--t-panel);
+}
+.js .servicio[data-abierto] .servicio__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.servicio__interior { display: grid; justify-items: start; gap: var(--e-4); min-height: 0; overflow: hidden; }
+.servicio__interior > :first-child { margin-top: var(--e-1); }
+.servicio__interior > :last-child { margin-bottom: var(--e-5); }
+.servicio__foto { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--r-2); background: var(--azul-700); }
+.servicio__bajada { max-width: 54ch; font-size: var(--fs-base); line-height: 1.5; color: var(--texto-invertido-suave); }
+.servicio .lista-ok svg { color: var(--dorado-claro); }
+.sobre-azul .servicio__boton:focus-visible { outline-offset: -3px; }
+
+.servicios-visor { display: none; }
+@media (min-width: 900px) {
+  .js .servicios-grilla { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); column-gap: clamp(32px, 4.5vw, 72px); }
+  .js .servicios { grid-column: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--cab-alto)); padding-block: clamp(28px, 5.4svh, 72px); }
+  .js .servicio__foto { display: none; }
+  .js .servicio__bajada { margin-top: var(--e-1); }
+  .js .servicio__interior { gap: clamp(10px, 2svh, 16px); }
+  .js .servicios-visor {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: block;
+    /* Termina justo donde termina la primera columna de la grilla */
+    width: calc(50% - (0.04 / 1.92) * min(100vw - 2 * var(--margen), var(--ancho)) - 0.4792 * clamp(32px, 4.5vw, 72px));
+    overflow: hidden;
+    background: var(--azul-700);
+  }
+  /* Notebook: el directorio entero, con uno abierto, entra en una pantalla */
+  @media (max-height: 760px) {
+    .js .servicios { padding-block: 20px; }
+    .servicios__titulo { margin-bottom: 14px; font-size: 1.75rem; }
+    .servicio__boton { min-height: 46px; padding: 0; font-size: 1.5rem; }
+    .servicio__bajada { font-size: 1rem; line-height: 1.45; }
+    .servicio .lista-ok { gap: 2px; }
+    .servicio .boton { min-height: 46px; }
+    .servicio__interior > :last-child { margin-bottom: var(--e-4); }
+  }
+  .servicios-visor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .servicios-visor img[data-visto] { opacity: 1; }
+}
+
+/* Cómo trabajamos: la única banda azul antes del formulario */
+.garantias { padding: var(--e-8) 0; background: var(--azul-900); color: #fff; }
+.garantias .titulo-2 { color: #fff; }
+.garantias__lista {
+  list-style: none;
+  display: grid;
+  gap: var(--e-5) var(--e-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin-top: var(--e-6);
+}
+.garantias__lista li { display: grid; gap: var(--e-2); padding-top: var(--e-4); border-top: 1px solid rgb(255 255 255 / 0.22); }
+.garantias__lista strong { font-family: var(--f-titulo); font-size: var(--fs-4); font-weight: 600; color: var(--dorado-claro); }
+.garantias__lista span { font-size: var(--fs-chico); color: var(--texto-invertido-suave); }
+
+/* ============ REALIZAR COTIZACIÓN: elegir la línea ============ */
+.lineas { display: grid; gap: var(--e-7) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lineas .tarjeta { border-top: var(--canto) solid var(--canto-color, var(--azul)); padding-top: var(--e-4); }
+.lineas .tarjeta:nth-child(1) { --canto-color: var(--linea-edificios); }
+.lineas .tarjeta:nth-child(2) { --canto-color: var(--linea-empresarial); }
+.lineas .tarjeta:nth-child(3) { --canto-color: var(--linea-modulo); }
+.lineas .tarjeta:nth-child(4) { --canto-color: var(--linea-home); }
+.lineas .tarjeta__foto { aspect-ratio: 4 / 3; }
+.linea__dl { display: grid; gap: var(--e-3); margin: var(--e-2) 0 0; font-size: var(--fs-chico); }
+.linea__dl div { display: grid; gap: 2px; padding-top: var(--e-3); border-top: 1px solid var(--linea); }
+.linea__dl dt { font-size: var(--fs-mini); color: var(--texto-suave); }
+.linea__dl dd { color: var(--texto); }
+.linea-secundaria {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-8);
+  padding: var(--e-6);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--r-2);
+}
+@media (min-width: 900px) {
+  .linea-secundaria { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+.linea-secundaria h2 { font-size: var(--fs-3); color: var(--azul); }
+.linea-secundaria p { color: var(--texto-suave); font-size: var(--fs-chico); max-width: 70ch; }
+
+@media (max-width: 760px) {
+  .opciones-sec .cabeza-seccion { margin-bottom: var(--e-5); gap: var(--e-2); }
+}

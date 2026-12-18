@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finalizar pedido · Carpintería Massone</title>
+<meta name="description" content="Completá tus datos para confirmar el pedido. Sin pagos en la web.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=8ac773fc">
+<link rel="stylesheet" href="css/base.css?v=b35c19e2">
+<link rel="stylesheet" href="css/cabecera.css?v=65e41c7f">
+<link rel="stylesheet" href="css/carrito.css?v=44dedbaf">
+<link rel="stylesheet" href="css/tienda.css?v=2f00119c">
+<link rel="stylesheet" href="css/formulario.css?v=6e68bf2c">
+<link rel="stylesheet" href="css/movimiento.css?v=b388d7d4">
+<script src="js/activar.js?v=b791568f"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__barra">
+    <a class="cab__marca" href="index.html" aria-label="Carpintería Massone, inicio">
+      <img src="assets/img/isotipo.png" alt="" width="240" height="155">
+      <span class="cab__nombre" aria-hidden="true"><span>Carpintería</span><strong>Massone</strong></span>
+    </a>
+    <nav class="cab__nav" id="menu-principal" aria-label="Secciones">
+      <ul class="cab__lista"><li><a href="edificios.html">Edificios</a></li><li><a href="empresarial.html">Empresarial</a></li><li><a href="massone-modulo.html">Massone Módulo</a></li><li><a href="massone-home.html">Massone Home</a></li></ul>
+      <div class="cab__extra">
+        <a class="boton" href="cotizacion.html">Realizar cotización</a>
+        <p>¿Un trabajo fuera de lo estándar? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </nav>
+    <a class="boton cab__cta" href="cotizacion.html" data-cotizar-cab>Realizar cotización</a>
+    <a class="cab__carrito" href="checkout.html" data-abrir-carrito><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cab__carrito-texto">Carrito</span><span class="cab__cuenta" data-cuenta-carrito aria-hidden="true">0</span><span class="visualmente-oculto" data-cuenta-leer>, vacío</span></a>
+    <button class="cab__abrir" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
+      <svg class="icono-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cab__abrir-texto">Menú</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="checkout" aria-labelledby="t-checkout">
+    <div class="envoltura">
+      <nav class="ruta" aria-label="Ubicación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Finalizar pedido</span></nav>
+      <ol class="pasos-compra" aria-label="Pasos de la compra">
+        <li>Carrito</li><li aria-current="step">Tus datos</li><li>Confirmación</li>
+      </ol>
+      <h1 id="t-checkout" class="titulo-1">Finalizar pedido</h1>
+
+      <div class="confirmado" id="enviado-checkout" hidden tabindex="-1" aria-labelledby="t-confirmado">
+        <div class="enviado confirmado__aviso">
+          <div class="confirmado__titulo">
+            <span class="enviado__icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h2 id="t-confirmado">¡Listo! Recibimos tu pedido</h2>
+          </div>
+          <p class="enviado__lead" data-enviado-canal>Te escribimos para confirmar disponibilidad, entrega y forma de pago.</p>
+          <p class="confirmado__comprobante"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-enviado-comprobante>Te enviamos un comprobante del pedido a tu mail.</span></p>
+          <p class="enviado__nota">No pagaste nada: el pago se arregla cuando confirmamos.</p>
+          <div class="enviado__acciones">
+            <a class="boton" href="index.html">Volver al inicio</a>
+            <a class="boton boton--borde" href="massone-home.html">Seguir mirando muebles</a>
+          </div>
+          <p class="enviado__prototipo">Prototipo: el envío es simulado. <a href="https://wa.me/" data-enviado-wa data-enviado-abrir target="_blank" rel="noopener">Abrir el mensaje ya armado</a>.</p>
+        </div>
+        <aside class="confirmado__pedido" aria-labelledby="t-tu-pedido">
+          <div class="confirmado__cabeza"><h2 id="t-tu-pedido">Tu pedido</h2><span data-enviado-cuenta></span></div>
+          <ul class="resumen-pedido__lista confirmado__lista" data-enviado-lista></ul>
+          <dl class="confirmado__datos">
+            <div><dt>Entrega</dt><dd data-enviado-entrega></dd></div>
+            <div><dt>Total</dt><dd class="confirmado__total" data-enviado-total></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="checkout__vacio" data-checkout-vacio hidden>
+        <p class="bajada">Tu carrito está vacío. Elegí un mueble para seguir.</p>
+        <div class="checkout__vacio-acciones"><a class="boton" href="massone-home.html">Ver Massone Home</a><a class="boton boton--borde" href="massone-modulo.html">Ver Massone Módulo</a></div>
+      </div>
+
+      <div class="checkout__grilla" data-checkout-grilla>
+        <div>
+          <form class="form form--checkout" id="form-checkout" data-cotizacion data-carrito data-linea="Pedido de tienda" data-enviado="enviado-checkout" novalidate aria-labelledby="t-form-checkout">
+            <div class="form__cabeza">
+              <h2 id="t-form-checkout">Tus datos</h2>
+              <p>Con esto te contactamos para confirmar el pedido. Los datos con <span class="campo__req">*</span> son obligatorios.</p>
+            </div>
+            <div class="resumen-errores" role="alert"></div>
+            <fieldset class="form__grupo">
+              <legend>Contacto</legend>
+              <div class="form__fila">
+                <div class="campo" data-rotulo="Nombre">
+  <label for="ck-nombre">Nombre<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-nombre" name="ck-nombre" type="text" aria-describedby="err-ck-nombre" required autocomplete="given-name">
+  <p class="campo__error" id="err-ck-nombre" aria-live="polite"></p>
+</div>
+                <div class="campo" data-rotulo="Apellido">
+  <label for="ck-apellido">Apellido<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-apellido" name="ck-apellido" type="text" aria-describedby="err-ck-apellido" required autocomplete="family-name">
+  <p class="campo__error" id="err-ck-apellido" aria-live="polite"></p>
+</div>
+              </div>
+              <div class="campo" data-rotulo="Empresa">
+  <label for="ck-empresa">Empresa <span class="campo__opc">(opcional)</span></label>
+  <input class="entrada" id="ck-empresa" name="ck-empresa" type="text" aria-describedby="err-ck-empresa ay-ck-empresa" autocomplete="organization">
+  <p class="campo__ayuda" id="ay-ck-empresa">Si comprás para una empresa o un estudio.</p>
+  <p class="campo__error" id="err-ck-empresa" aria-live="polite"></p>
+</div>
+              <div class="form__fila">
+                <div class="campo" data-rotulo="Mail">
+  <label for="ck-mail">Mail<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-mail" name="ck-mail" type="email" aria-describedby="err-ck-mail" required autocomplete="email" placeholder="nombre@mail.com">
+  <p class="campo__error" id="err-ck-mail" aria-live="polite"></p>
+</div>
+                <div class="campo" data-rotulo="WhatsApp">
+  <label for="ck-whatsapp">WhatsApp<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-whatsapp" name="ck-whatsapp" type="tel" aria-describedby="err-ck-whatsapp" required autocomplete="tel" inputmode="tel" placeholder="11 2345 6789">
+  <p class="campo__error" id="err-ck-whatsapp" aria-live="polite"></p>
+</div>
+              </div>
+              <div class="campo" data-rotulo="Comprás como" data-requerido>
+  <fieldset>
+    <legend class="campo__etiqueta">Comprás como<span class="campo__req" aria-hidden="true"> *</span></legend>
+    <div class="fichas"><label class="ficha-op"><input type="radio" name="ck-perfil" value="Particular" data-clave="particular" required aria-describedby="err-ck-perfil"><span>Particular</span></label><label class="ficha-op"><input type="radio" name="ck-perfil" value="Profesional (carpintero, arquitecto, instalador)" data-clave="profesional" aria-describedby="err-ck-perfil"><span>Profesional (carpintero, arquitecto, instalador)</span></label></div>
+  </fieldset>
+  <p class="campo__error" id="err-ck-perfil" aria-live="polite"></p>
+</div>
+            </fieldset>
+            <fieldset class="form__grupo">
+              <legend>Entrega</legend>
+              <div class="campo" data-rotulo="Cómo lo recibís" data-requerido>
+  <fieldset>
+    <legend class="campo__etiqueta">Cómo lo recibís<span class="campo__req" aria-hidden="true"> *</span></legend>
+    <div class="fichas"><label class="ficha-op"><input type="radio" name="ck-entrega" value="Envío a domicilio" data-clave="envio" required aria-describedby="err-ck-entrega"><span>Envío a domicilio</span></label><label class="ficha-op"><input type="radio" name="ck-entrega" value="Retiro en el taller" data-clave="retiro" aria-describedby="err-ck-entrega"><span>Retiro en el taller</span></label></div>
+  </fieldset>
+  <p class="campo__error" id="err-ck-entrega" aria-live="polite"></p>
+</div>
+              <div class="direccion" data-direccion>
+                <div class="campo" data-rotulo="Dirección">
+  <label for="ck-direccion">Dirección<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-direccion" name="ck-direccion" type="text" aria-describedby="err-ck-direccion" required autocomplete="street-address" placeholder="Calle, número, piso y departamento">
+  <p class="campo__error" id="err-ck-direccion" aria-live="polite"></p>
+</div>
+                <div class="form__fila">
+                  <div class="campo" data-rotulo="Localidad">
+  <label for="ck-localidad">Localidad<span class="campo__req" aria-hidden="true"> *</span></label>
+  <input class="entrada" id="ck-localidad" name="ck-localidad" type="text" aria-describedby="err-ck-localidad" required autocomplete="address-level2">
+  <p class="campo__error" id="err-ck-localidad" aria-live="polite"></p>
+</div>
+                  <div class="campo" data-rotulo="Código postal">
+  <label for="ck-cp">Código postal <span class="campo__opc">(opcional)</span></label>
+  <input class="entrada" id="ck-cp" name="ck-cp" type="text" aria-describedby="err-ck-cp" autocomplete="postal-code" inputmode="numeric">
+  <p class="campo__error" id="err-ck-cp" aria-live="polite"></p>
+</div>
+                </div>
+              </div>
+              <div data-solo-modulo hidden>
+                <div class="campo" data-rotulo="Colocación de los muebles de Massone Módulo" data-requerido data-colocacion>
+  <fieldset>
+    <legend class="campo__etiqueta">Colocación de los muebles de Massone Módulo<span class="campo__req" aria-hidden="true"> *</span></legend>
+    <div class="fichas"><label class="ficha-op"><input type="radio" name="ck-colocacion" value="Sin colocar" data-clave="sin" required aria-describedby="err-ck-colocacion"><span>Sin colocar</span></label><label class="ficha-op"><input type="radio" name="ck-colocacion" value="Con colocación" data-clave="con" aria-describedby="err-ck-colocacion"><span>Con colocación</span></label></div>
+  </fieldset>
+  <p class="campo__error" id="err-ck-colocacion" aria-live="polite"></p>
+</div>
+              </div>
+            </fieldset>
+            <fieldset class="form__grupo">
+              <legend>Confirmación</legend>
+              <div class="campo" data-rotulo="¿Por dónde te confirmamos el pedido?" data-requerido>
+  <fieldset>
+    <legend class="campo__etiqueta">¿Por dónde te confirmamos el pedido?<span class="campo__req" aria-hidden="true"> *</span></legend>
+    <div class="fichas"><label class="ficha-op"><input type="radio" name="ck-canal" value="Por WhatsApp" data-clave="whatsapp" required aria-describedby="err-ck-canal"><span>Por WhatsApp</span></label><label class="ficha-op"><input type="radio" name="ck-canal" value="Por mail" data-clave="mail" aria-describedby="err-ck-canal"><span>Por mail</span></label></div>
+  </fieldset>
+  <p class="campo__error" id="err-ck-canal" aria-live="polite"></p>
+</div>
+            </fieldset>
+            <div class="campo" data-rotulo="Comentarios">
+              <label for="ck-comentarios">Comentarios <span class="campo__opc">(opcional)</span></label>
+              <textarea class="entrada" id="ck-comentarios" name="ck-comentarios" rows="3" maxlength="400" placeholder="Horario para la entrega, medidas del vano, lo que necesites aclarar" aria-describedby="contador-ck err-ck-comentarios"></textarea>
+              <span class="contador" id="contador-ck" aria-live="polite">0 / 400 caracteres</span>
+              <p class="campo__error" id="err-ck-comentarios" aria-live="polite"></p>
+            </div>
+            <div class="form__acciones">
+              <button class="boton" type="submit"><span class="girando" aria-hidden="true"></span><span class="boton__texto" data-texto-enviar>Enviar pedido</span></button>
+              <p class="form__nota">No pagás nada en la web. Te escribimos para confirmar disponibilidad, plazo y forma de pago.</p>
+            </div>
+          </form>
+        </div>
+        <aside class="resumen-pedido" aria-labelledby="t-resumen">
+          <div class="resumen-pedido__cabeza">
+            <h2 id="t-resumen">Tu pedido</h2>
+            <button class="enlace-boton" type="button" data-abrir-carrito>Editar</button>
+          </div>
+          <ul class="resumen-pedido__lista" data-resumen-lista></ul>
+          <dl class="resumen-pedido__total"><dt>Total</dt><dd data-resumen-total>$ 0</dd></dl>
+          <p class="resumen-pedido__nota">Precios de ejemplo. El envío y la colocación se cotizan aparte.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__grilla">
+      <div class="pie__marca">
+        <img src="assets/img/logo-massone.png" alt="Carpintería Massone" width="640" height="370" loading="lazy">
+        <p>Carpintería mecánica. Muebles diseñados y maquinados en un centro de trabajo, por pedido.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li>WhatsApp: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Mail: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Instagram: <span class="a-confirmar">[dato a confirmar]</span></li>
+          <li>Taller: <span class="a-confirmar">[dirección a confirmar]</span></li>
+          <li>Trabajamos en todas las zonas.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cómo pedimos</h2>
+        <p>El sitio no cobra. Cada pedido se confirma por WhatsApp o mail, sin pagos ni datos bancarios en la web.</p>
+        <p class="pie__personalizada">¿Medidas, materiales o diseños fuera de línea? <a href="personalizada.html">Cotización personalizada</a></p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© Carpintería Massone · Propuesta de diseño 3 para revisión</span>
+      <span>Fotos de ejemplo con licencia libre: no son obras de Massone (ver CREDITOS.md).</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/contacto.js?v=43b80734" defer></script>
+<script src="js/menu.js?v=21701b07" defer></script>
+<script src="js/productos.js?v=449b9837" defer></script>
+<script src="js/carrito.js?v=291d1428" defer></script>
+<script src="js/ir-a.js?v=e9d98366" defer></script>
+<script src="js/formulario.js?v=15d11024" defer></script>
+<script src="js/checkout.js?v=80dd5d04" defer></script>
+</body>
+</html>
